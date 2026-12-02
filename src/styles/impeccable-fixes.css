@@ -1,0 +1,82 @@
+/* Test branch test/impeccable-40: usability fixes from the impeccable critique (2026-12-02). Everything new lives here,
+   so the whole round can be compared, kept or dropped as one file. */
+
+/* ---------- where am I: the header and the menu mark the page being shown ---------- */
+.ka .navlinks a[aria-current=page]{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.ka .dropdown a[aria-current=page] .dd-t{color:var(--cobalt);font-weight:650}
+.ka .smenu a[aria-current=page]{color:var(--cobalt)}
+
+/* ---------- quote wizard ---------- */
+/* a field that is wrong stays red while it has focus, instead of the focus ring hiding the error */
+.ka .qt-fld [aria-invalid=true]:focus,.ka.calm .qt-fld [aria-invalid=true]:focus{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.16)}
+.ka .qt-fmsg{color:#B3261E}
+
+.ka .qt-hint{margin:-2px 0 12px;font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch}
+
+/* the answers from last time came back */
+.ka .qt-restored{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 22px;padding:10px 14px;border-radius:var(--r-sm,14px);background:var(--card);font-size:14px;color:var(--muted)}
+.ka .qt-restored button{font:inherit;font-weight:600;color:var(--cobalt);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* the questions owners have right before sending, beside the card */
+.ka .qt-faq{display:flex;flex-direction:column;margin-top:4px;color:#fff}
+.ka .qt-faq h3{font-size:15px;font-weight:600;color:rgba(255,255,255,.78);margin:0 0 6px}
+.ka .qt-faq details{border-top:1px solid rgba(255,255,255,.16)}
+.ka .qt-faq details:last-of-type{border-bottom:1px solid rgba(255,255,255,.16)}
+.ka .qt-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;font-size:16px;font-weight:500;cursor:pointer;list-style:none}
+.ka .qt-faq summary::-webkit-details-marker{display:none}
+.ka .qt-faq summary::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-ui,.45s) var(--out)}
+.ka .qt-faq details[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+.ka .qt-faq summary:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+.ka .qt-faq details p{margin:0 0 16px;max-width:46ch;font-size:15px;line-height:1.6;color:rgba(255,255,255,.82)}
+.ka .qt-faq-more{align-self:flex-start;margin-top:14px;font-size:15px;font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px}
+@media (hover:hover) and (pointer:fine){.ka .qt-faq summary:hover,.ka .qt-faq-more:hover{color:#C9E8AE}}
+@media (prefers-reduced-motion:reduce){.ka .qt-faq summary::after{transition:none}}
+
+/* ---------- testimonials: the logo row says it can be clicked ---------- */
+.ka .tm-pick{margin:0 0 14px;text-align:center;font-size:14px;color:var(--muted)}
+
+/* ---------- other work on /referanser ---------- */
+.ka .kc-more{padding:clamp(48px,6vw,88px) 0 0}
+.ka .kc-more h2{font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;margin:0 0 8px}
+.ka .kc-more > .wrap > p{color:var(--muted);margin:0 0 28px;max-width:54ch}
+.ka .kc-more ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.ka .kc-more figure{margin:0}
+.ka .kc-more .shot{position:relative;display:block;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--surface)}
+.ka .kc-more figcaption{margin-top:12px;font-size:15px;color:var(--muted)}
+.ka .kc-more figcaption b{color:var(--ink);font-weight:600}
+@media (max-width:700px){.ka .kc-more ul{grid-template-columns:1fr}}
+
+/* ---------- error page: a way to reach a person ---------- */
+.ka .lost .reach{margin-top:20px;color:var(--muted)}
+.ka .lost .reach a{color:var(--ink);font-weight:600}
+.ka .kc-more .kc-phones{display:flex;justify-content:center;align-items:center;gap:4%;padding:5% 8%}
+.ka .kc-phone{position:relative;flex:0 0 26%;aspect-ratio:9/19;border-radius:14px;overflow:hidden;box-shadow:0 0 0 5px #fff,0 18px 30px -18px rgba(19,26,58,.4)}
+
+/* /kontakt borrows the homepage's quote section (.ka.calm), which would also pull in the homepage's wider page frame;
+   keep the frame of the other company pages (Kundecaser, Om oss, FAQ) */
+@media (min-width:1024px){:root:has(.ka.kontakt-page) .ka .wrap.wrap,:root:has(.ka.kontakt-page) .ka .top > .wrap.wrap{max-width:1200px;padding-inline:32px}}
+
+/* the quote FAQ: under the promise beside the card on wide screens, after the card on phones */
+@media (min-width:901px){
+  .ka .qt-g{row-gap:28px}
+  .ka .qt-g > .qt-side{grid-column:1;grid-row:1}
+  .ka .qt-g > .qt-card{grid-column:2;grid-row:1 / span 2}
+  .ka .qt-g > .qt-faq{grid-column:1;grid-row:2;margin-top:0}
+}
+
+/* phones: the step bar shows numbers only, and one line names where the visitor is */
+.ka .qt-stepof{display:none}
+@media (max-width:600px){
+  .ka .qt-stepof{display:block;margin:-18px 0 18px;font-size:14px;font-weight:600;color:var(--ink)}
+  .ka.calm .qt-prog li span,.ka.calm .qt-prog li.cur span{font-size:0;gap:0}
+  .ka.calm .qt-prog li span::before{font-size:12px}
+  /* the extras keep their one-line description, so «Kundeportal» says what it is */
+  .ka .qt-x small{display:block}
+}
+
+/* footer links reach the 24px touch-target minimum */
+.ka .g-foot > div a,.ka .legal a,.ka .legal .cookie-btn{display:inline-flex;align-items:center;min-height:24px}
+
+/* service pages set every h3 to 20px (.ka.calm.sp h3); the quote card keeps its own question size there too */
+.ka.calm.sp .qt .qt-q{font-size:clamp(26px,2.4vw,34px);font-weight:500}
+.ka.calm.sp .qt .qt-faq h3{font-size:15px;font-weight:600}

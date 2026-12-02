@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { BookLink } from "@/components/home/book-link";
+import { CurrentLink } from "@/components/home/current-link";
 import { usePathname } from "next/navigation";
 import { LINKS } from "@/lib/home/nav-links";
 import { closeMenu, useMenuOpen } from "@/lib/home/site-menu";
@@ -85,26 +86,26 @@ export function SiteMenu() {
                         {/* the list scrolls, so it takes focus to be reachable by keyboard */}
                         <div className="smenu-sublist" role="group" aria-label={`${l.label}, sider`} tabIndex={services ? 0 : -1}>
                           {l.children.map((c) => (
-                            <Link key={c.href} href={c.href} onClick={go} tabIndex={services ? 0 : -1}>
+                            <CurrentLink key={c.href} href={c.href} onClick={go} tabIndex={services ? 0 : -1}>
                               <span>{c.label}</span>
                               {c.text && <small>{c.text}</small>}
-                            </Link>
+                            </CurrentLink>
                           ))}
                         </div>
                       </div>
                     </div>
                   </>
                 ) : (
-                  <Link href={l.href} className="smenu-link" onClick={go}>
+                  <CurrentLink href={l.href} className="smenu-link" onClick={go}>
                     {l.label}
-                  </Link>
+                  </CurrentLink>
                 )}
               </li>
             ))}
           </ul>
-          <Link href="/#kontakt" className="smenu-book" onClick={go}>
+          <BookLink className="smenu-book" onClick={go}>
             Book en gratis prat
-          </Link>
+          </BookLink>
         </nav>
       </div>
     </div>

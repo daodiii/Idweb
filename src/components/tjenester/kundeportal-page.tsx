@@ -125,7 +125,7 @@ export function KundeportalPage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteSection preset="portal" />
     </ServiceShell>
   );
 }

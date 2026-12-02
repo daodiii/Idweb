@@ -56,8 +56,8 @@ export default function WebbyraOsloPage() {
           </ul>
         }
       >
-        <Link href="/kontakt" className="btn">
-          Få et uforpliktende tilbud <Arrow />
+        <Link href="/kontakt" className="btn book">
+          Book en gratis prat <Arrow />
         </Link>
         <Link href="/tjenester" className="link">
           Se tjenestene

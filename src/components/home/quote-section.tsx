@@ -15,6 +15,7 @@ import {
   QUOTE_LIMITS,
   QUOTE_TERMS,
   checkAbout,
+  checkContact,
   checkNeeds,
   checkQuote,
   checkSize,
@@ -26,7 +27,15 @@ import {
 } from "@/lib/home/quote";
 
 type Step = "behov" | "omfang" | "om" | "kontakt";
-const STEP_LABEL: Record<Step, string> = { behov: "Behov", omfang: "Omfang", om: "Om dere", kontakt: "Kontakt" };
+const STEP_LABEL: Record<Step, string> = { behov: "Behov", omfang: "Størrelse", om: "Om dere", kontakt: "Kontakt" };
+/** The questions an owner has right before sending, answered from what the FAQ page already says. */
+const QUOTE_FAQ: [string, string][] = [
+  ["Hva koster det?", "Prisen avhenger av hva dere trenger, derfor spør vi. Dere får en fast pris før vi starter, så dere vet hva dere betaler for."],
+  ["Hva skjer når vi har sendt?", "Vi tar kontakt innen 24 timer for en gratis prat om det dere har valgt. Etterpå får dere pristilbudet skriftlig."],
+  ["Må vi si ja?", "Nei. Prat og pristilbud er uforpliktende, og det er ingen bindingstid."],
+  ["Hvor lang tid tar det?", "En enkel bedriftsnettside tar som regel rundt to uker. Større sider tar fire til seks uker."],
+];
+const DRAFT_KEY = "idweb-quote-draft";
 const SUMMARY_ORDER = ["Behov", "Ekstra", "Sider", "Nettside", "Bransje", "Klart", "Melding", "Kontakt"];
 
 /** Where focus goes when a field is wrong. */
@@ -50,7 +59,7 @@ const FIELD_TARGET: Partial<Record<QuoteField, string>> = {
  * IDweb replies with a price offer. Remounted with a new key for «Send en ny forespørsel», which also resets the
  * action state.
  */
-export function QuoteSection() {
+export function QuoteSection({ preset, intro = true }: { preset?: QuotePreset; intro?: boolean } = {}) {
   const [round, setRound] = useState(0);
   return (
     <section className="qt" id="kontakt" aria-labelledby="qt-h">
@@ -58,13 +67,22 @@ export function QuoteSection() {
         {/* eslint-disable-next-line @next/next/no-img-element -- the moment's vector aurora layer, reused */}
         <img src="/images/bjorvika/nordlys-lys.svg" alt="" loading="lazy" decoding="async" />
       </div>
-      <QuoteWizard key={round} onReset={() => setRound((r) => r + 1)} />
+      <QuoteWizard key={round} intro={intro} preset={round === 0 ? preset : undefined} onReset={() => setRound((r) => r + 1)} />
     </section>
   );
 }
 
-function QuoteWizard({ onReset }: { onReset: () => void }) {
-  const [q, setQ] = useState<Quote>(EMPTY_QUOTE);
+/** What a service page already knows the visitor is looking at: a new site, or one of the extras. */
+export type QuotePreset = "ny" | (typeof QUOTE_EXTRAS)[number]["id"];
+
+function presetQuote(preset?: QuotePreset): Quote {
+  if (!preset) return EMPTY_QUOTE;
+  if (preset === "ny") return { ...EMPTY_QUOTE, mode: "ny" };
+  return { ...EMPTY_QUOTE, extras: [preset] };
+}
+
+function QuoteWizard({ onReset, preset, intro }: { onReset: () => void; preset?: QuotePreset; intro: boolean }) {
+  const [q, setQ] = useState<Quote>(() => presetQuote(preset));
   const [at, setAt] = useState(0);
   const [back, setBack] = useState(false);
   const [errors, setErrors] = useState<QuoteErrors>({});
@@ -79,10 +97,42 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
     loadedAt.current = Date.now();
   }, []);
 
+  // The answers so far survive a reload in this tab (sessionStorage, so nothing personal outlives the tab); a finished
+  // request clears them. The draft keeps when it was started, so a restored request is not mistaken for a bot by the
+  // server's 3-second fill-time check.
+  const [restored, setRestored] = useState(false);
+  const hydrated = useRef(false);
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const d = JSON.parse(raw) as { q?: Partial<Quote>; at?: number; started?: number };
+        if (typeof d.started === "number" && d.started < loadedAt.current) loadedAt.current = d.started;
+        if (d.q && typeof d.q === "object") {
+          // read after mount on purpose: sessionStorage does not exist on the server, so reading it in render would
+          // break hydration
+          // eslint-disable-next-line react-hooks/set-state-in-effect
+          setQ({ ...EMPTY_QUOTE, ...d.q });
+          setAt(typeof d.at === "number" ? d.at : 0);
+          setRestored(true);
+        }
+      }
+    } catch {}
+    hydrated.current = true;
+  }, []);
+
   const steps: Step[] = q.mode === "har" ? ["behov", "om", "kontakt"] : ["behov", "omfang", "om", "kontakt"];
   const i = Math.min(at, steps.length - 1);
   const step = steps[i];
   const sent = !!state?.success;
+
+  useEffect(() => {
+    if (!hydrated.current) return;
+    try {
+      if (sent || JSON.stringify(q) === JSON.stringify(presetQuote(preset))) sessionStorage.removeItem(DRAFT_KEY);
+      else sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ q, at, started: loadedAt.current }));
+    } catch {}
+  }, [q, at, sent, preset]);
 
   // After moving between steps (not on first load), put focus on the new question and keep the card in view.
   useEffect(() => {
@@ -98,11 +148,12 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
 
   const set = <K extends QuoteField>(key: K, value: Quote[K]) => {
     setQ((prev) => ({ ...prev, [key]: value }));
-    if (errors[key] || (key === "mode" && errors.extras)) setErrors({});
+    // clear only what this change fixes; other fields keep their message until they are fixed too
+    if (errors[key] || (key === "mode" && errors.extras)) setErrors((prev) => { const next = { ...prev }; delete next[key]; if (key === "mode") delete next.extras; return next; });
   };
   const toggle = (key: "extras" | "pageTypes", value: string) => {
     setQ((prev) => ({ ...prev, [key]: prev[key].includes(value) ? prev[key].filter((v) => v !== value) : [...prev[key], value] }));
-    if (errors[key]) setErrors({});
+    if (errors[key]) setErrors((prev) => { const next = { ...prev }; delete next[key]; return next; });
   };
 
   function onSubmit(ev: FormEvent<HTMLFormElement>) {
@@ -147,22 +198,26 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
   const aboutEmpty = !q.url.trim() && !q.industry.trim() && !q.when && !q.message.trim();
   const firstName = q.name.trim().split(/\s+/)[0];
 
+  // the server runs the same checks; if it still finds a wrong field, show it at that field, not only in the alert
+  const serverErrors = state && !state.success ? state.errors ?? {} : {};
+  const errOf = (key: QuoteField) => errors[key] ?? serverErrors[key];
   const fieldProps = (key: QuoteField) => ({
-    "aria-invalid": errors[key] ? true : undefined,
-    "aria-describedby": errors[key] ? `${FIELD_TARGET[key]}-err` : undefined,
+    "aria-invalid": errOf(key) ? true : undefined,
+    "aria-describedby": errOf(key) ? `${FIELD_TARGET[key]}-err` : undefined,
   });
   const fieldError = (key: QuoteField) =>
-    errors[key] ? <span className="qt-fmsg" id={`${FIELD_TARGET[key]}-err`}>{errors[key]}</span> : null;
+    errOf(key) ? <span className="qt-fmsg" id={`${FIELD_TARGET[key]}-err`}>{errOf(key)}</span> : null;
   const groupError = (key: QuoteField) => (errors[key] ? <p className="qt-gerr" role="alert">{errors[key]}</p> : null);
 
   return (
     <div className="wrap">
       <div className="qt-g">
         <div className="qt-side">
-          <h2 id="qt-h">
+          {/* /kontakt has its own page heading above, so it leaves these two out instead of saying it twice */}
+          <h2 id="qt-h" className={intro ? undefined : "sr"}>
             La oss lage noe dere blir <Marker>stolte</Marker> av.
           </h2>
-          <p className="qt-lede">Fortell oss litt om bedriften, så regner vi på det og sender et pristilbud. Det tar et minutt, og det er helt uforpliktende.</p>
+          <p className="qt-lede" hidden={!intro}>Svar på noen korte spørsmål, så tar vi kontakt for en gratis prat og sender dere et pristilbud. Det tar et minutt, og det er helt uforpliktende.</p>
           <ul className="qt-terms">
             {QUOTE_TERMS.map((t) => <li key={t}>{t}</li>)}
           </ul>
@@ -199,6 +254,14 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
             </div>
           ) : (
             <>
+              {restored && (
+                <p className="qt-restored">
+                  Vi tok vare på svarene dere ga sist.{" "}
+                  <button type="button" onClick={() => { try { sessionStorage.removeItem(DRAFT_KEY); } catch {} onReset(); }}>
+                    Start på nytt
+                  </button>
+                </p>
+              )}
               <ol className="qt-prog" aria-label="Fremdrift">
                 {steps.map((s, k) => (
                   <li key={s} className={k < i ? "done" : k === i ? "cur" : undefined} aria-current={k === i ? "step" : undefined}>
@@ -207,6 +270,7 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
                   </li>
                 ))}
               </ol>
+              <p className="qt-stepof" aria-hidden="true">Steg {i + 1} av {steps.length}: {STEP_LABEL[step]}</p>
               {strip.length > 0 && step !== "kontakt" && (
                 <p className="qt-strip"><b>Så langt:</b> {strip.join(" · ")}</p>
               )}
@@ -253,7 +317,8 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
                     <p className="qt-sub">Et anslag holder. Vi går gjennom det sammen.</p>
                     <div className="qt-blk">
                       <h4 id="qt-pages-h">Omtrent hvor mange sider?</h4>
-                      <div className="qt-pills" role="group" aria-labelledby="qt-pages-h">
+                      <p className="qt-hint" id="qt-pages-hint">En side er alt som har sin egen lenke i menyen, som «Om oss» eller «Kontakt». Usikker? Velg «Vet ikke».</p>
+                      <div className="qt-pills" role="group" aria-labelledby="qt-pages-h" aria-describedby="qt-pages-hint">
                         {QUOTE_PAGE_COUNTS.map(([v], k) => (
                           <button key={v} id={`qt-pages-${k}`} type="button" className="qt-pill" aria-pressed={q.pages === v} onClick={() => set("pages", v)}>
                             {v}
@@ -284,7 +349,7 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
                     <div className="qt-two">
                       <div className="qt-fld">
                         <label htmlFor="qt-url">{q.mode === "har" ? "Nettsiden dere har" : "Nettsiden dere har i dag"}</label>
-                        <input id="qt-url" type="text" inputMode="url" autoComplete="url" placeholder="bedriften.no" maxLength={QUOTE_LIMITS.url} value={q.url} onChange={(e) => set("url", e.target.value)} {...fieldProps("url")} />
+                        <input id="qt-url" type="text" inputMode="url" autoComplete="url" placeholder="bedriften.no" maxLength={QUOTE_LIMITS.url} value={q.url} onChange={(e) => set("url", e.target.value)} onBlur={() => set("url", q.url.replace(/\s+/g, ""))} {...fieldProps("url")} />
                         {fieldError("url")}
                       </div>
                       <div className="qt-fld">
@@ -314,6 +379,7 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
                 {step === "kontakt" && (
                   <>
                     <h3 ref={headRef} tabIndex={-1} className="qt-q">Hvem skal få tilbudet?</h3>
+                    <p className="qt-sub">Alt unntatt telefon må fylles ut.</p>
                     <div className="qt-two">
                       <div className="qt-fld">
                         <label htmlFor="qt-name">Navn</label>
@@ -327,7 +393,7 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
                       </div>
                       <div className="qt-fld">
                         <label htmlFor="qt-email">E-post</label>
-                        <input id="qt-email" type="email" autoComplete="email" placeholder="kari@bedrift.no" value={q.email} onChange={(e) => set("email", e.target.value)} {...fieldProps("email")} />
+                        <input id="qt-email" type="email" autoComplete="email" placeholder="kari@bedrift.no" value={q.email} onChange={(e) => set("email", e.target.value)} onBlur={() => { const m = q.email.trim() && checkContact(q).email; if (m) setErrors((prev) => ({ ...prev, email: m })); }} {...fieldProps("email")} />
                         {fieldError("email")}
                       </div>
                       <div className="qt-fld">
@@ -376,6 +442,18 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
             </>
           )}
         </form>
+
+        {/* beside the card under the promise on wide screens; after the card on phones, so the first question comes first */}
+        <div className="qt-faq">
+          <h3>Før dere sender</h3>
+          {QUOTE_FAQ.map(([qq, a]) => (
+            <details key={qq}>
+              <summary>{qq}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+          <Link href="/faq" className="qt-faq-more">Flere spørsmål og svar</Link>
+        </div>
       </div>
     </div>
   );

@@ -117,8 +117,8 @@ export default function OmOssPage() {
           <div className="om-hero-side">
             <p className="lede">{ABOUT_HERO.lede}</p>
             <div className="actions">
-              <Link href="/kontakt" className="btn">
-                Ta kontakt <Arrow />
+              <Link href="/kontakt" className="btn book">
+                Book en gratis prat <Arrow />
               </Link>
               <a href="#ordene" className="link">
                 Les hva de sier
@@ -137,7 +137,7 @@ export default function OmOssPage() {
       <section id="ordene" className="sec alt" aria-labelledby="ordene-h">
         <div className="wrap">
           <div className="sec-h wide">
-            <h2 id="ordene-h">Det de sier, og hva det betyr for deg.</h2>
+            <h2 id="ordene-h">Det de sier, og hva det betyr for dere.</h2>
             <p>Fire ting kundene våre trekker frem, med setninger hentet ordrett fra det de skrev til oss.</p>
           </div>
           <div className="om-chs">

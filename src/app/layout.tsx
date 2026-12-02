@@ -7,6 +7,7 @@ import "./globals.css";
 // A · Klar styles, all scoped under .ka, so loading them site-wide changes nothing outside the redesigned pages.
 import "@/styles/a-klar.css";
 import "@/styles/a-klar-pages.css";
+import "@/styles/impeccable-fixes.css";
 
 // One family, weight-driven hierarchy — Geist carries both headings and body.
 const geistSans = Geist({

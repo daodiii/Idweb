@@ -100,7 +100,8 @@ export function Testimonials() {
           </div>
         </div>
 
-        <div className="tm-logos" role="group" aria-label="Velg kunde">
+        <p className="tm-pick" id="tm-pick">Velg en kunde for å lese hva de sier</p>
+        <div className="tm-logos" role="group" aria-labelledby="tm-pick">
           {TESTIMONIALS.map((t, i) => (
             <button
               key={t.id}

@@ -18,7 +18,7 @@ export function QuoteChapter({ chapter, index, flip, children }: QuoteChapterPro
     <article className={`om-ch${flip ? " flip" : ""}`} aria-labelledby={`om-ch-${chapter.client}`}>
       <figure className={`om-q om-q-${chapter.client}${chapter.quote.length > 90 ? " long" : ""}`}>
         <p className="om-q-n">
-          {String(index + 1).padStart(2, "0")} — {chapter.theme}
+          {String(index + 1).padStart(2, "0")} · {chapter.theme}
         </p>
         <blockquote>«{chapter.quote}»</blockquote>
         <figcaption>{chapter.name}</figcaption>

@@ -96,7 +96,7 @@ export function SeoPage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteSection preset="seo" />
     </ServiceShell>
   );
 }

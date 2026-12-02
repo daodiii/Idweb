@@ -132,7 +132,7 @@ export function NettbutikkPage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteSection preset="butikk" />
     </ServiceShell>
   );
 }

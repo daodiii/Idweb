@@ -26,7 +26,7 @@ export default function KundecaserPage() {
     <div className="ka kc">
       <BreadcrumbJsonLd items={CRUMBS} />
 
-      <PageHead crumbs={CRUMBS} title="Kundecaser" lede="Slik laget vi nettsidene til to av kundene våre." />
+      <PageHead crumbs={CRUMBS} title="Kundecaser" lede="Slik laget vi nettsidene til MK Auto og Kongsvinger Tannhelse, og flere sider vi har laget for kundene våre." />
 
       <section className="kc-sec" aria-label="Kundecaser">
         <div className="wrap">
@@ -54,6 +54,36 @@ export default function KundecaserPage() {
                 </Link>
               </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* the two other clients on the homepage, so both pages show the same work; no full case yet, and no link to a
+          client domain that still serves an older site */}
+      <section className="kc-more" aria-labelledby="kc-more-h">
+        <div className="wrap">
+          <h2 id="kc-more-h">Flere nettsider vi har laget</h2>
+          <ul>
+            <li>
+              <figure>
+                <span className="shot">
+                  <Image src="/images/arbeid/ringebu-desktop-hd.webp" alt="Forsiden til Ringebu Tannlegesenter på PC: «Hos oss er du i trygge hender»" fill sizes="(max-width: 700px) 100vw, 560px" style={{ objectFit: "cover", objectPosition: "top" }} />
+                </span>
+                <figcaption><b>Ringebu Tannlegesenter</b> · Tannlegesenter i Ringebu</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <span className="shot kc-phones">
+                  {["iqra-mobil-1-v2", "iqra-mobil-2-v2", "iqra-mobil-3-v2"].map((f, i) => (
+                    <span key={f} className="kc-phone">
+                      <Image src={`/images/arbeid/${f}.webp`} alt={i === 1 ? "Iqra Senter på mobil: «Hvilken dør er din?»" : ""} fill sizes="160px" style={{ objectFit: "cover", objectPosition: "top" }} />
+                    </span>
+                  ))}
+                </span>
+                <figcaption><b>Iqra Senter</b> · Lærings- og aktivitetssenter i Oslo</figcaption>
+              </figure>
+            </li>
           </ul>
         </div>
       </section>

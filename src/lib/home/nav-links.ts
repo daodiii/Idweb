@@ -25,4 +25,5 @@ export const LINKS: readonly NavLink[] = [
   },
   { href: "/referanser", label: "Kundecaser" },
   { href: "/om-oss", label: "Om oss" },
+  { href: "/kontakt", label: "Kontakt" },
 ];

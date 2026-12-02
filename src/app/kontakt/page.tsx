@@ -3,7 +3,8 @@ import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { SEO } from "@/lib/content/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { ContactSection } from "@/components/home/contact-section";
+import { QuoteSection } from "@/components/home/quote-section";
+import "@/styles/a-klar-calm.css";
 import { Arrow } from "@/components/home/arrow";
 import { PageHead } from "@/components/klar/page-head";
 
@@ -17,42 +18,36 @@ const CRUMBS = [
 const CONTACT_ROWS = [
   { label: "Telefon", value: "+47 984 06 164", href: "tel:+4798406164", meta: "Hverdager 08–17" },
   { label: "E-post", value: "hei@idweb.no", href: "mailto:hei@idweb.no", meta: "Svar innen 24 timer" },
-  { label: "Åpningstider", value: "Mandag – fredag", href: null, meta: "08:00 – 17:00" },
 ] as const;
 
 const PROCESS_STEPS = [
-  "Vi leser meldingen din og forbereder oss.",
-  "Vi tar kontakt innen 24 timer for en uforpliktende samtale.",
-  "Vi sender deg et skreddersydd tilbud med fast pris.",
-  "Du bestemmer — ingen press, ingen forpliktelser.",
+  "Vi leser forespørselen deres og forbereder oss.",
+  "Vi tar kontakt innen 24 timer for en gratis prat.",
+  "Dere får et skriftlig tilbud med fast pris.",
+  "Dere bestemmer. Ingen press og ingen bindingstid.",
 ];
 
 export default function KontaktPage() {
   return (
-    <div className="ka">
+    <div className="ka kontakt-page">
       <BreadcrumbJsonLd items={CRUMBS} />
 
       <PageHead
         crumbs={CRUMBS}
-        title="La oss snakke ærlig om nettsiden din."
-        lede="Send oss en melding, så tar vi kontakt innen 24 timer. Helt uforpliktende, ingen salgspress, bare en ærlig samtale om hva vi kan gjøre for deg."
+        title="La oss snakke om nettsiden deres."
+        lede="Svar på noen korte spørsmål nedenfor, eller ring oss. Vi tar kontakt innen 24 timer, og praten er gratis og uforpliktende."
       />
 
-      <ContactSection
-        title="Send oss en melding."
-        text="Fortell oss litt om bedriften din og hva du ønsker å oppnå. Jo mer du deler, desto bedre tilbud kan vi gi deg."
-        note={
-          <>
-            Ved å sende inn skjemaet godtar du vår <Link href="/personvern">personvernerklæring</Link>.
-          </>
-        }
-      />
+      {/* the same request form as the homepage, so a visitor meets one form with one set of messages */}
+      <div className="ka calm">
+        <QuoteSection intro={false} />
+      </div>
 
       <section className="sec alt" aria-labelledby="direkte-h">
         <div className="wrap g-split">
           <div>
             <div className="sec-h">
-              <h2 id="direkte-h">Foretrekker du en telefon?</h2>
+              <h2 id="direkte-h">Vil dere heller ringe?</h2>
             </div>
             <dl className="kv">
               {CONTACT_ROWS.map((row) => (
@@ -61,7 +56,7 @@ export default function KontaktPage() {
                     <b>{row.label}</b>
                     <span>{row.meta}</span>
                   </dt>
-                  <dd>{row.href ? <a href={row.href}>{row.value}</a> : row.value}</dd>
+                  <dd><a href={row.href}>{row.value}</a></dd>
                 </div>
               ))}
             </dl>
