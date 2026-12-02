@@ -164,7 +164,7 @@ export function NettsidePage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteSection preset="ny" />
     </ServiceShell>
   );
 }

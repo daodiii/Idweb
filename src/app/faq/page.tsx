@@ -20,7 +20,7 @@ export default function FaqPage() {
       <FaqJsonLd faqs={FAQS} />
       <BreadcrumbJsonLd items={CRUMBS} />
 
-      <PageHead crumbs={CRUMBS} title="Alt du lurer på, besvart uten omveier." lede={FAQ_PAGE.subheadline} />
+      <PageHead crumbs={CRUMBS} title="Alt dere lurer på, besvart uten omveier." lede={FAQ_PAGE.subheadline} />
 
       <section className="sec" aria-labelledby="svar-h">
         <div className="wrap g-2">
@@ -33,9 +33,9 @@ export default function FaqPage() {
       </section>
 
       <CtaCard
-        title="Spørsmålet ditt ikke her?"
-        text="Skriv eller ring, så får du et konkret svar innen 24 timer. Uforpliktende og uten salgsprat."
-        button="Ta kontakt"
+        title="Finner dere ikke svaret?"
+        text="Skriv eller ring, så får dere et konkret svar innen 24 timer. Uforpliktende og uten salgsprat."
+        button="Book en gratis prat"
       />
     </div>
   );

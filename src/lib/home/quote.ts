@@ -86,7 +86,7 @@ export function checkSize(q: Quote): QuoteErrors {
 /** The optional context: only lengths can be wrong. */
 export function checkAbout(q: Quote): QuoteErrors {
   const e: QuoteErrors = {};
-  if (q.url.trim().length > QUOTE_LIMITS.url || /\s/.test(q.url.trim())) e.url = "Sjekk nettadressen. Den ser ikke riktig ut.";
+  if (q.url.trim().length > QUOTE_LIMITS.url) e.url = "Nettadressen er for lang.";
   if (q.industry.trim().length > QUOTE_LIMITS.industry) e.industry = "Bransjen er for lang.";
   if (q.message.trim().length > QUOTE_LIMITS.message) e.message = "Meldingen er for lang (maks 5000 tegn).";
   return e;
@@ -99,13 +99,15 @@ export function checkContact(q: Quote): QuoteErrors {
   const company = q.company.trim();
   const email = q.email.trim();
   const phone = q.phone.trim();
-  if (!name) e.name = "Skriv navnet ditt.";
+  if (!name) e.name = "Skriv navnet på den vi skal snakke med.";
   else if (name.length > QUOTE_LIMITS.name) e.name = "Navnet er for langt.";
   if (!company) e.company = "Skriv navnet på bedriften.";
   else if (company.length > QUOTE_LIMITS.company) e.company = "Bedriftsnavnet er for langt.";
   if (!email) e.email = "Skriv e-posten deres, så vi vet hvor tilbudet skal.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) e.email = "Sjekk e-postadressen. Den ser ikke riktig ut.";
-  if (phone && !/^[\d\s\-+()]{5,20}$/.test(phone)) e.phone = "Sjekk telefonnummeret. Det ser ikke riktig ut.";
+  else if (!email.includes("@")) e.email = "Adressen mangler @, for eksempel kari@bedrift.no.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = "Adressen mangler endelsen etter punktum, for eksempel .no eller .com.";
+  else if (email.length > 254) e.email = "E-postadressen er for lang.";
+  if (phone && !/^[\d\s\-+()]{5,20}$/.test(phone)) e.phone = "Sjekk telefonnummeret. Bruk bare tall, for eksempel 900 00 000.";
   return e;
 }
 
@@ -124,7 +126,7 @@ export function quoteFromForm(form: FormData): Quote {
     extras: many("extras", QUOTE_EXTRAS.map((x) => x.id)),
     pages: mode === "ny" ? pick("pages", QUOTE_PAGE_COUNTS.map(([v]) => v)) : null,
     pageTypes: mode === "ny" ? many("pageTypes", QUOTE_PAGE_TYPES) : [],
-    url: text("url"),
+    url: text("url").replace(/\s+/g, ""),
     industry: text("industry"),
     when: pick("when", QUOTE_WHEN),
     message: text("message"),

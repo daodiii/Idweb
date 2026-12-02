@@ -18,7 +18,7 @@ export const SEO = {
       "Nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, drift og kundeportal. Alt bedriften trenger på nett, fra én leverandør.",
   },
   about: {
-    title: "Om oss — kundene forteller",
+    title: "Om oss: kundene forteller",
     description:
       "Hvordan er det å jobbe med IDweb? Kundene våre forteller med egne ord. Et webbyrå i Oslo for nettsider, timebestilling, nettbutikk og kundeportaler.",
   },
@@ -28,7 +28,7 @@ export const SEO = {
       "Finn svar på vanlige spørsmål om nettsider, priser, SEO, hosting og vedlikehold. Alt du lurer på om å lage nettside for bedriften din.",
   },
   contact: {
-    title: "Kontakt oss — Få et gratis tilbud på ny nettside",
+    title: "Kontakt oss: få et gratis tilbud på ny nettside",
     description:
       "Ta kontakt for en uforpliktende samtale om din nye nettside. Vi svarer innen 24 timer. Ring, send e-post eller bruk kontaktskjemaet.",
   },

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookLink } from "@/components/home/book-link";
 import type { ReactNode } from "react";
 import { MarkerReveal } from "@/components/home/marker-reveal";
 import { ButtonGlow } from "@/components/home/button-glow";
@@ -104,9 +105,9 @@ export function Crumbs({ current }: { current: string }) {
 
 export function BookButton({ children = "Book en gratis prat" }: { children?: ReactNode }) {
   return (
-    <Link className="btn book" href="#kontakt">
+    <BookLink className="btn book">
       {children} <Arrow />
-    </Link>
+    </BookLink>
   );
 }
 

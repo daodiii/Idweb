@@ -115,7 +115,7 @@ export function ChatbotPage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteSection preset="chat" />
     </ServiceShell>
   );
 }

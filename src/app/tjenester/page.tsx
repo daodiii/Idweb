@@ -37,7 +37,7 @@ export default function TjenesterPage() {
             <div>
               <p className="sp-lede">{HEAD.lede}</p>
               <div className="sp-acts">
-                <BookButton>Få et uforpliktende tilbud</BookButton>
+                <BookButton />
               </div>
             </div>
           </div>

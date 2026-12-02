@@ -125,7 +125,7 @@ export function TimebestillingPage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteSection preset="booking" />
     </ServiceShell>
   );
 }

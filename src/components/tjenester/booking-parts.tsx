@@ -9,7 +9,7 @@ export function BookingWidget({ compact = false }: { compact?: boolean }) {
         <b>Bjølsen Fysioterapi</b>
         <span className="tb-pill-btn">Bestill time</span>
       </div>
-      <h4>Når vil du komme?</h4>
+      <p className="tb-h">Når vil du komme?</p>
       <p className="tb-sub">Første konsultasjon · 60 min</p>
       <div className="tb-days">
         {DAYS.map(([d, n], i) => (

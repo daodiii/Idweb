@@ -67,8 +67,8 @@ export const SERVICES: CanvasService[] = [
   },
   {
     k: "seo",
-    title: "SEO og synlighet i AI",
-    tab: "Synlighet",
+    title: "SEO og AI-synlighet",
+    tab: "SEO",
     client: "Lia Tannklinikk",
     color: "#0B7285",
     text: "Innhold og strukturerte data som gjør det lett for Google, kart og AI-søk å forstå hva dere gjør.",

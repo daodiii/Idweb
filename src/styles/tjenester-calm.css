@@ -112,7 +112,7 @@
 .ka.calm.sp .tb-widget-top{display:flex;align-items:center;gap:10px;font-size:15px}
 .ka.calm.sp .tb-dot{width:22px;height:22px;border-radius:50%;background:var(--cobalt)}
 .ka.calm.sp .tb-pill-btn{margin-left:auto;padding:6px 12px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-size:12.5px;font-weight:600}
-.ka.calm.sp .tb-widget h4{margin:22px 0 2px;font-size:20px;font-weight:600;letter-spacing:-.015em}
+.ka.calm.sp .tb-widget .tb-h{margin:22px 0 2px;font-size:20px;font-weight:600;letter-spacing:-.015em}
 .ka.calm.sp .tb-sub{margin:0 0 16px;font-size:14px;color:var(--muted)}
 .ka.calm.sp .tb-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .ka.calm.sp .tb-days span{padding:8px 0;border:1px solid var(--line-strong);border-radius:12px;text-align:center;font-size:16px;font-weight:600}

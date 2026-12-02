@@ -60,36 +60,23 @@ export function CookieConsent() {
       role="dialog"
       aria-label="Informasjonskapsler"
       aria-describedby="cookie-desc"
-      className={`fixed inset-x-4 bottom-4 z-[90] font-[family-name:var(--font-jakarta)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[380px] ${
+      className={`fixed inset-x-3 bottom-3 z-[90] font-[family-name:var(--font-jakarta)] sm:inset-x-auto sm:left-1/2 sm:w-[min(760px,calc(100vw-48px))] sm:-translate-x-1/2 ${
         exiting ? "animate-cookie-exit" : "animate-cookie-enter"
       }`}
     >
-      <div className="rounded-2xl border border-[#E6E7EC] bg-white p-5 text-[#131A3A] shadow-[0_1px_2px_rgba(19,26,58,0.06),0_24px_48px_-20px_rgba(19,26,58,0.35)]">
-        <p className="text-[15px] font-semibold">Informasjonskapsler</p>
-        <p id="cookie-desc" className="mt-1.5 text-sm leading-relaxed text-[#4B5170]">
-          Vi bruker informasjonskapsler for å se hvordan siden blir brukt. Du velger selv.{" "}
-          <a
-            href="/personvern"
-            className="font-medium text-[#04754E] underline decoration-[#04754E]/30 underline-offset-2 transition-colors hover:decoration-[#04754E]"
-          >
+      {/* a slim bar along the bottom edge instead of a card, so it never sits over a heading or a form */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#E6E7EC] bg-white px-4 py-3 text-[#131A3A] shadow-[0_1px_2px_rgba(19,26,58,0.06),0_18px_40px_-22px_rgba(19,26,58,0.35)] sm:flex-row sm:items-center sm:gap-5 sm:py-2.5 sm:pl-5 sm:pr-2.5">
+        <p id="cookie-desc" className="text-sm leading-snug text-[#4B5170] sm:flex-1">
+          <b className="font-semibold text-[#131A3A]">Informasjonskapsler:</b> vi ser hvordan siden blir brukt, hvis dere godtar.{" "}
+          <a href="/personvern" className="font-medium text-[#04754E] underline decoration-[#04754E]/30 underline-offset-2 transition-colors hover:decoration-[#04754E]">
             Les mer
           </a>
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => handleChoice("necessary")}
-            className="h-11 rounded-full border border-[#D8DAE2] text-sm font-semibold text-[#131A3A] transition-[background-color,transform] duration-150 hover:bg-[#F1F1EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754E] active:scale-[0.97]"
-            style={{ transitionTimingFunction: ease }}
-          >
+        <div className="grid grid-cols-2 gap-2 sm:flex">
+          <button type="button" onClick={() => handleChoice("necessary")} className="inline-flex h-10 shrink-0 items-center justify-center rounded-full border border-[#D8DAE2] bg-white px-5 text-sm font-semibold text-[#131A3A] transition-[background-color,transform] duration-150 hover:bg-[#F1F1EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754E] active:scale-[0.97]" style={{ transitionTimingFunction: ease }}>
             Avvis
           </button>
-          <button
-            type="button"
-            onClick={() => handleChoice("all")}
-            className="h-11 rounded-full border border-[#D8DAE2] text-sm font-semibold text-[#131A3A] transition-[background-color,transform] duration-150 hover:bg-[#F1F1EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754E] active:scale-[0.97]"
-            style={{ transitionTimingFunction: ease }}
-          >
+          <button type="button" onClick={() => handleChoice("all")} className="inline-flex h-10 shrink-0 items-center justify-center rounded-full border border-[#D8DAE2] bg-white px-5 text-sm font-semibold text-[#131A3A] transition-[background-color,transform] duration-150 hover:bg-[#F1F1EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754E] active:scale-[0.97]" style={{ transitionTimingFunction: ease }}>
             Godta
           </button>
         </div>

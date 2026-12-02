@@ -8,7 +8,7 @@ import { SERVICE_PAGES, type ServicePageSlug } from "@/components/tjenester/page
 
 export const HEAD = {
   title: "Alt bedriften trenger på nett, fra én leverandør.",
-  lede: "Nettsiden, systemene bak og driften etterpå. Vi tar oss av hele prosessen, så du kan fokusere på det du gjør best.",
+  lede: "Nettsiden, systemene bak og driften etterpå. Vi tar oss av hele prosessen, så dere kan bruke tiden på det dere gjør best.",
 };
 
 export const SECTION = {

@@ -124,7 +124,7 @@ export function VedlikeholdPage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteSection preset="drift" />
     </ServiceShell>
   );
 }

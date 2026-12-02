@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { BookLink } from "@/components/home/book-link";
 import { Marker } from "@/components/home/marker";
 import { HeroParallax } from "@/components/home/hero-parallax";
 
@@ -19,12 +19,12 @@ export function Hero() {
             Vi lager nettsiden dere kan være <Marker>stolte</Marker> over.
           </h1>
           <div className="actions">
-            <Link className="btn book" href="/#kontakt">
+            <BookLink className="btn book">
               Book en gratis prat
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
-            </Link>
+            </BookLink>
           </div>
         </div>
 
