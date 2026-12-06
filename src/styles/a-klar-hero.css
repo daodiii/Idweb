@@ -1,0 +1,41 @@
+/* ---------- hero with one nature photograph (components/home/hero.tsx) ----------
+   «panorama»: the words on the paper ground, the photograph edge to edge below them.
+   «over»: the photograph fills the first screen under the header and the words sit on its dark sky, over a neutral scrim.
+   The photograph settles from a slight zoom once; the words rise in after it. Reduced motion holds both still. */
+.ka.calm .hero.hf{position:relative;padding:0;overflow:clip}
+.ka.calm .hf .hf-head{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;position:relative;z-index:1}
+.ka.calm .hf h1{margin:0;max-width:none;font-family:var(--font);font-weight:500;font-size:clamp(38px,10.4vw,56px);line-height:1.03;
+  letter-spacing:-.035em;text-wrap:balance;color:var(--forest)}
+.ka.calm .hf-side{display:grid;gap:24px;align-content:end}
+.ka.calm .hf-lede{margin:0;max-width:44ch;font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:var(--ink);text-wrap:pretty}
+.ka.calm .hf-pic{position:relative;overflow:hidden;background:#2a2622}
+.ka.calm .hf-pic img{object-fit:cover;animation:hf-settle 2.6s var(--out) both}
+.ka.calm .hf :is(h1,.hf-lede,.actions){animation:hf-rise .9s var(--out) both}
+.ka.calm .hf .hf-lede{animation-delay:.08s}
+.ka.calm .hf .actions{animation-delay:.16s}
+@keyframes hf-settle{from{transform:scale(1.07)}to{transform:none}}
+@keyframes hf-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ka.calm .hf :is(.hf-pic img,h1,.hf-lede,.actions){animation:none}}
+
+/* panorama */
+.ka.calm .hf-panorama{display:flex;flex-direction:column}
+.ka.calm .hf-panorama .hf-head{order:1;padding-block:36px 36px}
+.ka.calm .hf-panorama .hf-pic{order:2;height:clamp(340px,56svh,760px)}
+@media (min-width:1080px){
+  .ka.calm .hf-panorama .hf-head{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:end;gap:72px;padding-block:56px 52px}
+  .ka.calm .hf-panorama h1{font-size:clamp(56px,5.5vw,88px)}
+  .ka.calm .hf-panorama .hf-pic{height:clamp(420px,62svh,820px)}
+}
+
+/* over the photograph */
+.ka.calm .hf-over{min-height:clamp(600px,calc(100svh - 72px),940px);display:grid}
+.ka.calm .hf-over .hf-pic{position:absolute;inset:0}
+.ka.calm .hf-over .hf-pic::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,12,10,.55) 0%,rgba(8,12,10,.28) 46%,rgba(8,12,10,0) 72%)} /* taste-skill-ignore: neutral scrim under text on the photograph */
+.ka.calm .hf-over .hf-head{align-content:start;padding-block:clamp(48px,11svh,128px) 64px;max-width:calc(820px + 2 * max(7vw,calc((100% - 1320px) / 2)))}
+.ka.calm .hf-over h1{color:#FAF8F4}
+.ka.calm .hf-over .hf-lede{max-width:52ch;color:rgba(250,248,244,.9)}
+.ka.calm .hf-over .btn{--cone-light:#fff;--cone:#fff;--cone-deep:#DCE7DE;--cone-ink:var(--forest)}
+@media (min-width:1080px){
+  .ka.calm .hf-over h1{font-size:clamp(56px,5.5vw,88px)}
+}
