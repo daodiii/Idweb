@@ -4,7 +4,7 @@
  * All data is hardcoded (no user input) — safe to render server-side.
  */
 
-const SITE = "https://www.idweb.no";
+const SITE = "https://www.nidus.no";
 
 const LOGO = {
   "@type": "ImageObject",
@@ -30,14 +30,14 @@ const SERVICES = [
 const BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://www.idweb.no/#business",
+  "@id": "https://www.nidus.no/#business",
   name: "Nidus",
   // The Brønnøysund-registered name of org.nr 837 228 972; Nidus is the trading name, IDweb the earlier one.
   legalName: "Ilyas Solutions",
   alternateName: "IDweb",
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold.",
-  url: "https://www.idweb.no",
+  url: "https://www.nidus.no",
   telephone: "+4798406164",
   email: "hei@idweb.no",
   taxID: "837228972",
@@ -108,13 +108,13 @@ const BUSINESS_SCHEMA = {
 const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://www.idweb.no/#website",
+  "@id": "https://www.nidus.no/#website",
   name: "Nidus",
-  url: "https://www.idweb.no",
+  url: "https://www.nidus.no",
   description:
     "Skreddersydde nettsider, SEO og vedlikehold for norske bedrifter.",
   publisher: {
-    "@id": "https://www.idweb.no/#business",
+    "@id": "https://www.nidus.no/#business",
   },
   inLanguage: "nb-NO",
 };
@@ -179,27 +179,27 @@ export function BlogPostJsonLd({
     "@type": "BlogPosting",
     headline: title,
     description,
-    url: `https://www.idweb.no/blogg/${slug}`,
+    url: `https://www.nidus.no/blogg/${slug}`,
     // The same 1200x630 card the page's og:image uses (src/app/og/[image]/route.tsx).
     image: {
       "@type": "ImageObject",
-      url: `https://www.idweb.no/og/blogg-${slug}.png`,
+      url: `https://www.nidus.no/og/blogg-${slug}.png`,
       width: 1200,
       height: 630,
     },
     datePublished: publishedDate,
     dateModified: publishedDate,
     author: {
-      "@id": "https://www.idweb.no/#business",
+      "@id": "https://www.nidus.no/#business",
     },
     publisher: {
-      "@id": "https://www.idweb.no/#business",
+      "@id": "https://www.nidus.no/#business",
     },
     articleSection: category,
     inLanguage: "nb-NO",
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://www.idweb.no/blogg/${slug}`,
+      "@id": `https://www.nidus.no/blogg/${slug}`,
     },
   };
 
@@ -223,7 +223,7 @@ export function BreadcrumbJsonLd({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `https://www.idweb.no${item.href}`,
+      item: `https://www.nidus.no${item.href}`,
     })),
   };
 
@@ -249,7 +249,7 @@ export function ServiceJsonLd({
   basePath?: string;
   areaServed?: { "@type": "Country" | "City"; name: string };
 }) {
-  const url = `https://www.idweb.no/${[basePath, slug].filter(Boolean).join("/")}`;
+  const url = `https://www.nidus.no/${[basePath, slug].filter(Boolean).join("/")}`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -258,7 +258,7 @@ export function ServiceJsonLd({
     description,
     url,
     provider: {
-      "@id": "https://www.idweb.no/#business",
+      "@id": "https://www.nidus.no/#business",
     },
     areaServed,
   };

@@ -87,7 +87,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           >
             Book en gratis prat
           </span>
-          <span style={{ fontSize: 24, fontWeight: 600, color: "#56665C" }}>idweb.no · Oslo</span>
+          <span style={{ fontSize: 24, fontWeight: 600, color: "#56665C" }}>nidus.no · Oslo</span>
         </div>
       </div>
     ),

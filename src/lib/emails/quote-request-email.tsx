@@ -24,11 +24,11 @@ export function QuoteRequestEmail({ name, company, email, phone, rows }: QuoteRe
   return (
     <Html lang="nb">
       <Head />
-      <Preview>Tilbudsforespørsel fra {company} via idweb.no</Preview>
+      <Preview>Tilbudsforespørsel fra {company} via nidus.no</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
           <Heading style={styles.heading}>Ny tilbudsforespørsel</Heading>
-          <Text style={styles.subheading}>Sendt fra «Få et pristilbud» på forsiden av idweb.no</Text>
+          <Text style={styles.subheading}>Sendt fra «Få et pristilbud» på forsiden av nidus.no</Text>
           <Hr style={styles.hr} />
 
           {rows.map(([label, value]) => (
@@ -61,7 +61,7 @@ export function QuoteRequestEmail({ name, company, email, phone, rows }: QuoteRe
 
           <Hr style={styles.hr} />
           <Text style={styles.footer}>
-            Denne e-posten ble sendt automatisk fra idweb.no. Svar direkte til {email}.
+            Denne e-posten ble sendt automatisk fra nidus.no. Svar direkte til {email}.
           </Text>
         </Container>
       </Body>
