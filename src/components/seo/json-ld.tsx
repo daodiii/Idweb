@@ -35,6 +35,12 @@ const BUSINESS_SCHEMA = {
   // The Brønnøysund-registered name of org.nr 837 228 972; Nidus is the trading name, IDweb the earlier one.
   legalName: "Ilyas Solutions",
   alternateName: "IDweb",
+  founder: {
+    "@type": "Person",
+    "@id": `${SITE}/#founder`,
+    name: "Daod Ilyas",
+    worksFor: { "@id": `${SITE}/#business` },
+  },
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold.",
   // "Nidus" is also a Latin word, a medical term and a game character; this tells search engines which one we are.
