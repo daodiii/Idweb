@@ -31,10 +31,10 @@ export const metadata: Metadata = {
   },
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold. Få et uforpliktende tilbud i dag.",
-  metadataBase: new URL("https://www.idweb.no"),
+  metadataBase: new URL("https://www.nidus.no"),
   alternates: {
     languages: {
-      "nb-NO": "https://www.idweb.no",
+      "nb-NO": "https://www.nidus.no",
     },
   },
   // Pages set their own title, address and preview through pageMetadata (lib/metadata.ts); this is only the

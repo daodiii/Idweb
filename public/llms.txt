@@ -9,23 +9,23 @@
 
 ## Tjenester
 
-- [Skreddersydd nettside](https://www.idweb.no/tjenester/nettside): design og kode fra bunnen av, rask på mobil
-- [Timebestilling](https://www.idweb.no/tjenester/timebestilling): kundene bestiller time selv, med bekreftelse og påminnelse
-- [Nettbutikk](https://www.idweb.no/tjenester/nettbutikk): betaling og frakt i én flyt
-- [AI-chatbot](https://www.idweb.no/tjenester/ai-chatbot): svarer på spørsmål og tar imot henvendelser
-- [SEO og AI-synlighet](https://www.idweb.no/tjenester/seo): strukturerte data og innhold for Google, kart og AI-søk
-- [Drift og vedlikehold](https://www.idweb.no/tjenester/vedlikehold): oppdateringer, sikkerhetskopier og endringer
-- [Kundeportal](https://www.idweb.no/tjenester/kundeportal): innlogging for kunder og ansatte
-- [Webbyrå i Oslo](https://www.idweb.no/webbyra-oslo)
+- [Skreddersydd nettside](https://www.nidus.no/tjenester/nettside): design og kode fra bunnen av, rask på mobil
+- [Timebestilling](https://www.nidus.no/tjenester/timebestilling): kundene bestiller time selv, med bekreftelse og påminnelse
+- [Nettbutikk](https://www.nidus.no/tjenester/nettbutikk): betaling og frakt i én flyt
+- [AI-chatbot](https://www.nidus.no/tjenester/ai-chatbot): svarer på spørsmål og tar imot henvendelser
+- [SEO og AI-synlighet](https://www.nidus.no/tjenester/seo): strukturerte data og innhold for Google, kart og AI-søk
+- [Drift og vedlikehold](https://www.nidus.no/tjenester/vedlikehold): oppdateringer, sikkerhetskopier og endringer
+- [Kundeportal](https://www.nidus.no/tjenester/kundeportal): innlogging for kunder og ansatte
+- [Webbyrå i Oslo](https://www.nidus.no/webbyra-oslo)
 
 ## Kundecaser
 
-- [MK Auto](https://www.idweb.no/referanser/mk-auto)
-- [Kongsvinger Tannhelse](https://www.idweb.no/referanser/kongsvinger-tannhelse)
+- [MK Auto](https://www.nidus.no/referanser/mk-auto)
+- [Kongsvinger Tannhelse](https://www.nidus.no/referanser/kongsvinger-tannhelse)
 
 ## Mer
 
-- [Om oss](https://www.idweb.no/om-oss)
-- [Spørsmål og svar](https://www.idweb.no/faq)
-- [Artikler](https://www.idweb.no/blogg)
-- [Kontakt](https://www.idweb.no/kontakt)
+- [Om oss](https://www.nidus.no/om-oss)
+- [Spørsmål og svar](https://www.nidus.no/faq)
+- [Artikler](https://www.nidus.no/blogg)
+- [Kontakt](https://www.nidus.no/kontakt)
