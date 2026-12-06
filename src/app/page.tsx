@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { SEO } from "@/lib/content/seo";
 import { bricolage, figtree, inter, youngSerif } from "@/lib/home/fonts";
-import { Hero, HERO_PHOTOS, type HeroLayout, type HeroPhoto } from "@/components/home/hero";
+import { Hero, HERO_LAYOUTS, HERO_PHOTOS, type HeroLayout, type HeroPhoto } from "@/components/home/hero";
 import { LogoTicker } from "@/components/home/logo-ticker";
 import { WorkSection } from "@/components/home/work-section";
 import { ServicesSection } from "@/components/home/services-section";
@@ -28,16 +28,16 @@ export const metadata: Metadata = pageMetadata({ title: SEO.home.title, descript
  * Its face is Schibsted Grotesk (--font-brand, set on <body>). The client faces (Bricolage, Figtree, Young Serif, Inter)
  * belong to the example clients in the services section and the ticker.
  */
-// PREVIEW ONLY (remove after the pick): ?hero=panorama|over&foto=forste-lys|nordlys|fjordlys
+// PREVIEW ONLY (remove after the pick): ?hero=panorama|over|ordene|dognet|film&foto=forste-lys|nordlys|fjordlys&tid=morgen|dag|natt
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const q = await searchParams;
-  const layout: HeroLayout = q.hero === "over" ? "over" : "panorama";
+  const layout: HeroLayout = HERO_LAYOUTS.includes(q.hero as HeroLayout) ? (q.hero as HeroLayout) : "panorama";
   const photo: HeroPhoto = typeof q.foto === "string" && q.foto in HERO_PHOTOS ? (q.foto as HeroPhoto) : "forste-lys";
   return (
     <div className={`ka calm ${bricolage.variable} ${figtree.variable} ${youngSerif.variable} ${inter.variable}`}>
       <MarkerReveal />
       <ButtonGlow />
-      <Hero layout={layout} photo={photo} />
+      <Hero layout={layout} photo={photo} tid={typeof q.tid === "string" ? q.tid : undefined} />
       <LogoTicker />
       <WorkSection />
       <ServicesSection />
