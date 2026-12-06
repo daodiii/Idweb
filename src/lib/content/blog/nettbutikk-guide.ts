@@ -123,7 +123,7 @@ export const nettbutikkGuide: BlogPost = {
       heading: "Klar for å starte?",
       paragraphs: [
         "En vellykket nettbutikk krever planlegging, riktig teknologi og en gjennomtenkt strategi. Det trenger ikke være vanskelig, men det trenger å gjøres riktig fra starten.",
-        "Vi har hjulpet bedrifter over hele Norge med å bygge nettbutikker som selger. Fra plattformvalg og design til integrasjon med Vipps, Klarna og frakttjenester — vi tar oss av alt det tekniske slik at du kan fokusere på produktene dine.",
+        "Vi lager nettbutikker med betaling og frakt i én flyt, og tar oss av det tekniske, så du kan bruke tiden på produktene dine.",
         "Kontakt oss for en uforpliktende samtale om nettbutikken din — vi gir deg et ærlig estimat og en tydelig plan for å komme i gang.",
       ],
     },

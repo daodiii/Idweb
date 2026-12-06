@@ -41,7 +41,7 @@ export function HomeFooter() {
             </div>
           </div>
           <div className="legal">
-            <span>© {new Date().getFullYear()} Nidus · Ilyas Solutions · Org.nr 837 228 972</span>
+            <span>© {new Date().getFullYear()} Nidus (tidligere IDweb) · Ilyas Solutions · Org.nr 837 228 972</span>
             <span>
               <Link href="/personvern">Personvern</Link>
               <Link href="/vilkar">Vilkår</Link>

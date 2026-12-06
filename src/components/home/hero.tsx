@@ -32,7 +32,7 @@ export function Hero() {
           <div className="ht-stage" aria-hidden="true">
             <div className="ht-in ht-pc">
               <div className="ht-f">
-                <Image src="/images/hero/kongsvinger-landskap-desktop.webp" alt="" fill sizes="(max-width: 1079px) 74vw, 480px" priority />
+                <Image src="/images/hero/kongsvinger-landskap-desktop.webp" alt="" fill sizes="(max-width: 1079px) 74vw, 480px" priority fetchPriority="high" />
                 <i className="ht-m" />
               </div>
             </div>

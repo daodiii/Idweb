@@ -8,7 +8,7 @@
 
 export const SEO = {
   home: {
-    title: "Skreddersydde nettsider og systemer for bedrifter | Nidus",
+    title: "Nidus – webbyrå for skreddersydde nettsider og systemer",
     description:
       "Nidus lager skreddersydde nettsider, timebestilling, nettbutikker og kundeportaler for norske bedrifter. Fastpris før vi starter, ingen bindingstid.",
   },
