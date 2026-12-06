@@ -24,7 +24,7 @@ export const metadata: Metadata = pageMetadata({ title: SEO.home.title, descript
  * sliding past, selected work (client cards beside sticky text), the services with one example at a time (the live demos for bookings and the web shop included), the clients' testimonials, one full-width moment (Bjørvika under the northern lights), a live demo of how we work (the process) and the quote request («Få et pristilbud»).
  * All styles live in a-klar.css (services section: a-klar-tjenester.css) under the .ka scope. The .calm class opts the
  * homepage into the stricter calm system (a-klar-calm.css, docs/specs/calm-homepage.md) without touching other .ka pages.
- * Its face is Plus Jakarta Sans (--font-jakarta, set on <body>). The client faces (Bricolage, Figtree, Young Serif, Inter)
+ * Its face is Schibsted Grotesk (--font-brand, set on <body>). The client faces (Bricolage, Figtree, Young Serif, Inter)
  * belong to the example clients in the services section and the ticker.
  */
 export default function Home() {

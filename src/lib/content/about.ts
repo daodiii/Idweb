@@ -1,15 +1,15 @@
 import { quoteSentence, type Testimonial } from "@/lib/home/testimonials";
 
 /**
- * Om oss, «Med kundenes ord»: the clients describe IDweb, and the page explains what each of their words means
+ * Om oss, «Med kundenes ord»: the clients describe Nidus, and the page explains what each of their words means
  * for a new customer. Every quoted sentence goes through quoteSentence, so it is always the client's own wording.
  */
 
 export const ABOUT_HERO = {
   kicker: "Iqra Senter om å jobbe med oss",
-  headline: quoteSentence("iqra", "IDweb tok det derfra."),
+  headline: quoteSentence("iqra", "Nidus tok det derfra."),
   lede:
-    "Vi er IDweb, et webbyrå i Oslo. Vi kunne skrevet mye om oss selv, men kundene våre vet best hvordan vi er å jobbe med. Så vi lar dem fortelle.",
+    "Vi er Nidus, et webbyrå i Oslo. Vi kunne skrevet mye om oss selv, men kundene våre vet best hvordan vi er å jobbe med. Så vi lar dem fortelle.",
 } as const;
 
 export type AboutChapter = {
@@ -77,7 +77,7 @@ export const ABOUT_WHO = {
   kicker: "Kundene skriver «de». Her er hvem «de» er.",
   heading: "Et webbyrå i Oslo, startet for å gjøre det enklere.",
   paragraphs: [
-    "Vi startet IDweb fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
+    "Vi startet Nidus fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
     "I dag lager vi nettsider, timebestilling, nettbutikker, kundeportaler og AI-chatboter for norske bedrifter. Og du snakker med den som bygger.",
   ],
 } as const;

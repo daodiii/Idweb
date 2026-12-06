@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllSlugs, getBlogPost } from "@/lib/content/blog";
 import { CASES } from "@/lib/content/kundecase";
 
-const BASE_URL = "https://www.idweb.no";
+const BASE_URL = "https://www.nidus.no";
 
 // Only dated entries get `lastmod`. The pages below used to carry the build date, which changed on every deploy
 // whether the page did or not; Google stops trusting lastmod that doesn't track real edits, the blog dates included.

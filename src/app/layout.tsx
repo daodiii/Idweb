@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LayoutShell } from "@/components/layout/layout-shell";
 import { JsonLd } from "@/components/seo/json-ld";
-import { jakarta } from "@/lib/home/fonts";
+import { brandFont } from "@/lib/home/fonts";
 import "./globals.css";
 // A · Klar styles, all scoped under .ka, so loading them site-wide changes nothing outside the redesigned pages.
 import "@/styles/a-klar.css";
@@ -26,15 +26,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "IDweb — Nettsideutvikling i Norge",
-    template: "%s | IDweb",
+    default: "Nidus — Nettsideutvikling i Norge",
+    template: "%s | Nidus",
   },
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold. Få et uforpliktende tilbud i dag.",
-  metadataBase: new URL("https://www.idweb.no"),
+  metadataBase: new URL("https://www.nidus.no"),
   alternates: {
     languages: {
-      "nb-NO": "https://www.idweb.no",
+      "nb-NO": "https://www.nidus.no",
     },
   },
   // Pages set their own title, address and preview through pageMetadata (lib/metadata.ts); this is only the
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "nb_NO",
-    siteName: "IDweb",
+    siteName: "Nidus",
     images: [{ url: "/og/hjem.png", width: 1200, height: 630 }],
   },
   twitter: {
@@ -62,10 +62,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-32x32.png?v=night-signal", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png?v=night-signal", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=nidus", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=nidus", sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=night-signal", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=nidus", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
 };
@@ -81,7 +81,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#FFFFFF" />
         <JsonLd />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${jakarta.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${brandFont.variable} antialiased`}>
         <LayoutShell>{children}</LayoutShell>
       </body>
     </html>

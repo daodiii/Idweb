@@ -1,5 +1,5 @@
 /**
- * Copy for the «Skreddersydd nettside» page. Taken from the earlier page and tightened; the facts about how IDweb builds are unchanged. Fjellbakst is a made-up bakery, labelled as an example.
+ * Copy for the «Skreddersydd nettside» page. Taken from the earlier page and tightened; the facts about how Nidus builds are unchanged. Fjellbakst is a made-up bakery, labelled as an example.
  */
 import type { FAQ } from "@/types";
 

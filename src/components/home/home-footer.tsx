@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { IdwebMark } from "@/components/home/idweb-mark";
-import { IdwebWordmark } from "@/components/home/idweb-wordmark";
+import { NidusLogo } from "@/components/home/nidus-logo";
 import { CookieSettingsButton } from "@/components/ui/cookie-settings-button";
 
 export function HomeFooter() {
@@ -10,9 +9,8 @@ export function HomeFooter() {
         <div className="wrap">
           <div className="g-foot">
             <div>
-              <Link href="/" className="brand" aria-label="IDweb, til forsiden">
-                <IdwebMark className="logo-mark" />
-                <IdwebWordmark tone="light" />
+              <Link href="/" className="brand" aria-label="Nidus, til forsiden">
+                <NidusLogo ground="dark" />
               </Link>
               <p>Nettsider, kundeportaler og systemer for norske bedrifter.</p>
             </div>
@@ -28,7 +26,7 @@ export function HomeFooter() {
               <Link href="/webbyra-oslo">Webbyrå i Oslo</Link>
             </div>
             <div>
-              <b>IDweb</b>
+              <b>Nidus</b>
               <Link href="/om-oss">Om oss</Link>
               <Link href="/referanser">Kundecaser</Link>
               <Link href="/blogg">Artikler</Link>
@@ -43,7 +41,7 @@ export function HomeFooter() {
             </div>
           </div>
           <div className="legal">
-            <span>© {new Date().getFullYear()} IDweb · Org.nr 837 228 972</span>
+            <span>© {new Date().getFullYear()} Nidus · Ilyas Solutions · Org.nr 837 228 972</span>
             <span>
               <Link href="/personvern">Personvern</Link>
               <Link href="/vilkar">Vilkår</Link>

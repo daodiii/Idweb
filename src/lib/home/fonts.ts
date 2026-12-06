@@ -1,9 +1,9 @@
-import { Bricolage_Grotesque, Figtree, Inter, Plus_Jakarta_Sans, Young_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, Inter, Schibsted_Grotesk, Young_Serif } from "next/font/google";
 
-// The site's one face (a-klar.css --font), the brand face of the green IDweb identity (docs/specs/green-brand.md).
+// The site's one face (a-klar.css --font): Schibsted Grotesk, the Nidus brand face (selgenettside/nidus-brand-v2).
 // One variable file covers every weight; latin includes æ, ø and å.
-export const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+export const brandFont = Schibsted_Grotesk({
+  variable: "--font-brand",
   subsets: ["latin"],
   display: "swap",
 });

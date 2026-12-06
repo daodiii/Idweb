@@ -2,8 +2,8 @@
  * One small drawing per step, in one line style (ink outline, white and pastel fills, a Pine action, one Lime dot).
  * 0 Samtale, 1 Tilbud, 2 Design, 3 Bygging og lansering. No words in them, so they need no translation and say nothing false.
  */
-const INK = "#131A3A";
-const GREY = "#D8DAE2";
+const INK = "#0D1A12";
+const GREY = "#C9D6CC";
 const ACTION = "var(--pine)";
 const DOT = "var(--spark)";
 

@@ -47,7 +47,7 @@ const FIELD_TARGET: Partial<Record<QuoteField, string>> = {
  * «Få et pristilbud»: the homepage's closing call to action, under the northern lights. A night sky with the moment's
  * aurora lightens into the footer's navy; the promise and the three terms sit on the left, and a short wizard (what
  * they need, how big the site is, a little about them, who gets the offer) floats on the right as a bright card.
- * IDweb replies with a price offer. Remounted with a new key for «Send en ny forespørsel», which also resets the
+ * Nidus replies with a price offer. Remounted with a new key for «Send en ny forespørsel», which also resets the
  * action state.
  */
 export function QuoteSection() {

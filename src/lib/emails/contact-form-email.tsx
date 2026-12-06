@@ -28,12 +28,12 @@ export function ContactFormEmail({
   return (
     <Html lang="nb">
       <Head />
-      <Preview>Ny henvendelse fra {name} via idweb.no</Preview>
+      <Preview>Ny henvendelse fra {name} via nidus.no</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
           <Heading style={styles.heading}>Ny kontakthenvendelse</Heading>
           <Text style={styles.subheading}>
-            Sendt fra kontaktskjemaet på idweb.no
+            Sendt fra kontaktskjemaet på nidus.no
           </Text>
           <Hr style={styles.hr} />
 
@@ -72,7 +72,7 @@ export function ContactFormEmail({
 
           <Hr style={styles.hr} />
           <Text style={styles.footer}>
-            Denne e-posten ble sendt automatisk fra kontaktskjemaet på idweb.no.
+            Denne e-posten ble sendt automatisk fra kontaktskjemaet på nidus.no.
             Svar direkte til {email}.
           </Text>
         </Container>

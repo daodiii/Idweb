@@ -3,7 +3,7 @@ import { RingebuMark } from "@/components/home/ringebu-mark";
 import "@/styles/client-tiles.css";
 
 /**
- * Under the hero: the logos of the clients IDweb has built sites for, on tiles in each client's own colours, sliding
+ * Under the hero: the logos of the clients Nidus has built sites for, on tiles in each client's own colours, sliding
  * past on their own. Not interactive. The row is rendered twice so the loop is seamless; the copy is hidden from
  * screen readers. With reduced motion the row stands still and wraps. The tiles alone also stand in a grid on /om-oss.
  */

@@ -1,4 +1,4 @@
-export const SITE_NAME = "IDweb";
+export const SITE_NAME = "Nidus";
 
 export const FOOTER_LINKS = {
   tjenester: [
