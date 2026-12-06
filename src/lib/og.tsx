@@ -11,16 +11,16 @@ export interface OgCard {
   title: string;
 }
 
-/** Plus Jakarta Sans, the site's own face (SIL OFL, see og-fonts/OFL.txt), as woff: Satori cannot read woff2. */
+/** Schibsted Grotesk, the site's own face (SIL OFL, see og-fonts/OFL-schibsted-grotesk.txt), as woff: Satori cannot read woff2. */
 const fonts = (async () => {
   const dir = path.join(process.cwd(), "src/lib/og-fonts");
   const [semibold, extrabold] = await Promise.all([
-    readFile(path.join(dir, "plus-jakarta-sans-latin-600-normal.woff")),
-    readFile(path.join(dir, "plus-jakarta-sans-latin-800-normal.woff")),
+    readFile(path.join(dir, "schibsted-grotesk-latin-600-normal.woff")),
+    readFile(path.join(dir, "schibsted-grotesk-latin-800-normal.woff")),
   ]);
   return [
-    { name: "Plus Jakarta Sans", data: semibold, weight: 600 as const, style: "normal" as const },
-    { name: "Plus Jakarta Sans", data: extrabold, weight: 800 as const, style: "normal" as const },
+    { name: "Schibsted Grotesk", data: semibold, weight: 600 as const, style: "normal" as const },
+    { name: "Schibsted Grotesk", data: extrabold, weight: 800 as const, style: "normal" as const },
   ];
 })();
 
@@ -49,7 +49,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           background: "#FFFFFF",
           color: "#033E21",
           position: "relative",
-          fontFamily: "Plus Jakarta Sans",
+          fontFamily: "Schibsted Grotesk",
         }}
       >
         <div
