@@ -5,6 +5,7 @@ import { HeroScrollOpen } from "@/components/home/hero-scroll-open";
 import { HeroDognet } from "@/components/home/hero-dognet";
 import { HeroFilm } from "@/components/home/hero-film";
 import { HeroTriptyk } from "@/components/home/hero-triptyk";
+import { HeroRull } from "@/components/home/hero-rull";
 
 /** The nature photographs the hero can carry (public/images/hero/natur). CC BY ones are credited in the footer. */
 export const HERO_PHOTOS = {
@@ -13,7 +14,7 @@ export const HERO_PHOTOS = {
   fjordlys: { src: "/images/hero/natur/fjordlys.jpg", position: "50% 55%" },
 } as const;
 export type HeroPhoto = keyof typeof HERO_PHOTOS;
-export const HERO_LAYOUTS = ["panorama", "over", "ordene", "dognet", "film", "triptyk"] as const;
+export const HERO_LAYOUTS = ["panorama", "over", "ordene", "dognet", "film", "triptyk", "rull", "skyv", "vindu"] as const;
 export type HeroLayout = (typeof HERO_LAYOUTS)[number];
 
 const LEDE = "Nettside, timebestilling, nettbutikk, AI‑chatbot, synlighet i Google og ChatGPT, kundeportal og drift. Alt fra ett webbyrå.";
@@ -47,6 +48,8 @@ function Photo({ photo, className = "hf-pic" }: { photo: HeroPhoto; className?: 
  * «dognet»: the sky follows the time of day in Norway (morning, day, night), and the visitor can switch it (HeroDognet).
  * «film»: a northern-lights timelapse opens like a cinema screen behind the words (HeroFilm).
  * «triptyk»: three photographs side by side, one per group of services; they take turns standing open (HeroTriptyk).
+ * «rull», «skyv», «vindu»: one photograph on the first screen; scrolling brings in the next two over it, as a curtain from
+ *   below, a strip widening from the right edge, or a framed window growing to full screen (HeroRull).
  */
 export function Hero({ layout = "panorama", photo = "forste-lys", tid }: { layout?: HeroLayout; photo?: HeroPhoto; tid?: string }) {
   if (layout === "ordene") {
@@ -84,6 +87,25 @@ export function Hero({ layout = "panorama", photo = "forste-lys", tid }: { layou
           <div className="hf-side">
             <p className="hf-lede">{LEDE}</p>
             <Book />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (layout === "rull" || layout === "skyv" || layout === "vindu") {
+    return (
+      <section className={`hero hf hf-over hf-rull hf-rull-${layout}`} aria-labelledby="hero-h">
+        <div className="hfr-stage">
+          <HeroRull mode={layout} />
+          <div className="wrap hf-head">
+            <h1 id="hero-h">
+              Vi tar bedriften deres inn i en ny <Marker>digital</Marker> tid.
+            </h1>
+            <div className="hf-side">
+              <p className="hf-lede">{LEDE}</p>
+              <Book />
+            </div>
           </div>
         </div>
       </section>

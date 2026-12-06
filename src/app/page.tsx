@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({ title: SEO.home.title, descript
  * Its face is Schibsted Grotesk (--font-brand, set on <body>). The client faces (Bricolage, Figtree, Young Serif, Inter)
  * belong to the example clients in the services section and the ticker.
  */
-// PREVIEW ONLY (remove after the pick): ?hero=panorama|over|ordene|dognet|film|triptyk&foto=forste-lys|nordlys|fjordlys&tid=morgen|dag|natt
+// PREVIEW ONLY (remove after the pick): ?hero=panorama|over|ordene|dognet|film|triptyk|rull|skyv|vindu&foto=forste-lys|nordlys|fjordlys&tid=morgen|dag|natt
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const q = await searchParams;
   const layout: HeroLayout = HERO_LAYOUTS.includes(q.hero as HeroLayout) ? (q.hero as HeroLayout) : "panorama";

@@ -128,3 +128,73 @@
 .ka.calm .hf-triptyk .hf-head{padding-bottom:150px}
 @media (max-width:719px){.ka.calm .hft-labels button:not([aria-pressed="true"]) .hft-t{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.ka.calm :is(.hft-pic,.hft-shift,.hft-labels button,.hft-pic img,.hft-mer){transition:none}}
+
+/* rull / skyv / vindu: a tall section with a pinned stage; one photograph on the first screen, and scroll progress
+   (--t1 for the second photograph, --t2 for the third, HeroRull) brings the next ones in over it.
+   «rull»: a curtain wiping up from below.  «skyv»: the next photographs wait as strips at the right edge and widen
+   leftwards.  «vindu»: the next photograph waits as a framed window low on the right and grows to fill the screen.
+   Reduced motion: no tall section, the first photograph only. */
+.ka.calm .hf-rull{--t1:0;--t2:0;--p:0;height:280svh;min-height:0;display:block;background:#0b120e}
+.ka.calm .hfr-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid}
+.ka.calm .hfr-pics{position:absolute;inset:0}
+.ka.calm .hfr-pic{position:absolute;inset:0;overflow:hidden;background:#0b120e;will-change:clip-path}
+.ka.calm .hfr-in{position:absolute;inset:0}
+.ka.calm .hfr-in img{object-fit:cover}
+.ka.calm .hfr-pic-1 img{animation:hf-settle 2.6s var(--out) both}
+.ka.calm .hfr-scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.26) 44%,rgba(8,12,10,0) 62%,rgba(8,12,10,.5) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
+.ka.calm .hf-rull .hf-head{align-content:start;padding-block:clamp(48px,11svh,128px) 150px}
+
+/* the label at the foot: which photograph, what it stands for, and how far through */
+.ka.calm .hero .hfr-label.wrap{position:absolute;left:0;right:0;bottom:clamp(20px,4svh,40px);z-index:2;display:flex;align-items:baseline;gap:18px;color:#FAF8F4}
+.ka.calm .hfr-nr{font-size:13px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.ka.calm .hfr-nr span{opacity:.55}
+.ka.calm .hfr-t{font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.01em;animation:hf-rise .6s var(--out) both}
+.ka.calm .hfr-t em{font-style:normal;font-weight:400;opacity:.8}
+.ka.calm .hfr-bar{flex:1;max-width:220px;height:2px;margin-left:auto;align-self:center;background:rgba(250,248,244,.25);overflow:hidden}
+.ka.calm .hfr-bar span{display:block;height:100%;background:var(--mark);transform-origin:left;transform:scaleX(var(--p))}
+
+/* G rull: curtain from below, the photograph inside drifts up a little as it comes */
+.ka.calm .hfr-rull .hfr-pic-2{clip-path:inset(calc((1 - var(--t1)) * 100%) 0 0 0)}
+.ka.calm .hfr-rull .hfr-pic-3{clip-path:inset(calc((1 - var(--t2)) * 100%) 0 0 0)}
+.ka.calm .hfr-rull .hfr-pic-2 .hfr-in{transform:translateY(calc((1 - var(--t1)) * 12%))}
+.ka.calm .hfr-rull .hfr-pic-3 .hfr-in{transform:translateY(calc((1 - var(--t2)) * 12%))}
+.ka.calm .hfr-rull .hfr-pic-1 .hfr-in{transform:scale(calc(1 + var(--t1) * .06))}
+
+/* H skyv: strips waiting at the right edge (7 % each), widening leftwards */
+.ka.calm .hfr-skyv .hfr-pic-2{clip-path:inset(0 calc(7% * (1 - var(--t2))) 0 calc((1 - var(--t1)) * 86%));border-left:0}
+.ka.calm .hfr-skyv .hfr-pic-3{clip-path:inset(0 0 0 calc(100% - 7% - var(--t2) * 93%))}
+.ka.calm .hfr-skyv .hfr-pic-2 .hfr-in{transform:translateX(calc((1 - var(--t1)) * 30%))}
+.ka.calm .hfr-skyv .hfr-pic-3 .hfr-in{transform:translateX(calc((1 - var(--t2)) * 30%))}
+.ka.calm .hfr-skyv :is(.hfr-pic-2,.hfr-pic-3)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 3px 0 0 #0b120e}
+.ka.calm .hfr-skyv .hfr-pic-2::before{left:calc((1 - var(--t1)) * 86%)}
+.ka.calm .hfr-skyv .hfr-pic-3::before{left:calc(100% - 7% - var(--t2) * 93%)}
+@media (max-width:719px){
+  .ka.calm .hfr-skyv .hfr-pic-2{clip-path:inset(0 calc(10% * (1 - var(--t2))) 0 calc((1 - var(--t1)) * 80%))}
+  .ka.calm .hfr-skyv .hfr-pic-3{clip-path:inset(0 0 0 calc(100% - 10% - var(--t2) * 90%))}
+  .ka.calm .hfr-skyv .hfr-pic-2::before{left:calc((1 - var(--t1)) * 80%)}
+  .ka.calm .hfr-skyv .hfr-pic-3::before{left:calc(100% - 10% - var(--t2) * 90%)}
+}
+
+/* I vindu: the next photograph waits as a rounded window low on the right and opens to full screen; the third
+   window appears once the second is open */
+.ka.calm .hfr-vindu .hfr-pic-2{clip-path:inset(calc((1 - var(--t1)) * 56%) calc((1 - var(--t1)) * 5%) calc((1 - var(--t1)) * 9%) calc((1 - var(--t1)) * 62%) round calc((1 - var(--t1)) * 22px))}
+.ka.calm .hfr-vindu .hfr-pic-3{opacity:0;transition:opacity .5s var(--out);
+  clip-path:inset(calc((1 - var(--t2)) * 56%) calc((1 - var(--t2)) * 5%) calc((1 - var(--t2)) * 9%) calc((1 - var(--t2)) * 62%) round calc((1 - var(--t2)) * 22px))}
+.ka.calm .hf-rull.t1-ferdig .hfr-vindu .hfr-pic-3{opacity:1}
+/* while it is a window, the photograph inside is moved so its middle sits in the window, not its lower-right corner */
+.ka.calm .hfr-vindu{--wx:28.5%;--wy:23.5%}
+.ka.calm .hfr-vindu .hfr-pic-2 .hfr-in{transform:translate(calc((1 - var(--t1)) * var(--wx)),calc((1 - var(--t1)) * var(--wy))) scale(calc(1.18 - var(--t1) * .18))}
+.ka.calm .hfr-vindu .hfr-pic-3 .hfr-in{transform:translate(calc((1 - var(--t2)) * var(--wx)),calc((1 - var(--t2)) * var(--wy))) scale(calc(1.18 - var(--t2) * .18))}
+.ka.calm .hfr-vindu .hfr-pic-1 .hfr-in{transform:scale(calc(1 + var(--t1) * .08))}
+@media (max-width:719px){
+  .ka.calm .hfr-vindu{--wx:20%;--wy:27%}
+  .ka.calm .hfr-vindu .hfr-pic-2{clip-path:inset(calc((1 - var(--t1)) * 66%) calc((1 - var(--t1)) * 6%) calc((1 - var(--t1)) * 12%) calc((1 - var(--t1)) * 46%) round calc((1 - var(--t1)) * 18px))}
+  .ka.calm .hfr-vindu .hfr-pic-3{clip-path:inset(calc((1 - var(--t2)) * 66%) calc((1 - var(--t2)) * 6%) calc((1 - var(--t2)) * 12%) calc((1 - var(--t2)) * 46%) round calc((1 - var(--t2)) * 18px))}
+}
+@media (max-width:900px){.ka.calm .hf-rull{height:240svh}}
+@media (prefers-reduced-motion:reduce){
+  .ka.calm .hf-rull{height:auto}
+  .ka.calm .hfr-stage{position:relative;min-height:clamp(600px,calc(100svh - 72px),940px)}
+  .ka.calm .hfr-rull .hfr-pic-2,.ka.calm .hfr-skyv :is(.hfr-pic-2,.hfr-pic-3),.ka.calm .hfr-vindu .hfr-pic-3{visibility:hidden}
+}
