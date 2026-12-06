@@ -86,7 +86,7 @@ function ChapterProof({ client }: { client: string }) {
 }
 
 /**
- * Om oss, «Med kundenes ord»: the page lets the clients describe IDweb. A client's sentence is the headline, their
+ * Om oss, «Med kundenes ord»: the page lets the clients describe Nidus. A client's sentence is the headline, their
  * logos follow, four of their sentences each open a chapter on what working with us is like, then who «de» are,
  * the full quotes and a peach call to action. Styles live in a-klar-om-oss.css under .ka .om.
  */

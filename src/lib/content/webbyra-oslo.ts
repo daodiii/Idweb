@@ -6,8 +6,8 @@ import type { LocalInfo, Service } from "@/types";
  * webutvikler page keeps its own keyword; this page links to it rather than
  * repeating it.
  *
- * Honesty rules: IDweb is Oslo-based and delivers
- * digitally — no visitable office, no invented Oslo clients, and no IDweb
+ * Honesty rules: Nidus is Oslo-based and delivers
+ * digitally — no visitable office, no invented Oslo clients, and no Nidus
  * price figures (removed site-wide in 4a99b55). The price guide quotes
  * market ranges only, labelled as such, matching the blog's price article.
  */
@@ -15,7 +15,7 @@ import type { LocalInfo, Service } from "@/types";
 export const WEBBYRA_OSLO_SEO = {
   title: "Webbyrå i Oslo: skreddersydde nettsider",
   description:
-    "IDweb er et webbyrå i Oslo som bygger raske, skreddersydde nettsider og nettbutikker. Fastpris før vi starter, ingen bindingstid, og du eier siden.",
+    "Nidus er et webbyrå i Oslo som bygger raske, skreddersydde nettsider og nettbutikker. Fastpris før vi starter, ingen bindingstid, og du eier siden.",
 } as const;
 
 export const WEBBYRA_OSLO: Service = {
@@ -38,17 +38,17 @@ export const WEBBYRA_OSLO: Service = {
     {
       question: "Hva koster et webbyrå i Oslo?",
       answer:
-        "I det norske markedet koster en enkel bedriftsnettside typisk 15 000–40 000 kr, og en større side 40 000–80 000 kr. Hos IDweb får du en fast pris etter en gratis samtale, før noe arbeid starter. Prisen avhenger av antall sider, design og funksjoner som booking eller nettbutikk.",
+        "I det norske markedet koster en enkel bedriftsnettside typisk 15 000–40 000 kr, og en større side 40 000–80 000 kr. Hos Nidus får du en fast pris etter en gratis samtale, før noe arbeid starter. Prisen avhenger av antall sider, design og funksjoner som booking eller nettbutikk.",
     },
     {
-      question: "Har IDweb kontor i Oslo?",
+      question: "Har Nidus kontor i Oslo?",
       answer:
         "Vi er Oslo-baserte, men har ikke et kontor du kan besøke. Oppstart, presentasjoner og oppfølging skjer på video, telefon og e-post. Det sparer reisetid for begge, og vi jobber like gjerne med bedrifter utenfor Oslo.",
     },
     {
       question: "Hva er forskjellen på et webbyrå og en webutvikler?",
       answer:
-        "Et webbyrå tar ansvar for hele leveransen: rådgivning, design, utvikling, lansering og ofte drift. En webutvikler skriver koden. Hos IDweb er det de samme personene, så du slipper prosjektledere og mellomledd.",
+        "Et webbyrå tar ansvar for hele leveransen: rådgivning, design, utvikling, lansering og ofte drift. En webutvikler skriver koden. Hos Nidus er det de samme personene, så du slipper prosjektledere og mellomledd.",
     },
     {
       question: "Hvor lang tid tar det å lage en nettside?",
@@ -108,7 +108,7 @@ export const PRICE_GUIDE = {
     { label: "Avansert nettbutikk", detail: "Flere hundre produkter, kundeportal, integrasjoner", range: "70 000 – 200 000+ kr" },
   ],
   footnote:
-    "Typiske markedspriser i Norge, eks. mva. Dette er ikke IDwebs prisliste. Du får vår faste pris etter en gratis samtale.",
+    "Typiske markedspriser i Norge, eks. mva. Dette er ikke Nidus' prisliste. Du får vår faste pris etter en gratis samtale.",
   guideHref: "/blogg/hva-koster-en-nettside",
 } as const;
 

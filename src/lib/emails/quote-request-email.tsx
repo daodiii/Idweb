@@ -19,7 +19,7 @@ interface QuoteRequestEmailProps {
   rows: [string, string][];
 }
 
-/** The e-mail IDweb gets when someone asks for a price offer on the homepage. */
+/** The e-mail Nidus gets when someone asks for a price offer on the homepage. */
 export function QuoteRequestEmail({ name, company, email, phone, rows }: QuoteRequestEmailProps) {
   return (
     <Html lang="nb">

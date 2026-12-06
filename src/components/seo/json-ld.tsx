@@ -31,8 +31,10 @@ const BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://www.idweb.no/#business",
-  name: "IDweb",
-  legalName: "IDweb v/ Daod Ilyas",
+  name: "Nidus",
+  // The Brønnøysund-registered name of org.nr 837 228 972; Nidus is the trading name, IDweb the earlier one.
+  legalName: "Ilyas Solutions",
+  alternateName: "IDweb",
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold.",
   url: "https://www.idweb.no",
@@ -107,7 +109,7 @@ const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": "https://www.idweb.no/#website",
-  name: "IDweb",
+  name: "Nidus",
   url: "https://www.idweb.no",
   description:
     "Skreddersydde nettsider, SEO og vedlikehold for norske bedrifter.",

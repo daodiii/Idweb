@@ -113,7 +113,7 @@ export async function sendContactEmail(
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      from: "IDweb Kontakt <kontakt@kontakt.idweb.no>",
+      from: "Nidus Kontakt <kontakt@kontakt.idweb.no>",
       to: [process.env.CONTACT_EMAIL || "hei@idweb.no"],
       replyTo: email,
       subject: `${possibleSpam(company ?? "", name, message) ? "[Mulig spam] " : ""}Ny henvendelse fra ${name}`,
@@ -155,7 +155,7 @@ function looksLikeBot(formData: FormData): boolean {
 
 /**
  * The homepage quote request («Få et pristilbud»). The wizard collects what the visitor needs and who to send the
- * offer to; IDweb gets it as one e-mail and replies with a price offer. Same bot and spam handling as the contact
+ * offer to; Nidus gets it as one e-mail and replies with a price offer. Same bot and spam handling as the contact
  * form. Website links in the request are allowed; softer spam signals only flag the e-mail subject.
  */
 export async function sendQuoteRequest(
@@ -178,7 +178,7 @@ export async function sendQuoteRequest(
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      from: "IDweb Kontakt <kontakt@kontakt.idweb.no>",
+      from: "Nidus Kontakt <kontakt@kontakt.idweb.no>",
       to: [process.env.CONTACT_EMAIL || "hei@idweb.no"],
       replyTo: quote.email,
       subject: `${possibleSpam(quote.company, quote.name, quote.industry, quote.message) ? "[Mulig spam] " : ""}Tilbudsforespørsel fra ${quote.company}`,

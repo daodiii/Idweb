@@ -26,7 +26,7 @@ export function HomeFooter() {
               <Link href="/webbyra-oslo">Webbyrå i Oslo</Link>
             </div>
             <div>
-              <b>IDweb</b>
+              <b>Nidus</b>
               <Link href="/om-oss">Om oss</Link>
               <Link href="/referanser">Kundecaser</Link>
               <Link href="/blogg">Artikler</Link>
@@ -41,7 +41,7 @@ export function HomeFooter() {
             </div>
           </div>
           <div className="legal">
-            <span>© {new Date().getFullYear()} IDweb · Org.nr 837 228 972</span>
+            <span>© {new Date().getFullYear()} Nidus · Ilyas Solutions · Org.nr 837 228 972</span>
             <span>
               <Link href="/personvern">Personvern</Link>
               <Link href="/vilkar">Vilkår</Link>

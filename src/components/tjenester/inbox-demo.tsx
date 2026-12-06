@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MAILS } from "@/components/tjenester/timebestilling-content";
 
-const SENDER = { kunden: "Bjølsen Fysioterapi", dere: "IDweb" } as const;
+const SENDER = { kunden: "Bjølsen Fysioterapi", dere: "Nidus" } as const;
 const RECIPIENT = { kunden: "Ida Larsen", dere: "post@bjolsenfysio.no" } as const;
 
 /**
@@ -53,7 +53,7 @@ export function InboxDemo() {
               <p key={l}>{l}</p>
             ))}
             {m.attach && <span className="tb-attach">{m.attach}</span>}
-            {m.who === "dere" && <p className="ib-foot">Sendt automatisk av IDweb.</p>}
+            {m.who === "dere" && <p className="ib-foot">Sendt automatisk av Nidus.</p>}
             <div className="ib-why">
               <small>Hvorfor og når</small>
               {m.why}

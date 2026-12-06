@@ -26,8 +26,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "IDweb — Nettsideutvikling i Norge",
-    template: "%s | IDweb",
+    default: "Nidus — Nettsideutvikling i Norge",
+    template: "%s | Nidus",
   },
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold. Få et uforpliktende tilbud i dag.",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "nb_NO",
-    siteName: "IDweb",
+    siteName: "Nidus",
     images: [{ url: "/og/hjem.png", width: 1200, height: 630 }],
   },
   twitter: {
