@@ -16,7 +16,7 @@
   --cone:#0B5232;
   --cone-deep:#033E21;
   --cone-ink:#fff;
-  --bg:#F2F5F2;
+  --bg:#FAF8F4;        /* warm paper: sits with the copper in the logo and the warm light in the illustrations */
   --ink:#0D1A12;
   --heading:var(--forest);
   --muted:#56665C;
@@ -24,7 +24,7 @@
   --faint:#5F6E64;
   --line:#DFE7E1;
   --line-strong:#C9D6CC;
-  --surface:#E9EEEA;
+  --surface:#F1EDE5;
   --card:#FFFFFF;
   --tint:#DCE7DE;
   /* the old names stay as roles, so every rule that reads them turns green: action is Pine, dark grounds are Forest,
@@ -46,6 +46,7 @@
   --code-bg:#0F1117;
   --code-fg:#D8DBE2;
   --spark:var(--lime);
+  --mark:#B9733C;       /* kobber from the logo: only the hand-drawn stroke under one word per heading */
   --font:var(--font-brand),"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-ui:var(--font);
   --font-mono:var(--font-code),"Geist Mono",ui-monospace,"SF Mono",Consolas,monospace;

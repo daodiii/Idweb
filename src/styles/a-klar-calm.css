@@ -44,7 +44,7 @@
 .ka.calm .mk{position:relative;isolation:isolate;white-space:nowrap}
 /* the stroke keeps an even width at any word length (non-scaling); it is revealed left to right by a clip, not a dash */
 .ka.calm .mk svg{position:absolute;z-index:-1;left:-.06em;bottom:.04em;width:calc(100% + .12em);height:.5em;overflow:visible;clip-path:inset(-50% 100% -50% -5%);animation:calm-mk var(--dur-reveal) var(--out) .35s forwards}
-.ka.calm .mk path{fill:none;stroke:var(--orange);stroke-opacity:.42;stroke-width:.34em;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ka.calm .mk path{fill:none;stroke:var(--mark);stroke-opacity:.42;stroke-width:.34em;stroke-linecap:round;vector-effect:non-scaling-stroke}
 @keyframes calm-mk{to{clip-path:inset(-50% -5% -50% -5%)}}
 @media (prefers-reduced-motion:reduce){.ka.calm .mk svg{animation:none;clip-path:none}}
 
