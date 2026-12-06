@@ -24,7 +24,7 @@ const fonts = (async () => {
   ];
 })();
 
-/** The Night Signal logo (symbol and wordmark) from the brand kit, as a data URI Satori can draw. */
+/** The Nidus lockup (woven N and NIDUS) from the brand kit (nidus-brand-v2), as a data URI Satori can draw. */
 const logo = readFile(path.join(process.cwd(), "src/lib/og-logo.svg")).then(
   (svg) => `data:image/svg+xml;base64,${svg.toString("base64")}`,
 );
@@ -47,7 +47,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           justifyContent: "space-between",
           padding: "64px 80px",
           background: "#FFFFFF",
-          color: "#04442C",
+          color: "#033E21",
           position: "relative",
           fontFamily: "Plus Jakarta Sans",
         }}
@@ -60,17 +60,17 @@ export async function ogImage({ kicker, title }: OgCard) {
             width: 520,
             height: 520,
             borderRadius: 9999,
-            background: "#EAF3EE",
+            background: "#DCE7DE",
             display: "flex",
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- Satori draws plain img elements only */}
-          <img src={await logo} alt="" width={228} height={50} />
-          <span style={{ marginLeft: 14, fontSize: 20, fontWeight: 600, letterSpacing: 2, color: "#4B5170" }}>WEBBYRÅ OG SYSTEMUTVIKLER</span>
+          <img src={await logo} alt="" width={204} height={64} />
+          <span style={{ marginLeft: 14, fontSize: 20, fontWeight: 600, letterSpacing: 2, color: "#56665C" }}>WEBBYRÅ OG SYSTEMUTVIKLER</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
-          <span style={{ fontSize: 28, fontWeight: 600, color: "#04754E" }}>{kicker}</span>
+          <span style={{ fontSize: 28, fontWeight: 600, color: "#0B5232" }}>{kicker}</span>
           <span style={{ fontSize: size, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2 }}>{title}</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
@@ -79,7 +79,7 @@ export async function ogImage({ kicker, title }: OgCard) {
               display: "flex",
               padding: "14px 30px",
               borderRadius: 9999,
-              background: "#04754E",
+              background: "#0B5232",
               color: "#FFFFFF",
               fontSize: 24,
               fontWeight: 800,
@@ -87,7 +87,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           >
             Book en gratis prat
           </span>
-          <span style={{ fontSize: 24, fontWeight: 600, color: "#4B5170" }}>idweb.no · Oslo</span>
+          <span style={{ fontSize: 24, fontWeight: 600, color: "#56665C" }}>idweb.no · Oslo</span>
         </div>
       </div>
     ),

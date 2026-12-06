@@ -65,22 +65,22 @@
 .ka.calm .ht-tab{right:0;bottom:4cqw;width:28cqw;aspect-ratio:3/4;z-index:2;--dp:10px;--fd:8.5s;--fa:-6px;--fdl:1.7s;animation:ht-glide 1.2s var(--spring) .5s both}
 .ka.calm .ht-mob{left:0;bottom:4cqw;height:44cqw;aspect-ratio:9/19.5;z-index:3;--dp:18px;--fd:6.5s;--fa:8px;--fdl:1.9s;animation:ht-rise 1s var(--spring) .85s both}
 /* nearer screens cast longer, darker shadows */
-.ka.calm .ht-pc .ht-f{box-shadow:0 1px 2px rgba(19,26,58,.06),0 28px 48px -30px rgba(19,26,58,.36)}
-.ka.calm .ht-tab .ht-f{box-shadow:0 1px 2px rgba(19,26,58,.08),0 38px 58px -30px rgba(19,26,58,.46)}
-.ka.calm .ht-mob .ht-f{border-radius:calc(var(--r-card) + 6px);box-shadow:0 1px 2px rgba(19,26,58,.1),0 48px 68px -30px rgba(19,26,58,.52)}
+.ka.calm .ht-pc .ht-f{box-shadow:0 1px 2px rgba(13,26,18,.06),0 28px 48px -30px rgba(13,26,18,.36)}
+.ka.calm .ht-tab .ht-f{box-shadow:0 1px 2px rgba(13,26,18,.08),0 38px 58px -30px rgba(13,26,18,.46)}
+.ka.calm .ht-mob .ht-f{border-radius:calc(var(--r-card) + 6px);box-shadow:0 1px 2px rgba(13,26,18,.1),0 48px 68px -30px rgba(13,26,18,.52)}
 @keyframes ht-settle{from{opacity:0;transform:scale(.94)}}
 @keyframes ht-glide{from{opacity:0;transform:translateX(10cqw)}}
 @keyframes ht-rise{from{opacity:0;transform:translateY(8cqw)}}
 @keyframes ht-float{to{transform:translateY(var(--fa))}}
 /* a small menu mark in the corner says «this is a website» without any interface clutter */
-.ka.calm .ht-m{position:absolute;top:16px;right:16px;width:16px;height:1.6px;border-radius:2px;background:rgba(19,26,58,.5);box-shadow:0 5px 0 rgba(19,26,58,.5),0 10px 0 rgba(19,26,58,.5)}
+.ka.calm .ht-m{position:absolute;top:16px;right:16px;width:16px;height:1.6px;border-radius:2px;background:rgba(13,26,18,.5);box-shadow:0 5px 0 rgba(13,26,18,.5),0 10px 0 rgba(13,26,18,.5)}
 @media (prefers-reduced-motion:reduce){.ka.calm :is(.ht-in,.ht-f){animation:none}}
 @media (max-width:600px){
   .ka.calm .hero{padding-bottom:36px}
   .ka.calm .ht{margin-top:36px}
   .ka.calm .ht-f{border-radius:14px}
   .ka.calm .ht-mob .ht-f{border-radius:18px}
-  .ka.calm .ht-m{top:11px;right:11px;width:12px;box-shadow:0 4px 0 rgba(19,26,58,.5),0 8px 0 rgba(19,26,58,.5)}
+  .ka.calm .ht-m{top:11px;right:11px;width:12px;box-shadow:0 4px 0 rgba(13,26,18,.5),0 8px 0 rgba(13,26,18,.5)}
 }
 
 /* ---------- hero: text left, visual right on wide screens, so the headline and the picture share the first screen ---------- */
@@ -128,8 +128,8 @@
 .ka.calm .wk-card{position:relative;aspect-ratio:620/420;overflow:hidden;border-radius:var(--r-card);background:var(--surface)}
 .ka.calm .wk-card img{object-fit:cover;object-position:top}
 /* a page in a soft frame, and a phone with a dark bezel */
-.ka.calm .wk-desk{position:absolute;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(19,26,58,.08),0 30px 60px -30px rgba(19,26,58,.45)}
-.ka.calm .wk-phone{position:absolute;overflow:hidden;aspect-ratio:520/1125;border:5px solid #15171C;border-radius:26px;background:#15171C;box-shadow:0 30px 50px -24px rgba(19,26,58,.55)}
+.ka.calm .wk-desk{position:absolute;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(13,26,18,.08),0 30px 60px -30px rgba(13,26,18,.45)}
+.ka.calm .wk-phone{position:absolute;overflow:hidden;aspect-ratio:520/1125;border:5px solid #15171C;border-radius:26px;background:#15171C;box-shadow:0 30px 50px -24px rgba(13,26,18,.55)}
 .ka.calm .wk-phone img{border-radius:20px}
 /* MK Auto: desktop and phone side by side */
 .ka.calm .wk-mk .wk-desk{left:6%;top:17%;width:72%;aspect-ratio:2040/1275}
@@ -285,7 +285,7 @@
 .ka.calm .tm.tm-on-ringebu{--tint:#DCEBEA}
 .ka.calm .tm-stage{background:var(--tint);transition:background-color .6s var(--out)}
 /* one section on a full-width soft field, so the page changes world once in the middle */
-.ka.calm #prosess{background:#EAF3EE}
+.ka.calm #prosess{background:#DCE7DE}
 .ka.calm #prosess .stage{background:rgba(255,255,255,.62)}
 .ka.calm .band.warm + .band{border-top:0}
 @media (prefers-reduced-motion:reduce){.ka.calm .tm-stage{transition:none}}
@@ -293,7 +293,7 @@
 /* ---------- quote request: the page ends under the northern lights (quote-section.tsx) ----------
    A night sky with the moment's aurora drifting at the top lightens into the footer's Forest, so the page closes in one
    sweep. The promise and the three terms sit on the left in white; the wizard floats on the right as a bright card. */
-.ka.calm .qt{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(96px,10vw,160px) clamp(88px,9vw,136px);border-top:0;color:#fff;background:linear-gradient(180deg,#02150E 0%,#031F15 38%,#03311F 72%,#04442C 100%)}
+.ka.calm .qt{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(96px,10vw,160px) clamp(88px,9vw,136px);border-top:0;color:#fff;background:linear-gradient(180deg,#02150E 0%,#031F15 38%,#03311F 72%,#033E21 100%)}
 /* a few stars, painted once */
 .ka.calm .qt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;background:
   radial-gradient(1.4px 1.4px at 8% 12%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 22% 30%,#fff 50%,transparent 60%),
@@ -317,7 +317,7 @@
 .ka.calm .qt-terms li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.6 2.6L14 7.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .ka.calm .qt-reach{color:rgba(255,255,255,.75)}
 .ka.calm .qt-reach a{color:#fff}
-@media (hover:hover) and (pointer:fine){.ka.calm .qt-reach a:hover{color:#C9E8AE}}
+@media (hover:hover) and (pointer:fine){.ka.calm .qt-reach a:hover{color:#DCE7DE}}
 /* the request so far is read out to screen readers; sighted visitors see it in the card («Så langt», «Dette sender dere») */
 .ka.calm .qt-sum{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ka.calm .qt-strip,.ka.calm .qt-final{display:block;background:var(--card)}
@@ -337,7 +337,7 @@
 .ka.calm .qt-prog .done span::before{content:"\2713";box-shadow:inset 0 0 0 1px var(--cobalt);color:var(--cobalt)}
 .ka.calm .qt-prog .cur i::after{transform:scaleX(0)}
 /* the two big choices: white tiles, a Pine ring when chosen */
-.ka.calm .qt-mode{border:0;border-radius:var(--r-sm);background:var(--card);box-shadow:0 1px 2px rgba(19,26,58,.06);transition:box-shadow var(--dur-ui) var(--out),transform 160ms var(--out)}
+.ka.calm .qt-mode{border:0;border-radius:var(--r-sm);background:var(--card);box-shadow:0 1px 2px rgba(13,26,18,.06);transition:box-shadow var(--dur-ui) var(--out),transform 160ms var(--out)}
 .ka.calm .qt-mode b{font-weight:600}
 .ka.calm .qt-mode[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--cobalt)}
 /* the extras as a checklist on hairlines */
@@ -378,7 +378,7 @@
   :root:has(.ka.calm) .ka .hasmenu:is(:hover,:focus-within) > a::after{transform:translateY(3px) rotate(225deg)}
   /* the dropdown starts inside the header so the pointer never leaves it on the way down; its box (::before) starts below */
   :root:has(.ka.calm) .ka .dropdown{--edge:max(4vw,calc((100% - 1440px) / 2));left:var(--edge);right:var(--edge);top:calc(100% - 22px);min-width:0;transform:translateY(-6px);transition:opacity var(--dur-ui) var(--out),transform var(--dur-ui) var(--out),visibility 0s var(--dur-ui)}
-  :root:has(.ka.calm) .ka .dropdown::before{inset:30px 0 0;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;box-shadow:0 40px 80px -40px rgba(19,26,58,.35)}
+  :root:has(.ka.calm) .ka .dropdown::before{inset:30px 0 0;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;box-shadow:0 40px 80px -40px rgba(13,26,18,.35)}
   :root:has(.ka.calm) .ka .dropdown a{white-space:normal}
   :root:has(.ka.calm) .ka .dropdown .dd-d{display:block}
 }
@@ -419,7 +419,7 @@
    Pine stays the colour of links, ticks and steps.
    The buttons: the hero's, the header's, «Neste» in the price form and the one in the menu's Forest card. */
 :root:has(.ka.calm) .ka :is(.hero .btn,.top .btn,.qt-next,.dd-cta span){display:inline-flex;align-items:center;gap:8px;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%);color:var(--ink);transition:transform 160ms var(--out)}
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%);color:var(--cone-ink);transition:transform 160ms var(--out)}
 @media (hover:hover) and (pointer:fine){
   :root:has(.ka.calm) .ka :is(.hero .btn,.top .btn,.qt-next):hover,
   :root:has(.ka.calm) .ka .dd-cta:hover span{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%)}
@@ -427,14 +427,17 @@
 :root:has(.ka.calm) .ka :is(.hero .btn,.top .btn,.qt-next,.dd-cta span):active{transform:scale(.96)}
 .ka.calm .hero .btn svg{display:none}
 :root:has(.ka.calm) .ka :is(.hero .btn,.top .btn,.qt-next,.dd-cta span)::after{content:"";flex:none;width:14px;height:10px;margin-right:-2px;
-  background:linear-gradient(currentColor,currentColor) left 50%/0 1.6px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1l4 4-4 4' fill='none' stroke='%23131A3A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 50%/10px 10px no-repeat;
-  transition:background-size 150ms cubic-bezier(.215,.61,.355,1),background-position 150ms cubic-bezier(.215,.61,.355,1)}
+  background:currentColor;
+  -webkit-mask:linear-gradient(#000,#000) left 50%/0 1.6px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 50%/10px 10px no-repeat;
+  mask:linear-gradient(#000,#000) left 50%/0 1.6px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 50%/10px 10px no-repeat;
+  transition:mask-size 150ms cubic-bezier(.215,.61,.355,1),mask-position 150ms cubic-bezier(.215,.61,.355,1),-webkit-mask-size 150ms cubic-bezier(.215,.61,.355,1),-webkit-mask-position 150ms cubic-bezier(.215,.61,.355,1)}
 @media (hover:hover) and (pointer:fine){
   :root:has(.ka.calm) .ka :is(.hero .btn,.top .btn,.qt-next):hover::after,
-  :root:has(.ka.calm) .ka .dd-cta:hover span::after{background-size:10px 1.6px,10px 10px;background-position:left 50%,4px 50%}
+  :root:has(.ka.calm) .ka .dd-cta:hover span::after{-webkit-mask-size:10px 1.6px,10px 10px;mask-size:10px 1.6px,10px 10px;-webkit-mask-position:left 50%,4px 50%;mask-position:left 50%,4px 50%}
 }
-:root:has(.ka.calm) .ka .qt-next:disabled::after{background-size:0 1.6px,10px 10px;background-position:left 50%,0 50%}
+:root:has(.ka.calm) .ka .qt-next:disabled::after{-webkit-mask-size:0 1.6px,10px 10px;mask-size:0 1.6px,10px 10px;-webkit-mask-position:left 50%,0 50%;mask-position:left 50%,0 50%}
 @media (prefers-reduced-motion:reduce){:root:has(.ka.calm) .ka :is(.hero .btn,.top .btn,.qt-next,.dd-cta span),:root:has(.ka.calm) .ka :is(.hero .btn,.top .btn,.qt-next,.dd-cta span)::after{transition:none}}
 
 /* ---------- phones: the hero's one button runs the full width, so it reads as the next step under the large headline ---------- */
@@ -461,7 +464,7 @@
 /* the logo strip: every client as mark and name (Iqra's wordmark already holds its name) */
 .ka.calm .tk-name{display:inline}
 /* form fields: the focus ring takes the action colour */
-.ka.calm .qt-fld input:focus,.ka.calm .qt-fld textarea:focus{box-shadow:0 0 0 3px rgba(4,117,78,.18)}
+.ka.calm .qt-fld input:focus,.ka.calm .qt-fld textarea:focus{box-shadow:0 0 0 3px rgba(11,82,50,.18)}
 
 /* phone and tablet: the booking button leaves the header row and sits at the foot of the menu (mobile-menu.tsx) */
 @media (max-width:820px){:root:has(.ka.calm) .ka .top-end > .btn.book{display:none}}

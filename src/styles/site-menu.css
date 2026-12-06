@@ -3,9 +3,9 @@
    easing are taken from how responsivmedia.no does it: 0.8 s along cubic-bezier(.15,.2,.1,1).
    <html> carries the state: menu-lock (page frozen), menu-open (page aside), menu-instant (no transitions). */
 
-/* the menu sits on Forest; its light accent is a pale lime (#C9E8AE, 8:1 on Forest) */
+/* the menu sits on Forest; its light accent is a pale lime (#DCE7DE, 8:1 on Forest) */
 /* keep the width the scrollbar takes, so freezing the page does not make it jump wider */
-html{scrollbar-gutter:stable;--menu-bg:#04442C;--menu-ease:cubic-bezier(.15,.2,.1,1);--menu-seam:64.4%;--menu-green:#04442C;--menu-mint:#C9E8AE}
+html{scrollbar-gutter:stable;--menu-bg:#033E21;--menu-ease:cubic-bezier(.15,.2,.1,1);--menu-seam:64.4%;--menu-green:#033E21;--menu-mint:#DCE7DE}
 html.menu-lock{background:var(--menu-bg)}
 
 /* the page: frozen where it is, then shrunk and moved aside */
@@ -39,7 +39,7 @@ html.menu-open .smenu{visibility:visible;transition-delay:0s}
 .smenu-sublist a:focus-visible{outline:2px solid var(--menu-mint);outline-offset:-2px}
 @media (hover:hover) and (pointer:fine){.smenu-sublist a:hover{background:rgba(255,255,255,.14)}}
 
-.ka .smenu-book{display:inline-flex;align-items:center;height:52px;margin-top:clamp(18px,4dvh,40px);padding:0 28px;border-radius:999px;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%);color:var(--ink);font:600 17px/1 var(--font-jakarta),system-ui,sans-serif;letter-spacing:-.01em;transition:background-color .2s,transform .2s,opacity .35s}
+.ka .smenu-book{display:inline-flex;align-items:center;height:52px;margin-top:clamp(18px,4dvh,40px);padding:0 28px;border-radius:999px;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%);color:var(--cone-ink);font:600 17px/1 var(--font-jakarta),system-ui,sans-serif;letter-spacing:-.01em;transition:background-color .2s,transform .2s,opacity .35s}
 .smenu-book:focus-visible{outline:2px solid var(--menu-mint);outline-offset:3px}
 .smenu-book:active{transform:scale(.97)}
 /* the side menu's booking button is Pine cone, like every booking button (spec decision 8) */

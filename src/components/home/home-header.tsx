@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { IdwebMark } from "@/components/home/idweb-mark";
-import { IdwebWordmark } from "@/components/home/idweb-wordmark";
+import { NidusLogo } from "@/components/home/nidus-logo";
 import { MenuButton } from "@/components/home/menu-button";
 import { LINKS } from "@/lib/home/nav-links";
 import { HeaderAutohide } from "@/components/home/header-autohide";
@@ -18,9 +17,8 @@ export function HomeHeader() {
       </a>
       <header className="top">
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="IDweb, til forsiden">
-            <IdwebMark className="logo-mark" eager />
-            <IdwebWordmark />
+          <Link href="/" className="logo" aria-label="Nidus, til forsiden">
+            <NidusLogo eager />
           </Link>
           <nav className="navlinks" aria-label="Hovedmeny">
             {LINKS.map((l) =>

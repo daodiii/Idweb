@@ -1,22 +1,23 @@
 {
-  "name": "IDweb — Nettsideutvikling i Norge",
-  "short_name": "IDweb",
+  "name": "Nidus — nettsider for små bedrifter",
+  "short_name": "Nidus",
   "description": "Skreddersydde nettsider, SEO og vedlikehold for norske bedrifter.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#F2F5F2",
+  "theme_color": "#033E21",
   "lang": "nb",
   "icons": [
     {
-      "src": "/icons/icon-192x192.png?v=night-signal",
+      "src": "/icons/icon-192x192.png?v=nidus",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512x512.png?v=night-signal",
+      "src": "/icons/icon-512x512.png?v=nidus",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

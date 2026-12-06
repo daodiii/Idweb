@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { IdwebMark } from "@/components/home/idweb-mark";
-import { IdwebWordmark } from "@/components/home/idweb-wordmark";
+import { NidusLogo } from "@/components/home/nidus-logo";
 import { CookieSettingsButton } from "@/components/ui/cookie-settings-button";
 
 export function HomeFooter() {
@@ -10,9 +9,8 @@ export function HomeFooter() {
         <div className="wrap">
           <div className="g-foot">
             <div>
-              <Link href="/" className="brand" aria-label="IDweb, til forsiden">
-                <IdwebMark className="logo-mark" />
-                <IdwebWordmark tone="light" />
+              <Link href="/" className="brand" aria-label="Nidus, til forsiden">
+                <NidusLogo ground="dark" />
               </Link>
               <p>Nettsider, kundeportaler og systemer for norske bedrifter.</p>
             </div>

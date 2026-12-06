@@ -5,25 +5,28 @@
 /* ---------- A · Klar: tokens and page furniture ---------- */
 .ka{
   /* the green IDweb brand (docs/specs/green-brand.md): four greens from the logo, Paper and Ink as neutrals */
-  --forest:#04442C;
-  --pine:#04754E;
-  --signal-green:#028F5E;
-  --lime:#62B622;
-  /* Pine cone, the one warm colour, for booking and next-step buttons only (spec decisions 8 and 9) */
-  --cone:#D19A62;
-  --cone-light:#ECC79A;
-  --cone-deep:#A8723F;
-  --bg:#FAFAF9;
-  --ink:#131A3A;
+  --forest:#033E21;
+  --pine:#0B5232;
+  --signal-green:#2D6A49;
+  --lime:#7FA88C;
+  /* Booking and next-step buttons (spec decisions 8 and 9). Nidus kit, 2026-12-06: copper lives only in the logo, so
+     these are green with white text, lit where the pointer is. The Pine cone values were #ECC79A / #D19A62 / #A8723F
+     with Ink text: restore those four lines to bring the copper buttons back. */
+  --cone-light:#1F7049;
+  --cone:#0B5232;
+  --cone-deep:#033E21;
+  --cone-ink:#fff;
+  --bg:#F2F5F2;
+  --ink:#0D1A12;
   --heading:var(--forest);
-  --muted:#4B5170;
-  --soft:#575D7A;
-  --faint:#62677F;
-  --line:#E6E7EC;
-  --line-strong:#D8DAE2;
-  --surface:#F1F1EF;
+  --muted:#56665C;
+  --soft:#5A695F;
+  --faint:#5F6E64;
+  --line:#DFE7E1;
+  --line-strong:#C9D6CC;
+  --surface:#E9EEEA;
   --card:#FFFFFF;
-  --tint:#EAF3EE;
+  --tint:#DCE7DE;
   /* the old names stay as roles, so every rule that reads them turns green: action is Pine, dark grounds are Forest,
      the warm accent is Lime (decoration only, never text on light) */
   --cobalt:var(--pine);
@@ -32,13 +35,13 @@
   --orange-btn:var(--pine);
   --orange-btn-hover:var(--forest);
   --orange-ink:var(--pine);
-  --orange-tint:#EEF6E6;
+  --orange-tint:#E6EEE7;
   --peach:var(--bg);
   --accent:var(--pine);
-  --accent-soft:rgba(4,117,78,.12);
+  --accent-soft:rgba(11,82,50,.12);
   --link:var(--pine);
   --pass:var(--forest);
-  --pass-soft:rgba(4,68,44,.1);
+  --pass-soft:rgba(3,62,33,.1);
   --star:#C68A00;
   --code-bg:#0F1117;
   --code-fg:#D8DBE2;
@@ -52,7 +55,7 @@
   --ease-io:cubic-bezier(.77,0,.175,1);
   --ease-pop:cubic-bezier(.34,1.45,.64,1);
   --ease-drawer:cubic-bezier(.32,.72,0,1);
-  --shadow:0 1px 2px rgba(20,22,27,.06),0 18px 40px -18px rgba(19,26,58,.32);
+  --shadow:0 1px 2px rgba(20,22,27,.06),0 18px 40px -18px rgba(13,26,18,.32);
   background:var(--bg);
   color:var(--ink);
   font:400 16px/1.55 var(--font);
@@ -74,8 +77,10 @@
 @media (hover:hover) and (pointer:fine){.ka .btn:hover{background:var(--forest)}}
 .ka .btn.dark{height:42px;padding:0 20px;background:var(--ink);font-size:15px}
 @media (hover:hover) and (pointer:fine){.ka .btn.dark:hover{background:#2A2D35}}
+/* on Forest grounds the booking button turns white with green text, so it stays visible */
+.ka :is(.cta-card .btn,.kc-cta .btn,.dd-cta span,.smenu-book){--cone-light:#fff;--cone:#fff;--cone-deep:#DCE7DE;--cone-ink:var(--forest)}
 /* the booking and next-step buttons are Pine cone, lit where the pointer is (button-glow.tsx); every other button stays Pine */
-.ka :is(.btn.book,.cta-card .btn,.kc-cta .btn){background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%);color:var(--ink)}
+.ka :is(.btn.book,.cta-card .btn,.kc-cta .btn){background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%);color:var(--cone-ink)}
 @media (hover:hover) and (pointer:fine){.ka :is(.btn.book,.cta-card .btn,.kc-cta .btn):hover{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--cone-light) 0%,var(--cone) 34%,var(--cone-deep) 100%)}}
 .ka .link{font-weight:600;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
 .ka .sec-h{display:flex;flex-direction:column;gap:16px}
@@ -86,14 +91,12 @@
 .ka .top{position:relative;z-index:10;border-bottom:1px solid var(--line);background:var(--bg)}
 .ka .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .ka .logo{display:flex;align-items:center;gap:10px}
-.ka .logo-mark{display:block;flex:none;height:40px;width:40px;overflow:hidden;border-radius:50%}
-.ka .logo-mark img{display:block;width:100%;height:100%}
-.ka .logo-word{display:block;flex:none;height:27px;width:auto}
+.ka .logo-lockup{display:block;flex:none;height:42px;width:auto}
 .ka .navlinks{display:flex;gap:28px;font-size:15px;color:var(--ink)}
 .ka .hasmenu{position:relative}
 .ka .hasmenu>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .ka .dropdown{position:absolute;left:-16px;top:100%;min-width:250px;padding:18px 8px 8px;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity 160ms var(--out),transform 160ms var(--out),visibility 0s 160ms}
-.ka .dropdown::before{content:"";position:absolute;inset:10px 0 0;z-index:-1;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 24px 40px -24px rgba(19,26,58,.28)}
+.ka .dropdown::before{content:"";position:absolute;inset:10px 0 0;z-index:-1;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 24px 40px -24px rgba(13,26,18,.28)}
 .ka .dropdown a{display:block;padding:10px 14px;border-radius:10px;white-space:nowrap}
 .ka .hasmenu:focus-within .dropdown{visibility:visible;opacity:1;transform:none;transition-delay:0s}
 @media (hover:hover) and (pointer:fine){.ka .hasmenu:hover .dropdown{visibility:visible;opacity:1;transform:none;transition-delay:0s}.ka .dropdown a:hover{background:var(--surface);color:var(--cobalt)}}
@@ -109,7 +112,7 @@
 .ka .menubtn:active{transform:scale(.95)}
 .ka .menubtn:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
 @media (max-width:820px){.ka .top-end > .btn{display:none}}
-@media (max-width:600px){.ka .top .wrap{height:64px;gap:12px}.ka .logo{gap:8px}.ka .logo-mark{height:36px;width:36px}.ka .logo-word{height:23px}.ka .top-end .btn{white-space:nowrap}.ka [id]{scroll-margin-top:80px}}
+@media (max-width:600px){.ka .top .wrap{height:64px;gap:12px}.ka .logo-lockup{height:36px}.ka .top-end .btn{white-space:nowrap}.ka [id]{scroll-margin-top:80px}}
 
 /* hero copy */
 .ka .hero{padding-block:44px 64px;overflow-x:clip}
@@ -304,7 +307,7 @@
 .ka .qt-fld input,.ka .qt-fld textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);color:var(--ink);transition:border-color 160ms,box-shadow 160ms}
 .ka .qt-fld textarea{resize:vertical;min-height:84px;line-height:1.45}
 .ka .qt-fld input::placeholder,.ka .qt-fld textarea::placeholder{color:#868C97}
-.ka .qt-fld input:focus,.ka .qt-fld textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(4,117,78,.15)}
+.ka .qt-fld input:focus,.ka .qt-fld textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(11,82,50,.15)}
 .ka .qt-fld [aria-invalid=true]{border-color:#B3261E}
 .ka .qt-fmsg{font-size:13.5px;color:#B3261E;font-weight:500}
 .ka .qt-gerr{font-size:14.5px;color:#B3261E;font-weight:500}
@@ -358,16 +361,15 @@
 .ka .g-foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
 .ka .g-foot > div{display:flex;flex-direction:column;gap:10px;font-size:14px}
 .ka .g-foot .brand{display:flex;align-items:center;gap:10px}
-.ka .g-foot .brand .logo-mark{height:40px;width:40px}
-.ka .g-foot .brand .logo-word{height:25px}
+.ka .g-foot .brand .logo-lockup{height:46px}
 .ka .g-foot p{color:var(--soft);max-width:32ch}
-@media (hover:hover) and (pointer:fine){.ka .g-foot a:hover{color:#C9E8AE}}
+@media (hover:hover) and (pointer:fine){.ka .g-foot a:hover{color:#DCE7DE}}
 .ka .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint);border-top:1px solid var(--line);padding-top:24px}
 .ka .legal span{display:flex;gap:20px}
 /* «Informasjonskapsler» reopens the cookie choice; a button set like the links beside it */
 .ka .legal .cookie-btn{all:unset;cursor:pointer}
 .ka .legal .cookie-btn:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
-@media (hover:hover) and (pointer:fine){.ka .legal a:hover,.ka .legal .cookie-btn:hover{color:#C9E8AE}}
+@media (hover:hover) and (pointer:fine){.ka .legal a:hover,.ka .legal .cookie-btn:hover{color:#DCE7DE}}
 
 @media (max-width:900px){
   .ka .g-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -403,7 +405,7 @@
 @keyframes dx-cursorMove{0%{opacity:0;transform:translate(var(--sx),var(--sy))}15%{opacity:1}100%{opacity:1;transform:translate(var(--cx),var(--cy))}}
 @keyframes dx-shimmer{to{background-position:-200% 0}}
 @keyframes dx-dot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-3px);opacity:1}}
-@keyframes dx-pulse{0%{box-shadow:0 0 0 0 rgba(19,26,58,.4)}100%{box-shadow:0 0 0 8px rgba(19,26,58,0)}}
+@keyframes dx-pulse{0%{box-shadow:0 0 0 0 rgba(13,26,18,.4)}100%{box-shadow:0 0 0 8px rgba(13,26,18,0)}}
 @keyframes dx-blink{50%{opacity:0}}
 @keyframes dx-starfill{from{clip-path:inset(0 100% 0 0)}}
 @keyframes dx-hlIn{from{transform:scaleX(0);opacity:0}}
@@ -654,7 +656,7 @@
 .ka .dx .tm{position:relative;padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-weight:500}
 .ka .dx .tm.taken{color:var(--faint);background:var(--surface);text-decoration:line-through}
 .ka .dx .tm.pick{color:#fff;border-color:var(--ink)}
-.ka .dx .tap{position:absolute;left:50%;top:50%;z-index:2;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(4,117,78,.35);opacity:0;pointer-events:none}
+.ka .dx .tap{position:absolute;left:50%;top:50%;z-index:2;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(11,82,50,.35);opacity:0;pointer-events:none}
 .ka .dx .cta-w{margin-top:auto}
 .ka .dx .cta{position:relative;display:grid;place-items:center;height:44px;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;font-size:14px}
 .ka .dx .cta > span{grid-area:1/1;display:inline-flex;align-items:center;gap:6px}
