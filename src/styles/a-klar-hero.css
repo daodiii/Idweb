@@ -102,3 +102,29 @@
 @media (min-width:1080px){.ka.calm .hf-film h1{font-size:clamp(72px,7.4vw,120px);max-width:12ch}}
 @media (max-width:1079px){.ka.calm .hf-film h1{font-size:clamp(46px,12.5vw,72px)}}
 @media (prefers-reduced-motion:reduce){.ka.calm .hff-pic{animation:none}}
+
+/* triptyk: three photographs side by side under the words, one per group of services (HeroTriptyk). The open panel is
+   wide, the other two narrow; panels change by clip-path and the photograph inside slides to stay centred in its panel,
+   so nothing reflows. Labels sit at the foot of each panel. Reduced motion: no transitions (and no cycle, in JS). */
+.ka.calm .hf-triptyk{container-type:inline-size;background:#0b120e}
+.ka.calm .hft-pics{position:absolute;inset:0}
+.ka.calm .hft-pic{position:absolute;inset:0;overflow:hidden;transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
+.ka.calm .hft-shift{position:absolute;inset:0 -12%;transition:transform 1.25s cubic-bezier(.7,0,.2,1)}
+.ka.calm .hft-pic img{object-fit:cover;filter:saturate(.82) brightness(.82);transition:filter 1.25s var(--out);animation:hf-settle 2.6s var(--out) both}
+.ka.calm .hft-pic.on img{filter:none}
+.ka.calm .hft-scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.26) 44%,rgba(8,12,10,0) 62%,rgba(8,12,10,.5) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
+.ka.calm .hft-labels{position:absolute;left:0;right:0;bottom:0;z-index:2;height:clamp(84px,13svh,120px)}
+.ka.calm .hft-labels button{position:absolute;left:0;top:0;bottom:0;width:22cqw;display:grid;align-content:end;justify-items:start;gap:2px;
+  padding:0 clamp(14px,2.2cqw,32px) clamp(18px,3svh,30px);border:0;background:none;color:#FAF8F4;font:inherit;text-align:left;cursor:pointer;
+  transition:transform 1.25s cubic-bezier(.7,0,.2,1)}
+.ka.calm .hft-nr{font-size:12px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;opacity:.7}
+.ka.calm .hft-t{font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.ka.calm .hft-mer{font-size:14px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .5s var(--out),transform .5s var(--out)}
+.ka.calm .hft-labels button[aria-pressed="true"] .hft-mer{opacity:.85;transform:none;transition-delay:.55s}
+.ka.calm .hft-labels button::before{content:"";position:absolute;left:clamp(14px,2.2cqw,32px);top:0;width:48px;height:2px;background:rgba(250,248,244,.45);transform:scaleX(.58);transform-origin:left;transition:background .4s,transform .6s var(--out)}
+.ka.calm .hft-labels button[aria-pressed="true"]::before{background:var(--mark);transform:none}
+.ka.calm .hft-labels button:focus-visible{outline:2px solid #FAF8F4;outline-offset:-6px}
+.ka.calm .hf-triptyk .hf-head{padding-bottom:150px}
+@media (max-width:719px){.ka.calm .hft-labels button:not([aria-pressed="true"]) .hft-t{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.ka.calm :is(.hft-pic,.hft-shift,.hft-labels button,.hft-pic img,.hft-mer){transition:none}}

@@ -4,6 +4,7 @@ import { Marker } from "@/components/home/marker";
 import { HeroScrollOpen } from "@/components/home/hero-scroll-open";
 import { HeroDognet } from "@/components/home/hero-dognet";
 import { HeroFilm } from "@/components/home/hero-film";
+import { HeroTriptyk } from "@/components/home/hero-triptyk";
 
 /** The nature photographs the hero can carry (public/images/hero/natur). CC BY ones are credited in the footer. */
 export const HERO_PHOTOS = {
@@ -12,7 +13,7 @@ export const HERO_PHOTOS = {
   fjordlys: { src: "/images/hero/natur/fjordlys.jpg", position: "50% 55%" },
 } as const;
 export type HeroPhoto = keyof typeof HERO_PHOTOS;
-export const HERO_LAYOUTS = ["panorama", "over", "ordene", "dognet", "film"] as const;
+export const HERO_LAYOUTS = ["panorama", "over", "ordene", "dognet", "film", "triptyk"] as const;
 export type HeroLayout = (typeof HERO_LAYOUTS)[number];
 
 const LEDE = "Nettside, timebestilling, nettbutikk, AI‑chatbot, synlighet i Google og ChatGPT, kundeportal og drift. Alt fra ett webbyrå.";
@@ -45,6 +46,7 @@ function Photo({ photo, className = "hf-pic" }: { photo: HeroPhoto; className?: 
  *   them until it fills the screen (HeroScrollOpen).
  * «dognet»: the sky follows the time of day in Norway (morning, day, night), and the visitor can switch it (HeroDognet).
  * «film»: a northern-lights timelapse opens like a cinema screen behind the words (HeroFilm).
+ * «triptyk»: three photographs side by side, one per group of services; they take turns standing open (HeroTriptyk).
  */
 export function Hero({ layout = "panorama", photo = "forste-lys", tid }: { layout?: HeroLayout; photo?: HeroPhoto; tid?: string }) {
   if (layout === "ordene") {
@@ -75,6 +77,23 @@ export function Hero({ layout = "panorama", photo = "forste-lys", tid }: { layou
     return (
       <section className="hero hf hf-over hf-dognet" aria-labelledby="hero-h">
         <HeroDognet initial={tid} />
+        <div className="wrap hf-head">
+          <h1 id="hero-h">
+            Vi tar bedriften deres inn i en ny <Marker>digital</Marker> tid.
+          </h1>
+          <div className="hf-side">
+            <p className="hf-lede">{LEDE}</p>
+            <Book />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (layout === "triptyk") {
+    return (
+      <section className="hero hf hf-over hf-triptyk" aria-labelledby="hero-h">
+        <HeroTriptyk />
         <div className="wrap hf-head">
           <h1 id="hero-h">
             Vi tar bedriften deres inn i en ny <Marker>digital</Marker> tid.
