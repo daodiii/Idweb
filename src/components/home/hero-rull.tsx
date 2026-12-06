@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const BILDER = [
   { src: "/images/hero/natur/forste-lys.jpg", position: "62% 70%", tittel: "Nettside", mer: "og nettbutikk" },
@@ -11,69 +11,72 @@ const BILDER = [
 
 export type RullMode = "rull" | "skyv" | "vindu";
 
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
+/** How long each photograph stands before the next comes in (ms); the CSS progress bar runs for the same time. */
+export const HOLD = 5500;
 
 /**
- * Scroll heroes (G «rull», H «skyv», I «vindu»): the first screen is one photograph; scrolling through the tall section
- * brings in the second and then the third over it, while the stage stays pinned. JS only writes progress: --t1 (photo 2
- * coming in) and --t2 (photo 3) on the section, plus which one is current for the label. How a photo comes in is CSS
- * (a-klar-hero.css): «rull» wipes up from below like a curtain, «skyv» widens from a strip at the right edge, «vindu»
- * grows from a framed window. With reduced motion nothing moves and the first photograph stays.
+ * Self-running heroes (G «rull», H «skyv», I «vindu»): one photograph fills the hero; every few seconds the next one
+ * comes in over it on its own, and the page scrolls normally the whole time. The three labels at the foot show which
+ * photograph is up and how long until the next; clicking one jumps there. How a photograph comes in is CSS
+ * (a-klar-hero.css): «rull» rises from below like a blind, «skyv» widens from a strip at the right edge, «vindu» grows
+ * from a framed window. Classes: .on (coming in / standing), .forrige (the one it covers), .neste (waiting: the strip
+ * or the window). With reduced motion it never changes by itself; the labels still switch, without the motion.
  */
 export function HeroRull({ mode }: { mode: RullMode }) {
-  const ref = useRef<HTMLDivElement>(null);
   const [na, setNa] = useState(0);
+  const [forrige, setForrige] = useState<number | null>(null);
+  const [runde, setRunde] = useState(0); // restarts the timer and the progress bar after a click
+
+  const ga = (i: number) => {
+    setForrige(na);
+    setNa(i);
+  };
 
   useEffect(() => {
-    const sec = ref.current?.closest<HTMLElement>(".hf-rull");
-    if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = sec.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, r.height - innerHeight));
-      const t1 = clamp((p - 0.06) / 0.4);
-      const t2 = clamp((p - 0.54) / 0.4);
-      sec.style.setProperty("--t1", t1.toFixed(4));
-      sec.style.setProperty("--t2", t2.toFixed(4));
-      sec.style.setProperty("--p", p.toFixed(4));
-      sec.classList.toggle("t1-ferdig", t1 >= 1);
-      setNa(t2 > 0.5 ? 2 : t1 > 0.5 ? 1 : 0);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
-    return () => {
-      removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [mode]);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => {
+      setForrige(na);
+      setNa((na + 1) % BILDER.length);
+    }, HOLD);
+    return () => clearTimeout(t);
+  }, [na, runde]);
+
+  const neste = (na + 1) % BILDER.length;
 
   return (
-    <div ref={ref} className={`hfr-pics hfr-${mode}`} aria-hidden="true">
-      {BILDER.map((b, i) => (
-        <div key={b.src} className={`hfr-pic hfr-pic-${i + 1}`}>
-          <div className="hfr-in">
-            <Image src={b.src} alt="" fill sizes="100vw" priority={i === 0} quality={82} style={{ objectPosition: b.position }} />
-          </div>
-        </div>
-      ))}
-      <div className="hfr-scrim" />
-      <div className="hfr-label wrap">
-        <span className="hfr-nr">
-          0{na + 1} <span>/ 03</span>
-        </span>
-        <span className="hfr-t" key={na}>
-          {BILDER[na].tittel} <em>{BILDER[na].mer}</em>
-        </span>
-        <span className="hfr-bar">
-          <span />
-        </span>
+    <>
+      <div className={`hfr-pics hfr-${mode}`} aria-hidden="true">
+        {BILDER.map((b, i) => {
+          const rolle = i === na ? (forrige === null ? " on forste" : " on") : i === forrige ? " forrige" : i === neste ? " neste" : "";
+          return (
+            <div key={b.src} className={`hfr-pic${rolle}`}>
+              <div className="hfr-in">
+                <Image src={b.src} alt="" fill sizes="100vw" priority={i === 0} quality={82} style={{ objectPosition: b.position }} />
+              </div>
+            </div>
+          );
+        })}
+        <div className="hfr-scrim" />
       </div>
-    </div>
+      <div className="hfr-labels wrap" role="group" aria-label="Hva vi lager">
+        {BILDER.map((b, i) => (
+          <button
+            key={b.tittel}
+            type="button"
+            aria-pressed={i === na}
+            onClick={() => {
+              if (i !== na) ga(i);
+              setRunde((r) => r + 1);
+            }}
+          >
+            <span className="hfr-bar">{i === na && <span key={`${na}-${runde}`} style={{ animationDuration: `${HOLD}ms` }} />}</span>
+            <span className="hfr-nr">0{i + 1}</span>
+            <span className="hfr-t">
+              {b.tittel} <em>{b.mer}</em>
+            </span>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

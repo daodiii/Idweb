@@ -48,8 +48,8 @@ function Photo({ photo, className = "hf-pic" }: { photo: HeroPhoto; className?: 
  * «dognet»: the sky follows the time of day in Norway (morning, day, night), and the visitor can switch it (HeroDognet).
  * «film»: a northern-lights timelapse opens like a cinema screen behind the words (HeroFilm).
  * «triptyk»: three photographs side by side, one per group of services; they take turns standing open (HeroTriptyk).
- * «rull», «skyv», «vindu»: one photograph on the first screen; scrolling brings in the next two over it, as a curtain from
- *   below, a strip widening from the right edge, or a framed window growing to full screen (HeroRull).
+ * «rull», «skyv», «vindu»: one photograph at a time; every few seconds the next comes in on its own, rising from below,
+ *   widening from a strip at the right edge, or growing from a framed window (HeroRull).
  */
 export function Hero({ layout = "panorama", photo = "forste-lys", tid }: { layout?: HeroLayout; photo?: HeroPhoto; tid?: string }) {
   if (layout === "ordene") {
@@ -96,16 +96,14 @@ export function Hero({ layout = "panorama", photo = "forste-lys", tid }: { layou
   if (layout === "rull" || layout === "skyv" || layout === "vindu") {
     return (
       <section className={`hero hf hf-over hf-rull hf-rull-${layout}`} aria-labelledby="hero-h">
-        <div className="hfr-stage">
-          <HeroRull mode={layout} />
-          <div className="wrap hf-head">
-            <h1 id="hero-h">
-              Vi tar bedriften deres inn i en ny <Marker>digital</Marker> tid.
-            </h1>
-            <div className="hf-side">
-              <p className="hf-lede">{LEDE}</p>
-              <Book />
-            </div>
+        <HeroRull mode={layout} />
+        <div className="wrap hf-head">
+          <h1 id="hero-h">
+            Vi tar bedriften deres inn i en ny <Marker>digital</Marker> tid.
+          </h1>
+          <div className="hf-side">
+            <p className="hf-lede">{LEDE}</p>
+            <Book />
           </div>
         </div>
       </section>
