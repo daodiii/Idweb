@@ -7,7 +7,7 @@ import { quoteSentence, type Testimonial } from "@/lib/home/testimonials";
 
 export const ABOUT_HERO = {
   kicker: "Iqra Senter om å jobbe med oss",
-  headline: quoteSentence("iqra", "IDweb tok det derfra."),
+  headline: quoteSentence("iqra", "Nidus tok det derfra."),
   lede:
     "Vi er Nidus, et webbyrå i Oslo. Vi kunne skrevet mye om oss selv, men kundene våre vet best hvordan vi er å jobbe med. Så vi lar dem fortelle.",
 } as const;

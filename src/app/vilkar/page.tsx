@@ -41,9 +41,7 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
     heading: "Priser og betaling",
     body: (
       <p>
-        Priser er oppgitt uten MVA. Nidus er per i dag ikke MVA-registrert.
-        Dersom MVA-registrering gjennomføres i avtaleperioden, vil MVA tilkomme
-        i henhold til gjeldende satser. Betalingsmodellen er som følger: 50 %
+        Priser er oppgitt uten MVA. Betalingsmodellen er som følger: 50 %
         ved oppstart og 50 % ved lansering. For driftsavtaler faktureres
         månedlig etter avtale. Betalingsfrist er 14 dager fra fakturadato. Ved
         forsinket betaling påløper forsinkelsesrente i henhold til
@@ -221,7 +219,7 @@ export default function VilkarPage() {
           { name: "Vilkår", href: "/vilkar" },
         ]}
         title="Vilkår for våre tjenester."
-        lede="Det vi avtaler. Sist oppdatert 20. oktober 2026."
+        lede="Det vi avtaler. Sist oppdatert 6. desember 2026."
       />
       <div className="wrap">
         <div className="prose terms">
