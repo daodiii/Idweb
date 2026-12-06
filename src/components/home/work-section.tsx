@@ -26,7 +26,7 @@ export function WorkSection() {
       <div className="wrap wk-grid">
         <div className="wk-text">
           <h2 id="wk-h">
-            Vi hjelper bedrifter, små og store, med å <Marker>lykkes</Marker> på nett.
+            Webbyrået som hjelper bedrifter, små og store, med å <Marker>lykkes</Marker> på nett.
           </h2>
           <p>
             Nettsider og systemer laget for hver enkelt bedrift, som er like gode på mobilen som på PC. Her er noen av

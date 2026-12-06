@@ -138,7 +138,7 @@ export default function OmOssPage() {
         <div className="wrap">
           <div className="sec-h wide">
             <h2 id="ordene-h">Det de sier, og hva det betyr for deg.</h2>
-            <p>Fire ting kundene våre trekker frem, med setninger hentet ordrett fra det de skrev til oss.</p>
+            <p>Fire ting kundene våre trekker frem, med setninger hentet fra det de skrev til oss da vi het IDweb.</p>
           </div>
           <div className="om-chs">
             {ABOUT_CHAPTERS.map((c, i) => (
@@ -170,7 +170,7 @@ export default function OmOssPage() {
         <div className="wrap">
           <div className="sec-h wide">
             <h2 id="sitater-h">Hele sitatene.</h2>
-            <p>Slik kundene skrev dem til oss, uten redigering.</p>
+            <p>Slik kundene skrev dem til oss da vi het IDweb. Det eneste vi har endret, er navnet.</p>
           </div>
           <div className="om-full">
             {FULL_QUOTES.map((t) => (

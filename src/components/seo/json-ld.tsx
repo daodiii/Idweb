@@ -9,7 +9,7 @@ const SITE = "https://www.nidus.no";
 const LOGO = {
   "@type": "ImageObject",
   "@id": `${SITE}/#logo`,
-  url: `${SITE}/images/idweb-logo.png`,
+  url: `${SITE}/icons/icon-512x512.png`,
   width: 512,
   height: 512,
 };
@@ -37,10 +37,13 @@ const BUSINESS_SCHEMA = {
   alternateName: "IDweb",
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold.",
+  // "Nidus" is also a Latin word, a medical term and a game character; this tells search engines which one we are.
+  disambiguatingDescription: "Nidus er et norsk webbyrå i Oslo, tidligere IDweb, som lager nettsider og systemer for bedrifter.",
   url: "https://www.nidus.no",
   telephone: "+4798406164",
   email: "hei@idweb.no",
   taxID: "837228972",
+  vatID: "NO837228972MVA",
   identifier: {
     "@type": "PropertyValue",
     propertyID: "Organisasjonsnummer",
@@ -88,6 +91,7 @@ const BUSINESS_SCHEMA = {
     // Google Business Profile, by its Knowledge Graph id. The share.google short link it replaces was a redirect, not
     // a stable profile URL.
     "https://www.google.com/search?kgmid=/g/11n9y9c5rc",
+    "https://virksomhet.brreg.no/nb/oppslag/enheter/837228972",
   ],
   knowsLanguage: ["nb", "en"],
   hasOfferCatalog: {
