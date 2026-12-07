@@ -9,19 +9,15 @@ const BILDER = [
   { src: "/images/hero/natur/nordlys.jpg", position: "50% 40%" },
 ] as const;
 
-export type RullMode = "rull" | "skyv" | "vindu";
-
 /** How long each photograph stands before the next comes in (ms). */
 export const HOLD = 5500;
 
 /**
- * Self-running heroes (G «rull», H «skyv», I «vindu»): one photograph fills the hero; every few seconds the next one
- * comes in over it on its own, and the page scrolls normally the whole time. Nothing on screen marks the change. How a photograph comes in is CSS
- * (a-klar-hero.css): «rull» rises from below like a blind, «skyv» widens from a strip at the right edge, «vindu» grows
- * from a framed window. Classes: .on (coming in / standing), .forrige (the one it covers), .neste (waiting: the strip
- * or the window). With reduced motion it never changes by itself.
+ * The hero's photographs: one fills the hero, and every HOLD ms the next rises in over it from below like a blind
+ * (a-klar-hero.css). Nothing on screen marks the change, and the page scrolls normally the whole time.
+ * Classes: .on (coming in / standing), .forrige (the one it covers). With reduced motion it never changes by itself.
  */
-export function HeroRull({ mode }: { mode: RullMode }) {
+export function HeroRull() {
   const [na, setNa] = useState(0);
   const [forrige, setForrige] = useState<number | null>(null);
 
@@ -34,13 +30,11 @@ export function HeroRull({ mode }: { mode: RullMode }) {
     return () => clearTimeout(t);
   }, [na]);
 
-  const neste = (na + 1) % BILDER.length;
-
   return (
     <>
-      <div className={`hfr-pics hfr-${mode}`} aria-hidden="true">
+      <div className="hfr-pics" aria-hidden="true">
         {BILDER.map((b, i) => {
-          const rolle = i === na ? (forrige === null ? " on forste" : " on") : i === forrige ? " forrige" : i === neste ? " neste" : "";
+          const rolle = i === na ? (forrige === null ? " on forste" : " on") : i === forrige ? " forrige" : "";
           return (
             <div key={b.src} className={`hfr-pic${rolle}`}>
               <div className="hfr-in">

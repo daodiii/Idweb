@@ -1,37 +1,21 @@
 /* ---------- hero with one nature photograph (components/home/hero.tsx) ----------
-   «panorama»: the words on the paper ground, the photograph edge to edge below them.
-   «over»: the photograph fills the first screen under the header and the words sit on its dark sky, over a neutral scrim.
-   The photograph settles from a slight zoom once; the words rise in after it. Reduced motion holds both still. */
+   The photographs fill the first screen under the header and the words sit on their dark sky, over a neutral scrim.
+   The first photograph settles from a slight zoom once; the words rise in after it. Reduced motion holds both still. */
 .ka.calm .hero.hf{position:relative;padding:0;overflow:clip}
 .ka.calm .hf .hf-head{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;position:relative;z-index:1}
 .ka.calm .hf h1{margin:0;max-width:none;font-family:var(--font);font-weight:500;font-size:clamp(38px,10.4vw,56px);line-height:1.03;
   letter-spacing:-.035em;text-wrap:balance;color:var(--forest)}
 .ka.calm .hf-side{display:grid;gap:24px;align-content:end}
 .ka.calm .hf-lede{margin:0;max-width:44ch;font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:var(--ink);text-wrap:balance}
-.ka.calm .hf-pic{position:relative;overflow:hidden;background:#2a2622}
-.ka.calm .hf-pic img{object-fit:cover;animation:hf-settle 2.6s var(--out) both}
 .ka.calm .hf :is(h1,.hf-lede,.actions){animation:hf-rise .9s var(--out) both}
 .ka.calm .hf .hf-lede{animation-delay:.08s}
 .ka.calm .hf .actions{animation-delay:.16s}
 @keyframes hf-settle{from{transform:scale(1.07)}to{transform:none}}
 @keyframes hf-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ka.calm .hf :is(.hf-pic img,h1,.hf-lede,.actions){animation:none}}
+@media (prefers-reduced-motion:reduce){.ka.calm .hf :is(h1,.hf-lede,.actions){animation:none}}
 
-/* panorama */
-.ka.calm .hf-panorama{display:flex;flex-direction:column}
-.ka.calm .hf-panorama .hf-head{order:1;padding-block:36px 36px}
-.ka.calm .hf-panorama .hf-pic{order:2;height:clamp(340px,56svh,760px)}
-@media (min-width:1080px){
-  .ka.calm .hf-panorama .hf-head{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:end;gap:72px;padding-block:56px 52px}
-  .ka.calm .hf-panorama h1{font-size:clamp(56px,5.5vw,88px)}
-  .ka.calm .hf-panorama .hf-pic{height:clamp(420px,62svh,820px)}
-}
-
-/* over the photograph */
+/* the words over the photographs */
 .ka.calm .hf-over{min-height:clamp(600px,calc(100svh - 72px),940px);display:grid}
-.ka.calm .hf-over .hf-pic{position:absolute;inset:0}
-.ka.calm .hf-over .hf-pic::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(8,12,10,.55) 0%,rgba(8,12,10,.28) 46%,rgba(8,12,10,0) 72%)} /* taste-skill-ignore: neutral scrim under text on the photograph */
 .ka.calm .hf-over .hf-head{align-content:start;padding-block:clamp(48px,11svh,128px) 64px;max-width:calc(820px + 2 * max(7vw,calc((100% - 1320px) / 2)))}
 .ka.calm .hf-over h1{color:#FAF8F4}
 .ka.calm .hf-over .hf-lede{max-width:52ch;color:rgba(250,248,244,.9)}
@@ -40,100 +24,9 @@
   .ka.calm .hf-over h1{font-size:clamp(56px,5.5vw,88px)}
 }
 
-/* ordene: «en ny digital tid» huge, the photograph inside the letters. The stage is sticky inside a tall section; scroll
-   progress --p (HeroScrollOpen) opens the photograph from the centre until it fills the screen, and past halfway
-   (.is-open) the words turn light over it. Reduced motion: no tall section, the photograph stays in the letters. */
-.ka.calm .hf-ordene{--p:0;--q:0;--fade:1;height:200svh}
-.ka.calm .hfo-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid}
-.ka.calm .hfo-stage .hf-pic{position:absolute;inset:0;background:none;
-  clip-path:inset(calc((1 - var(--q)) * 50%) calc((1 - var(--q)) * 50%) round calc((1 - var(--q)) * 28px))}
-.ka.calm .hfo-stage .hf-pic img{animation:none;transform:scale(calc(1.12 - var(--q) * .12))}
-.ka.calm .hfo-stage .hf-pic::after{content:"";position:absolute;inset:0;background:rgba(8,12,10,.42)}
-.ka.calm .hero .hfo-in.wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vh,48px);align-content:center;padding-block:72px 40px}
-@media (min-width:1080px){.ka.calm .hero .hfo-in.wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;column-gap:56px}}
-.ka.calm .hf-ordene h1{display:grid;gap:clamp(4px,1vw,14px);font-size:inherit;line-height:1}
-.ka.calm .hfo-pre{font-size:clamp(24px,2.6vw,40px);font-weight:500;letter-spacing:-.025em;color:var(--forest);opacity:var(--fade)}
-.ka.calm .hfo-big{display:block;font-size:clamp(64px,13.4vw,232px);font-weight:800;line-height:.86;letter-spacing:-.055em;padding-bottom:.06em;
-  color:transparent;background-size:cover;-webkit-background-clip:text;background-clip:text;transition:color .6s var(--out);
-  transform-origin:0 50%;transform:scale(calc(1 + var(--p) * .03))}
-.ka.calm .hf-ordene .hf-side{gap:24px;padding-bottom:.6em;opacity:var(--fade)}
-.ka.calm .hf-ordene.is-open :is(.hfo-pre,.hf-lede){color:#FAF8F4}
-.ka.calm .hf-ordene.is-open .hfo-big{color:#FAF8F4}
-.ka.calm .hf-ordene.is-open .btn{--cone-light:#fff;--cone:#fff;--cone-deep:#DCE7DE;--cone-ink:var(--forest)}
-@media (max-width:900px){
-  .ka.calm .hf-ordene{height:170svh}
-  .ka.calm .hfo-big{font-size:clamp(64px,21vw,150px)}
-}
-@media (prefers-reduced-motion:reduce){
-  .ka.calm .hf-ordene{height:auto}
-  .ka.calm .hfo-stage{position:relative;height:auto}
-  .ka.calm .hfo-big{transition:none;transform:none}
-}
-
-/* dognet: three photographs stacked, the chosen one fades in and settles; a row of buttons at the foot of the hero
-   switches them (HeroDognet). «nå» marks the part of the day it is in Norway now. */
-.ka.calm .hfd-pics{position:absolute;inset:0}
-.ka.calm .hfd-pic{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--out)}
-.ka.calm .hfd-pic.on{opacity:1}
-.ka.calm .hfd-pic img{animation:none;transform:scale(1.06);transition:transform 5s var(--out)}
-.ka.calm .hfd-pic.on img{transform:none}
-.ka.calm .hero .hfd-tider.wrap{position:absolute;left:0;right:0;bottom:clamp(20px,4svh,40px);z-index:2;display:flex;flex-wrap:wrap;gap:8px}
-.ka.calm .hfd-tider button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;
-  font:600 15px/1 var(--font);color:#FAF8F4;background:rgba(8,12,10,.42);cursor:pointer;transition:background .25s,color .25s,transform .16s}
-.ka.calm .hfd-tider button:hover{background:rgba(8,12,10,.62)}
-.ka.calm .hfd-tider button:active{transform:scale(.96)}
-.ka.calm .hfd-tider button[aria-pressed="true"]{background:#FAF8F4;color:var(--forest)}
-.ka.calm .hfd-tider button:focus-visible{outline:2px solid #FAF8F4;outline-offset:3px}
-.ka.calm .hfd-na{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;opacity:.85}
-.ka.calm .hfd-na::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mark)}
-.ka.calm .hf-dognet .hf-head{padding-bottom:120px}
-@media (prefers-reduced-motion:reduce){.ka.calm :is(.hfd-pic,.hfd-pic img){transition:none}}
-
-/* film: the northern-lights timelapse opens like a cinema screen, then the words rise in. */
-.ka.calm .hff-pic{background:#03100a;animation:hff-open 1.9s cubic-bezier(.7,0,.2,1) .1s both}
-.ka.calm .hff-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-@keyframes hff-open{from{clip-path:inset(43% 0 43% 0)}to{clip-path:inset(0 0 0 0)}}
-.ka.calm .hf-film h1{animation-delay:1.05s}
-.ka.calm .hf-film .hf-lede{animation-delay:1.15s}
-.ka.calm .hf-film .actions{animation-delay:1.25s}
-.ka.calm .hero.hf-film .hf-head.wrap{max-width:none;justify-items:center;text-align:center;align-content:center;padding-block:48px 96px}
-.ka.calm .hf-film .hf-side{justify-items:center}
-.ka.calm .hf-film .hf-lede{max-width:56ch}
-@media (min-width:1080px){.ka.calm .hf-film h1{font-size:clamp(72px,7.4vw,120px);max-width:12ch}}
-@media (max-width:1079px){.ka.calm .hf-film h1{font-size:clamp(46px,12.5vw,72px)}}
-@media (prefers-reduced-motion:reduce){.ka.calm .hff-pic{animation:none}}
-
-/* triptyk: three photographs side by side under the words, one per group of services (HeroTriptyk). The open panel is
-   wide, the other two narrow; panels change by clip-path and the photograph inside slides to stay centred in its panel,
-   so nothing reflows. Labels sit at the foot of each panel. Reduced motion: no transitions (and no cycle, in JS). */
-.ka.calm .hf-triptyk{container-type:inline-size;background:#0b120e}
-.ka.calm .hft-pics{position:absolute;inset:0}
-.ka.calm .hft-pic{position:absolute;inset:0;overflow:hidden;transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
-.ka.calm .hft-shift{position:absolute;inset:0 -12%;transition:transform 1.25s cubic-bezier(.7,0,.2,1)}
-.ka.calm .hft-pic img{object-fit:cover;filter:saturate(.82) brightness(.82);transition:filter 1.25s var(--out);animation:hf-settle 2.6s var(--out) both}
-.ka.calm .hft-pic.on img{filter:none}
-.ka.calm .hft-scrim{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.26) 44%,rgba(8,12,10,0) 62%,rgba(8,12,10,.5) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
-.ka.calm .hft-labels{position:absolute;left:0;right:0;bottom:0;z-index:2;height:clamp(84px,13svh,120px)}
-.ka.calm .hft-labels button{position:absolute;left:0;top:0;bottom:0;width:22cqw;display:grid;align-content:end;justify-items:start;gap:2px;
-  padding:0 clamp(14px,2.2cqw,32px) clamp(18px,3svh,30px);border:0;background:none;color:#FAF8F4;font:inherit;text-align:left;cursor:pointer;
-  transition:transform 1.25s cubic-bezier(.7,0,.2,1)}
-.ka.calm .hft-nr{font-size:12px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;opacity:.7}
-.ka.calm .hft-t{font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.ka.calm .hft-mer{font-size:14px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .5s var(--out),transform .5s var(--out)}
-.ka.calm .hft-labels button[aria-pressed="true"] .hft-mer{opacity:.85;transform:none;transition-delay:.55s}
-.ka.calm .hft-labels button::before{content:"";position:absolute;left:clamp(14px,2.2cqw,32px);top:0;width:48px;height:2px;background:rgba(250,248,244,.45);transform:scaleX(.58);transform-origin:left;transition:background .4s,transform .6s var(--out)}
-.ka.calm .hft-labels button[aria-pressed="true"]::before{background:var(--mark);transform:none}
-.ka.calm .hft-labels button:focus-visible{outline:2px solid #FAF8F4;outline-offset:-6px}
-.ka.calm .hf-triptyk .hf-head{padding-bottom:150px}
-@media (max-width:719px){.ka.calm .hft-labels button:not([aria-pressed="true"]) .hft-t{font-size:15px}}
-@media (prefers-reduced-motion:reduce){.ka.calm :is(.hft-pic,.hft-shift,.hft-labels button,.hft-pic img,.hft-mer){transition:none}}
-
-/* rull / skyv / vindu: one photograph at a time fills the hero; every HOLD ms (HeroRull) the next comes in over it on
-   its own and the page scrolls normally. .on is the photograph coming in / standing, .forrige the one it covers,
-   .neste the one waiting (a strip in «skyv», a framed window in «vindu», hidden in «rull»).
-   «rull»: rises from below like a blind.  «skyv»: widens leftwards from the strip.  «vindu»: grows from the window.
-   Reduced motion: no change by itself (JS), no motion when a label is clicked. */
+/* the photographs: one at a time fills the hero; every HOLD ms (HeroRull) the next rises in over it from below like a
+   blind, and the page scrolls normally. .on is the photograph coming in / standing, .forrige the one it covers.
+   Reduced motion: no change by itself (JS) and no motion. */
 .ka.calm .hf-rull{background:#0b120e}
 .ka.calm .hfr-pics{position:absolute;inset:0;z-index:0;isolation:isolate;--ease:cubic-bezier(.7,0,.2,1);--inn:1.5s}
 .ka.calm .hfr-pic{position:absolute;inset:0;overflow:hidden;visibility:hidden;z-index:0}
@@ -147,36 +40,11 @@
 .ka.calm .hfr-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
   background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.26) 44%,rgba(8,12,10,0) 62%,rgba(8,12,10,.5) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
 .ka.calm .hf-rull .hf-head{align-content:start;padding-block:clamp(48px,11svh,128px) 64px}
-/* the waiting photograph shows only once the one coming in has settled */
-@keyframes hfr-vis{from{opacity:0}to{opacity:1}}
-
-/* G rull */
-.ka.calm .hfr-rull .hfr-pic.on{animation-name:hfr-rull}
-.ka.calm .hfr-rull .hfr-pic.on .hfr-in{animation-name:hfr-rull-in}
+.ka.calm .hfr-pic.on{animation-name:hfr-rull}
+.ka.calm .hfr-pic.on .hfr-in{animation-name:hfr-rull-in}
 @keyframes hfr-rull{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes hfr-rull-in{from{transform:translateY(14%)}to{transform:none}}
 
-/* H skyv: the next photograph waits as a strip at the right edge */
-.ka.calm .hfr-skyv{--strip:92%}
-.ka.calm .hfr-skyv .hfr-pic.neste{visibility:visible;z-index:3;clip-path:inset(0 0 0 var(--strip));animation:hfr-vis .6s var(--out) var(--inn) both}
-.ka.calm .hfr-skyv .hfr-pic.neste .hfr-in{transform:translateX(30%)}
-.ka.calm .hfr-skyv .hfr-pic.neste::before{content:"";position:absolute;top:0;bottom:0;left:var(--strip);width:3px;z-index:1;background:#0b120e}
-.ka.calm .hfr-skyv .hfr-pic.on{animation-name:hfr-skyv}
-.ka.calm .hfr-skyv .hfr-pic.on .hfr-in{animation-name:hfr-skyv-in}
-@keyframes hfr-skyv{from{clip-path:inset(0 0 0 var(--strip))}to{clip-path:inset(0 0 0 0)}}
-@keyframes hfr-skyv-in{from{transform:translateX(30%)}to{transform:none}}
-@media (max-width:719px){.ka.calm .hfr-skyv{--strip:89%}}
-
-/* I vindu: the next photograph waits as a rounded window low on the right, its middle moved into the window */
-.ka.calm .hfr-vindu{--win:inset(56% 5% 9% 62% round 22px);--wx:28.5%;--wy:23.5%}
-.ka.calm .hfr-vindu .hfr-pic.neste{visibility:visible;z-index:3;clip-path:var(--win);animation:hfr-vis .6s var(--out) var(--inn) both}
-.ka.calm .hfr-vindu .hfr-pic.neste .hfr-in{transform:translate(var(--wx),var(--wy)) scale(1.18)}
-.ka.calm .hfr-vindu .hfr-pic.on{animation-name:hfr-vindu}
-.ka.calm .hfr-vindu .hfr-pic.on .hfr-in{animation-name:hfr-vindu-in}
-@keyframes hfr-vindu{from{clip-path:var(--win)}to{clip-path:inset(0 0 0 0 round 0)}}
-@keyframes hfr-vindu-in{from{transform:translate(var(--wx),var(--wy)) scale(1.18)}to{transform:none}}
-@media (max-width:719px){.ka.calm .hfr-vindu{--win:inset(68% 6% 13% 50% round 18px);--wx:22%;--wy:30%}}
-
 @media (prefers-reduced-motion:reduce){
-  .ka.calm .hfr-pic.on,.ka.calm .hfr-pic.on .hfr-in,.ka.calm .hfr-pic.neste{animation:none}
+  .ka.calm .hfr-pic.on,.ka.calm .hfr-pic.on .hfr-in{animation:none}
 }
