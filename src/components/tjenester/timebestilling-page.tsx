@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/tjenester/read-more";
 import { Marker } from "@/components/home/marker";
 import { QuoteSection } from "@/components/home/quote-section";
 import { FaqList } from "@/components/klar/faq-list";
@@ -124,6 +125,8 @@ export function TimebestillingPage() {
           <FaqList faq={FAQS} />
         </div>
       </section>
+
+      <ReadMore side="timebestilling" />
 
       <QuoteSection />
     </ServiceShell>

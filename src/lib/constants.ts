@@ -23,8 +23,8 @@ export const FOOTER_LINKS = {
 export const CONTACT_INFO = {
   phone: "+47 984 06 164",
   phoneHref: "tel:+4798406164",
-  email: "hei@idweb.no",
-  emailHref: "mailto:hei@idweb.no",
+  email: "hei@nidus.no",
+  emailHref: "mailto:hei@nidus.no",
   hours: "Man – fre: 08:00 – 17:00",
   orgNr: "837 228 972",
 } as const;

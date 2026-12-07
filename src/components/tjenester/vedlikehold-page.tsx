@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/tjenester/read-more";
 import type { CSSProperties } from "react";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
 import { SERVICE_PAGES } from "@/components/tjenester/pages";
@@ -123,6 +124,8 @@ export function VedlikeholdPage() {
           <FaqList faq={FAQS} />
         </div>
       </section>
+
+      <ReadMore side="vedlikehold" />
 
       <QuoteSection />
     </ServiceShell>
