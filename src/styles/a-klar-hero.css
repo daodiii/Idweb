@@ -146,7 +146,7 @@
 .ka.calm .hfr-in img{object-fit:cover}
 .ka.calm .hfr-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
   background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.26) 44%,rgba(8,12,10,0) 62%,rgba(8,12,10,.5) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
-.ka.calm .hf-rull .hf-head{align-content:start;padding-block:clamp(48px,11svh,128px) 150px}
+.ka.calm .hf-rull .hf-head{align-content:start;padding-block:clamp(48px,11svh,128px) 64px}
 /* the waiting photograph shows only once the one coming in has settled */
 @keyframes hfr-vis{from{opacity:0}to{opacity:1}}
 
@@ -177,20 +177,6 @@
 @keyframes hfr-vindu-in{from{transform:translate(var(--wx),var(--wy)) scale(1.18)}to{transform:none}}
 @media (max-width:719px){.ka.calm .hfr-vindu{--win:inset(68% 6% 13% 50% round 18px);--wx:22%;--wy:30%}}
 
-/* the labels at the foot: which photograph is up, a bar filling until the next, click to jump */
-.ka.calm .hero .hfr-labels.wrap{position:absolute;left:0;right:0;bottom:clamp(18px,4svh,40px);z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:clamp(12px,2vw,28px);max-width:none}
-.ka.calm .hfr-labels button{display:grid;justify-items:start;gap:4px;min-height:44px;padding:0;border:0;background:none;color:#FAF8F4;font:inherit;text-align:left;cursor:pointer}
-.ka.calm .hfr-bar{display:block;width:100%;height:2px;margin-bottom:8px;background:rgba(250,248,244,.28);overflow:hidden}
-.ka.calm .hfr-bar span{display:block;height:100%;background:var(--mark);transform-origin:left;animation:hfr-bar linear both}
-@keyframes hfr-bar{from{transform:scaleX(0)}to{transform:none}}
-.ka.calm .hfr-nr{font-size:12px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;opacity:.6}
-.ka.calm .hfr-t{font-size:clamp(15px,1.4vw,19px);font-weight:600;letter-spacing:-.01em;opacity:.6;transition:opacity .4s}
-.ka.calm .hfr-t em{font-style:normal;font-weight:400;opacity:.8}
-.ka.calm .hfr-labels button[aria-pressed="true"] :is(.hfr-t,.hfr-nr){opacity:1}
-.ka.calm .hfr-labels button:hover .hfr-t{opacity:1}
-.ka.calm .hfr-labels button:focus-visible{outline:2px solid #FAF8F4;outline-offset:4px}
-@media (max-width:719px){.ka.calm .hfr-t em{display:none}}
 @media (prefers-reduced-motion:reduce){
   .ka.calm .hfr-pic.on,.ka.calm .hfr-pic.on .hfr-in,.ka.calm .hfr-pic.neste{animation:none}
-  .ka.calm .hfr-bar span{animation:none;transform:none}
 }
