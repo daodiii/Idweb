@@ -45,3 +45,6 @@ next-env.d.ts
 .playwright-mcp/
 tools/node_modules/
 .firecrawl/
+
+# taste-skill working folder
+.taste-skill/

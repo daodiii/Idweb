@@ -79,7 +79,7 @@ export const ABOUT_WHO = {
   paragraphs: [
     "Vi startet Nidus, som het IDweb fram til desember 2026, fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
     "I dag lager vi nettsider, timebestilling, nettbutikker, kundeportaler og AI-chatboter for norske bedrifter. Og du snakker med den som bygger.",
-    "Nidus drives av Daod Ilyas gjennom enkeltpersonforetaket Ilyas Solutions, org.nr 837 228 972.",
+    "Nidus drives av Daod Ilyas gjennom Ilyas Solutions, org.nr 837 228 972.",
   ],
 } as const;
 
