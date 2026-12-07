@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const BILDER = [
-  { src: "/images/hero/natur/forste-lys.jpg", position: "62% 70%" },
-  { src: "/images/hero/natur/fjordlys.jpg", position: "50% 55%" },
-  { src: "/images/hero/natur/nordlys.jpg", position: "50% 40%" },
+  { src: "/images/hero/natur/forste-lys-redigert.webp", position: "62% 70%" },
+  { src: "/images/hero/natur/fjordlys-redigert.webp", position: "50% 55%" },
+  { src: "/images/hero/natur/nordlys-redigert.webp", position: "50% 40%" },
 ] as const;
 
 /** How long each photograph stands before the next comes in (ms). */
@@ -38,7 +38,7 @@ export function HeroRull() {
           return (
             <div key={b.src} className={`hfr-pic${rolle}`}>
               <div className="hfr-in">
-                <Image src={b.src} alt="" fill sizes="100vw" priority={i === 0} quality={82} style={{ objectPosition: b.position }} />
+                <Image src={b.src} alt="" fill sizes="100vw" priority={i === 0} quality={90} style={{ objectPosition: b.position }} />
               </div>
             </div>
           );

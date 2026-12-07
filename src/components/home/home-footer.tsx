@@ -49,7 +49,7 @@ export function HomeFooter() {
             </span>
           </div>
           <p className="foot-credit">
-            Foto på forsiden:{" "}
+            Bilder på forsiden er KI-redigert fra foto av{" "}
             <a href="https://commons.wikimedia.org/wiki/File:Lofoten_-_Norway.jpg" rel="noopener">Bouke ten Cate</a> (
             <a href="https://creativecommons.org/licenses/by/4.0/deed.no" rel="license noopener">CC BY 4.0</a>),{" "}
             <a href="https://commons.wikimedia.org/wiki/File:Norway_-_Fjord_light_(37810185651).jpg" rel="noopener">Thatcher Clay</a> (
