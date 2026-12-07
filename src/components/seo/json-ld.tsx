@@ -47,7 +47,7 @@ const BUSINESS_SCHEMA = {
   disambiguatingDescription: "Nidus er et norsk webbyrå i Oslo, tidligere IDweb, som lager nettsider og systemer for bedrifter.",
   url: "https://www.nidus.no",
   telephone: "+4798406164",
-  email: "hei@idweb.no",
+  email: "hei@nidus.no",
   taxID: "837228972",
   vatID: "NO837228972MVA",
   identifier: {
@@ -59,7 +59,7 @@ const BUSINESS_SCHEMA = {
     "@type": "ContactPoint",
     contactType: "customer service",
     telephone: "+4798406164",
-    email: "hei@idweb.no",
+    email: "hei@nidus.no",
     areaServed: "NO",
     availableLanguage: ["nb", "en"],
   },

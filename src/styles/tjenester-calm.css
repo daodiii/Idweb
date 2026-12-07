@@ -654,3 +654,12 @@
 .ka.calm.sp .np-sum{margin:24px 0 0;min-height:1.6em;font-size:17px;line-height:1.6;color:var(--muted)}
 .ka.calm.sp .np-act{margin-top:16px}
 .ka.calm.sp .np-grid{margin-top:32px}
+
+/* «Les videre»: related services and articles at the foot of each service page (read-more.tsx) */
+.ka.calm.sp .lv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.ka.calm.sp .lv-label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.ka.calm.sp .lv-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.ka.calm.sp .lv-list li{border-bottom:1px solid var(--line)}
+.ka.calm.sp .lv-list a{display:block;padding:14px 0;min-height:44px;font-size:17px;line-height:1.45;color:var(--ink);text-decoration:none;transition:color var(--dur-ui) var(--out)}
+.ka.calm.sp .lv-list a:hover{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:720px){.ka.calm.sp .lv-cols{grid-template-columns:minmax(0,1fr)}}

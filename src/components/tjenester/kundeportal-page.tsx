@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/tjenester/read-more";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
 import { SERVICE_PAGES } from "@/components/tjenester/pages";
 import { Marker } from "@/components/home/marker";
@@ -124,6 +125,8 @@ export function KundeportalPage() {
           <FaqList faq={FAQS} />
         </div>
       </section>
+
+      <ReadMore side="kundeportal" />
 
       <QuoteSection />
     </ServiceShell>

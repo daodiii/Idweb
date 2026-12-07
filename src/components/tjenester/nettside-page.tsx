@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/tjenester/read-more";
 import Image from "next/image";
 import Link from "next/link";
 import { Marker } from "@/components/home/marker";
@@ -163,6 +164,8 @@ export function NettsidePage() {
           <FaqList faq={FAQS} />
         </div>
       </section>
+
+      <ReadMore side="nettside" />
 
       <QuoteSection />
     </ServiceShell>

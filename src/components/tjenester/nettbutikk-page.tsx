@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/tjenester/read-more";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Marker } from "@/components/home/marker";
@@ -131,6 +132,8 @@ export function NettbutikkPage() {
           <FaqList faq={FAQS} />
         </div>
       </section>
+
+      <ReadMore side="nettbutikk" />
 
       <QuoteSection />
     </ServiceShell>

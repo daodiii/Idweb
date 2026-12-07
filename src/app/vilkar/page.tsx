@@ -118,7 +118,7 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
           beskjed. Er tjenesten levert i sin helhet innen fristen, etter at du
           har bedt om det og bekreftet at angreretten da går tapt, har du ikke
           lenger angrerett. Gi beskjed på{" "}
-          <a href="mailto:hei@idweb.no">hei@idweb.no</a>, gjerne med
+          <a href="mailto:hei@nidus.no">hei@nidus.no</a>, gjerne med
           Forbrukertilsynets standard angreskjema.
         </p>
         <p>
@@ -184,10 +184,10 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
           <br />
           E-post:{" "}
           <a
-            href="mailto:hei@idweb.no"
+            href="mailto:hei@nidus.no"
            
           >
-            hei@idweb.no
+            hei@nidus.no
           </a>
           <br />
           Telefon:{" "}

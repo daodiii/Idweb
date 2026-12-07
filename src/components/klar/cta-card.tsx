@@ -23,7 +23,7 @@ export function CtaCard({ title, text, button = "Book en gratis prat", href = "/
               {button} <Arrow />
             </Link>
             <div className="reach">
-              <a href="mailto:hei@idweb.no">hei@idweb.no</a>
+              <a href="mailto:hei@nidus.no">hei@nidus.no</a>
               <a href="tel:+4798406164">+47 984 06 164</a>
             </div>
           </div>
