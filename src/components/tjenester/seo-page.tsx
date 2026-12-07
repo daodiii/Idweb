@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/tjenester/read-more";
 import { Marker } from "@/components/home/marker";
 import { QuoteSection } from "@/components/home/quote-section";
 import { FaqList } from "@/components/klar/faq-list";
@@ -95,6 +96,8 @@ export function SeoPage() {
           <FaqList faq={FAQS} />
         </div>
       </section>
+
+      <ReadMore side="seo" />
 
       <QuoteSection />
     </ServiceShell>

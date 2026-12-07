@@ -15,7 +15,7 @@ export type ContactFormState = {
 const MIN_FILL_TIME_MS = 3000;
 const SUCCESS_MESSAGE = "Takk for meldingen! Vi tar kontakt innen 24 timer.";
 const RATE_LIMITED =
-  "Du har sendt flere meldinger på kort tid. Vent litt og prøv igjen, eller send oss en e-post på hei@idweb.no.";
+  "Du har sendt flere meldinger på kort tid. Vent litt og prøv igjen, eller send oss en e-post på hei@nidus.no.";
 
 /**
  * Sent faster than a person could fill in the form. A missing timestamp is not proof of a bot: the homepage form
@@ -125,7 +125,7 @@ export async function sendContactEmail(
       return {
         success: false,
         message:
-          "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@idweb.no.",
+          "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@nidus.no.",
       };
     }
 
@@ -135,7 +135,7 @@ export async function sendContactEmail(
     return {
       success: false,
       message:
-        "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@idweb.no.",
+        "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@nidus.no.",
     };
   }
 }
@@ -195,7 +195,7 @@ export async function sendQuoteRequest(
       console.error("Resend error:", JSON.stringify(error));
       return {
         success: false,
-        message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@idweb.no.",
+        message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@nidus.no.",
       };
     }
     return { success: true, message: QUOTE_SUCCESS };
@@ -203,7 +203,7 @@ export async function sendQuoteRequest(
     console.error("Send quote request failed:", err);
     return {
       success: false,
-      message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@idweb.no.",
+      message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@nidus.no.",
     };
   }
 }
