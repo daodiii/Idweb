@@ -1,10 +1,10 @@
 /**
- * The six services in the homepage services section. Each one is illustrated by an animated example for a fictional
+ * The six services in the homepage services section (websites have their own section above, the selected work, so they are not repeated here). Each one is illustrated by an animated example for a fictional
  * client; the client names are labelled as examples wherever they appear. Four are canvas scenes (scenes.ts), and
  * two are live demos of the customer's phone beside what happens by itself (demos.ts).
  */
 
-export type SceneKey = "web" | "portal" | "seo" | "ops";
+export type SceneKey = "ads" | "portal" | "seo" | "ops";
 export type DemoKey = "booking" | "shop";
 export type ServiceKey = SceneKey | DemoKey;
 
@@ -21,17 +21,6 @@ export type CanvasService = {
 };
 
 export const SERVICES: CanvasService[] = [
-  {
-    k: "web",
-    title: "Nettside",
-    tab: "Nettside",
-    client: "Nordvik Arkitekter",
-    color: "#183B4A",
-    text: "Skreddersydd fra bunnen og rask på mobil. Små endringer ordner vi for dere.",
-    items: ["Eget design for hver bedrift", "Rask på mobil", "Vi ordner endringene for dere", "Universell utforming"],
-    more: "Les om nettsider",
-    href: "/tjenester/nettside",
-  },
   {
     k: "portal",
     title: "Kundeportaler og systemer",
@@ -75,6 +64,17 @@ export const SERVICES: CanvasService[] = [
     items: ["Adresse og åpningstider Google kan lese", "Klar for kart og AI-søk", "Innhold som svarer på det kundene spør om"],
     more: "Les om SEO og AI",
     href: "/tjenester/seo",
+  },
+  {
+    k: "ads",
+    title: "Annonsering på Google og Facebook",
+    tab: "Annonsering",
+    client: "Moe Elektro",
+    color: "#C24A1C",
+    text: "Annonser som når folk i nærheten når de leter etter det dere gjør, og en egen side som gjør klikket om til en henvendelse.",
+    items: ["Google-søk, Facebook og Instagram", "Egen landingsside for annonsen", "Dere ser hvilke annonser som gir henvendelser", "Rapport hver måned"],
+    more: "Les om annonsering",
+    href: "/tjenester/annonsering",
   },
   {
     k: "ops",

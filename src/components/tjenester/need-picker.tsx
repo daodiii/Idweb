@@ -8,7 +8,7 @@ import type { ServicePageSlug } from "@/components/tjenester/pages";
 
 /**
  * «Hva trenger dere?»: tick what fits and the matching services light up while the rest step back. Nothing is saved or sent; the button
- * leads to the quote request further down. Starts with nothing ticked, so all seven show equally.
+ * leads to the quote request further down. Starts with nothing ticked, so all eight show equally.
  */
 export function NeedPicker() {
   const [sel, setSel] = useState<ServicePageSlug[]>([]);

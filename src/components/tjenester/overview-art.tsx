@@ -1,6 +1,7 @@
 import { BookingWidget } from "@/components/tjenester/booking-parts";
 import { ChatWindow } from "@/components/tjenester/chat-parts";
 import { GoogleCard } from "@/components/tjenester/seo-parts";
+import { SearchAd } from "@/components/tjenester/annonsering-parts";
 import { NightLog } from "@/components/tjenester/mnt-parts";
 import { EntryRow } from "@/components/tjenester/portal-parts";
 import { ENTRIES } from "@/components/tjenester/kundeportal-content";
@@ -38,6 +39,7 @@ export function OverviewArt({ slug }: { slug: ServicePageSlug }) {
       {slug === "nettbutikk" && <UiOrders compact />}
       {slug === "ai-chatbot" && <ChatWindow messages={[{ from: "me", text: "Når har dere åpent?" }, { from: "bot", text: "Vi har åpent mandag til fredag 08–16." }]} input={false} className="ch-small" />}
       {slug === "seo" && <GoogleCard />}
+      {slug === "annonsering" && <SearchAd />}
       {slug === "vedlikehold" && <NightLog kind="update" />}
       {slug === "kundeportal" && <EntryRow e={ENTRIES[0]} />}
     </div>

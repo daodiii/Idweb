@@ -12,7 +12,7 @@ export const HEAD = {
 };
 
 export const SECTION = {
-  title: "Sju tjenester, én leverandør.",
+  title: "Åtte tjenester, én leverandør.",
   lede: "Du snakker direkte med den som bygger. Ingen mellomledd, og prisen er avtalt før vi starter.",
 };
 
@@ -33,6 +33,7 @@ export const NEEDS: readonly { slug: ServicePageSlug; q: string }[] = [
   { slug: "nettbutikk", q: "Vi vil selge på nett" },
   { slug: "ai-chatbot", q: "Kundene spør om det samme hele tiden" },
   { slug: "seo", q: "Vi vil bli funnet på Google" },
+  { slug: "annonsering", q: "Vi vil ha flere henvendelser nå" },
   { slug: "vedlikehold", q: "Vi vil slippe å tenke på siden" },
   { slug: "kundeportal", q: "Vi vil ha alle henvendelsene på ett sted" },
 ];
@@ -43,6 +44,7 @@ export const SLUG_TINT: Record<ServicePageSlug, string> = {
   nettbutikk: "#F4E1DF",
   "ai-chatbot": "#E9ECF7",
   seo: "#DCECE9",
+  annonsering: "#F6E4DA",
   vedlikehold: "#FCEBDB",
   kundeportal: "#DCE9F1",
 };
