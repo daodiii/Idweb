@@ -82,3 +82,110 @@ export function LeadRow({ initials, name, need, from, kind }: { initials: string
     </div>
   );
 }
+
+/** The feed ad inside a phone, with the area it is shown in. */
+export function PhoneFeed() {
+  return (
+    <div className="an-phone" aria-hidden="true">
+      <div className="an-phone-top">
+        <span>09:41</span>
+        <i />
+      </div>
+      <FeedAd />
+      <span className="an-area">Vises i Bærum og omegn</span>
+    </div>
+  );
+}
+
+/* ---------- the four small pictures on the way from ad to inquiry ---------- */
+
+export function StepSearch() {
+  return (
+    <div className="an-mini" aria-hidden="true">
+      <div className="an-q">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <circle cx="7" cy="7" r="5" />
+          <path d="M11 11l3.5 3.5" />
+        </svg>
+        elektriker bærum
+      </div>
+      <div className="an-dm">
+        <b>Sponset</b>
+        <Mark />
+        brattvikelektro.no
+      </div>
+      <b className="an-tt">Elektriker i Bærum – ledig denne uken</b>
+    </div>
+  );
+}
+
+export function StepLanding() {
+  return (
+    <div className="an-mini an-mini-lp" aria-hidden="true">
+      <div className="an-bar">
+        <i />
+        <i />
+        <i />
+        <span>brattvikelektro.no/tilbud</span>
+      </div>
+      <div className="an-lp">
+        <b>Lader til elbilen, montert på én dag.</b>
+        <span className="an-btn">Få tilbud</span>
+      </div>
+    </div>
+  );
+}
+
+export function StepForm() {
+  return (
+    <div className="an-mini" aria-hidden="true">
+      <b className="an-fh2">Få tilbud på jobben</b>
+      <span className="an-lbl">Navn</span>
+      <span className="an-fld">Kari Nilsen</span>
+      <span className="an-lbl">Hva gjelder det?</span>
+      <span className="an-fld">Lader til elbil</span>
+      <span className="an-btn ok">Sendt ✓</span>
+    </div>
+  );
+}
+
+export function StepInbox() {
+  return (
+    <div className="an-mini an-mini-in" aria-hidden="true">
+      <b className="an-fh2">Nye henvendelser</b>
+      <LeadRow initials="KN" name="Kari Nilsen" need="Lader til elbil" from="Google" kind="g" />
+      <LeadRow initials="OB" name="Ola Berg" need="Sikringsskap" from="Facebook" kind="m" />
+    </div>
+  );
+}
+
+/** The monthly report, in words rather than numbers: what worked, what did not, and what changes next month. */
+export function ReportCard() {
+  const rows = [
+    ["Google-søk", "Flest henvendelser, til lavest pris per henvendelse.", "g"],
+    ["Facebook og Instagram", "Mange så annonsen, færre tok kontakt.", "m"],
+    ["Neste måned", "Mer av budsjettet til Google-søk, ny tekst på Facebook.", "n"],
+  ] as const;
+  return (
+    <div className="an-report" aria-label="Eksempel på månedsrapport">
+      <div className="an-report-h">
+        <span>
+          <b>Rapport for november</b>
+          <small>Brattvik Elektro</small>
+        </span>
+        <span className="sp-tag">Eksempel</span>
+      </div>
+      <ul>
+        {rows.map(([h, p, k]) => (
+          <li key={h}>
+            <i className={k} />
+            <span>
+              <b>{h}</b>
+              <small>{p}</small>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

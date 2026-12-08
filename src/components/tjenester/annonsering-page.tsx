@@ -1,16 +1,19 @@
+import type { CSSProperties } from "react";
 import { ReadMore } from "@/components/tjenester/read-more";
+import { RevealOnView } from "@/components/tjenester/reveal-on-view";
 import { Marker } from "@/components/home/marker";
 import { QuoteSection } from "@/components/home/quote-section";
 import { FaqList } from "@/components/klar/faq-list";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
 import { SERVICE_PAGES } from "@/components/tjenester/pages";
 import { CHANNELS, FAQS, MONTH, PROMISES, STEPS } from "@/components/tjenester/annonsering-content";
-import { FeedAd, LeadRow, SearchAd } from "@/components/tjenester/annonsering-parts";
+import { PhoneFeed, ReportCard, SearchAd, StepForm, StepInbox, StepLanding, StepSearch } from "@/components/tjenester/annonsering-parts";
 import { BookButton, Crumbs, SecHead, ServiceShell } from "@/components/tjenester/service-parts";
 
 /**
- * «Annonsering» (Google search ads, Facebook and Instagram) in the calm system. The hero shows both ads for a made-up business,
- * then the way from ad to inquiry, Google beside Meta, how a month goes, who owns the account, and the FAQ. No results are
+ * «Annonsering» (Google search ads, Facebook and Instagram) in the calm system, built like the Drift page: the hero shows the search ad
+ * and the inquiry it brings, then a numbered path with a small screen per step, the two ads in their own cards (Google beside Meta),
+ * how a month goes beside an example report, who owns the account, and the FAQ. The business in the pictures is made up. No results are
  * shown until there are real client numbers to show.
  */
 export function AnnonseringPage() {
@@ -46,8 +49,18 @@ export function AnnonseringPage() {
           </div>
           <div className="anp-field">
             <span className="sp-tag anp-ex">Eksempel</span>
-            <SearchAd />
-            <FeedAd />
+            <div className="anp-hero-art">
+              <SearchAd />
+              <div className="anp-toast" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2 4h12v8H2zM2 4.5l6 4.5 6-4.5" />
+                </svg>
+                <span>
+                  <b>Ny henvendelse</b>
+                  <small>Kari Nilsen · fra Google-annonsen</small>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -55,22 +68,21 @@ export function AnnonseringPage() {
       <section className="sp-sec" aria-labelledby="an-vei">
         <div className="wrap">
           <SecHead id="an-vei" title={<>Fra annonse til <Marker>henvendelse</Marker>.</>} lede="Vi følger hele veien, fra annonsen vises til kunden sender skjemaet." />
-          <ol className="anp-steps">
-            {STEPS.map(([h, p], i) => (
-              <li key={h}>
-                <span className="anp-n">{i + 1}</span>
-                <b>{h}</b>
-                <span>{p}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="anp-inbox" aria-label="Eksempel på henvendelser merket med annonsen de kom fra">
-            <div className="anp-ih">
-              Nye henvendelser <small>Eksempel</small>
-            </div>
-            <LeadRow initials="KN" name="Kari Nilsen" need="Lader til elbil" from="Fra Google-annonsen" kind="g" />
-            <LeadRow initials="OB" name="Ola Berg" need="Nytt sikringsskap" from="Fra Facebook-annonsen" kind="m" />
-          </div>
+          <RevealOnView className="sps-track anp-path">
+            <svg className="sps-line" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M2 13C90 6 170 18 300 11S470 4 600 12s250 8 380 2 190 4 218-2" />
+            </svg>
+            <ol className="sps-list">
+              {STEPS.map(([h, p], i) => (
+                <li key={h} style={{ "--i": i } as CSSProperties}>
+                  <span className="sps-node">{i + 1}</span>
+                  <div className="anp-card sps-art">{[<StepSearch key="s" />, <StepLanding key="l" />, <StepForm key="f" />, <StepInbox key="i" />][i]}</div>
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </li>
+              ))}
+            </ol>
+          </RevealOnView>
         </div>
       </section>
 
@@ -78,28 +90,36 @@ export function AnnonseringPage() {
         <div className="wrap">
           <SecHead id="an-kanal" title={<>Google eller <Marker>Facebook</Marker>?</>} lede="Ofte begge, fordi de gjør hver sin jobb." />
           <div className="anp-two">
-            {CHANNELS.map(([name, when, p]) => (
-              <div key={name}>
-                <span className="anp-ch">{name}</span>
-                <b>{when}</b>
-                <p>{p}</p>
-              </div>
+            {CHANNELS.map(([name, when, p], i) => (
+              <figure key={name}>
+                <div className="anp-two-art">{i === 0 ? <SearchAd /> : <PhoneFeed />}</div>
+                <figcaption>
+                  <span className="anp-ch">{name}</span>
+                  <b>{when}</b>
+                  <p>{p}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sop-rules anp-month" aria-labelledby="an-maned">
-        <div className="wrap">
-          <SecHead id="an-maned" title={<>Slik går en <Marker>måned</Marker>.</>} lede="Først oppsett, så blir annonsene bedre for hver måned." />
-          <ul className="sop-list">
-            {MONTH.map(([h, p]) => (
-              <li key={h}>
-                <b>{h}</b>
-                <span>{p}</span>
-              </li>
-            ))}
-          </ul>
+      <section className="sp-sec anp-month" aria-labelledby="an-maned">
+        <div className="wrap sp-split anp-month-split">
+          <div>
+            <SecHead id="an-maned" title={<>Slik går en <Marker>måned</Marker>.</>} lede="Først oppsett, så blir annonsene bedre for hver måned. Hver måned får dere en kort rapport på vanlig norsk." />
+            <ul className="sp-list">
+              {MONTH.map(([h, p]) => (
+                <li key={h}>
+                  <b>{h}</b>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="anp-report-wrap">
+            <ReportCard />
+          </div>
         </div>
       </section>
 
