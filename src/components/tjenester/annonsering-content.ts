@@ -1,7 +1,7 @@
 /**
  * Copy for the «Annonsering» page (Google search ads and Meta ads). Nidus starts its first ads client in January 2027, so
  * the page shows how the work is done and no results; client numbers go in only from real accounts, with permission.
- * The example business in the pictures (Moe Elektro) is made up and labelled as an example.
+ * The example business in the pictures (Brattvik Elektro) is made up and labelled as an example.
  */
 import type { FAQ } from "@/types";
 
@@ -11,7 +11,7 @@ export const STEPS = [
   ["Annonsen vises", "På Google når noen søker etter det dere gjør, og på Facebook og Instagram for folk i området."],
   ["Kunden klikker", "Klikket går rett til en side laget for den annonsen, med det kunden lette etter."],
   ["Kunden tar kontakt", "Skjemaet er kort, og det er lett å ringe fra mobilen."],
-  ["Dere ser hvor den kom fra", "Hver henvendelse er merket med annonsen den kom fra."],
+  ["Dere ser hva som virker", "Vi måler hvilke annonser som gir henvendelser, og dere ser det i rapporten."],
 ] as const;
 
 export const CHANNELS = [

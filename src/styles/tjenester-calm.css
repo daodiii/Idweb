@@ -628,12 +628,13 @@
 .ka.calm.sp .ov-bento{margin-top:48px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .ka.calm.sp .ov-bento>:nth-child(1){grid-column:span 4}
 .ka.calm.sp .ov-bento>:nth-child(2),.ka.calm.sp .ov-bento>:nth-child(3),.ka.calm.sp .ov-bento>:nth-child(4),.ka.calm.sp .ov-bento>:nth-child(5){grid-column:span 2}
-.ka.calm.sp .ov-bento>:nth-child(6),.ka.calm.sp .ov-bento>:nth-child(7){grid-column:span 3}
+.ka.calm.sp .ov-bento>:nth-child(n+6){grid-column:span 2}
 .ka.calm.sp .ov-bento>:nth-child(1) .ov-stage{height:260px}
 @media (max-width:1000px){
   .ka.calm.sp .ov-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ka.calm.sp .ov-bento>*,.ka.calm.sp .ov-bento>:nth-child(n){grid-column:auto}
   .ka.calm.sp .ov-bento>:nth-child(1){grid-column:1/-1}
+  .ka.calm.sp .ov-bento>:nth-child(8){grid-column:1/-1}
 }
 @media (max-width:640px){.ka.calm.sp .ov-bento{grid-template-columns:minmax(0,1fr)}.ka.calm.sp .ov-bento>:nth-child(1){grid-column:auto}}
 .ka.calm.sp .ovp-head{display:grid;gap:28px;align-items:end}

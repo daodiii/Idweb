@@ -8,7 +8,7 @@ import type { SceneKey } from "./data";
 
 /* ---------- small SVG pieces ---------- */
 const CHECK_W = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg>';
-/* Moe Elektro: a house at dusk with an electric car charging in the drive, the picture in the feed ad. */
+/* Brattvik Elektro: a house at dusk with an electric car charging in the drive, the picture in the feed ad. */
 const EV = `<svg viewBox="0 0 268 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sv-evs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset=".7" stop-color="#8A6A78"/><stop offset="1" stop-color="#E7A982"/></linearGradient></defs>
   <rect width="268" height="88" fill="url(#sv-evs)"/>
   <path d="M0 66 Q70 58 140 64 T268 60 V88 H0Z" fill="#3B3F45"/>
@@ -55,20 +55,20 @@ export const SCENES: Record<SceneKey, Scene> = {
       <div class="card ad-srch hid" style="left:16px;top:16px;width:300px;height:196px">
         <div class="ad-q"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#5A606C" stroke-width="1.7"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><span class="v"></span></div>
         <div class="ad-hit hid">
-          <div class="ad-dm"><b>Sponset</b><i class="ad-fv">ME</i>moeelektro.no</div>
+          <div class="ad-dm"><b>Sponset</b><i class="ad-fv">BE</i>brattvikelektro.no</div>
           <div class="ad-tt">Elektriker i Bærum – ledig denne uken</div>
           <div class="ad-sn">Sikringsskap, lader til elbil og feilsøking. Fast pris før vi starter.</div>
           <div class="ad-sl"><span>Få tilbud</span><span>Ring oss</span></div>
         </div>
       </div>
       <div class="card ad-feed hid" style="left:16px;top:224px;width:300px;height:200px">
-        <div class="ad-fh"><i class="ad-fv">ME</i><span><b>Moe Elektro</b><small>Sponset</small></span></div>
+        <div class="ad-fh"><i class="ad-fv">BE</i><span><b>Brattvik Elektro</b><small>Sponset</small></span></div>
         <div class="ad-img">${EV}</div>
         <p>Lader til elbilen, montert på én dag.</p>
         <div class="ad-cta">Få tilbud<span>→</span></div>
       </div>
       <div class="bw ad-lp hid" style="left:332px;top:16px;width:292px;height:236px">
-        <div class="bar"><i></i><i></i><i></i><span class="url" style="width:136px;margin-left:-50px">moeelektro.no/tilbud</span></div>
+        <div class="bar"><i></i><i></i><i></i><span class="url" style="width:164px;margin-left:-64px">brattvikelektro.no/tilbud</span></div>
         <div class="ad-form">
           <h4>Få tilbud på jobben</h4>
           <label>Navn</label><div class="ad-fld f1"><span class="v"></span></div>

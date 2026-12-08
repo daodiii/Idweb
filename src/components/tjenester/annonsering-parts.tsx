@@ -1,7 +1,7 @@
-/** The two ads, drawn: a sponsored Google result and a sponsored post in a feed, for the made-up example business Moe Elektro. */
+/** The two ads, drawn: a sponsored Google result and a sponsored post in a feed, for the made-up example business Brattvik Elektro. */
 
 function Mark({ big = false }: { big?: boolean }) {
-  return <i className={`an-mark${big ? " big" : ""}`}>ME</i>;
+  return <i className={`an-mark${big ? " big" : ""}`}>BE</i>;
 }
 
 export function SearchAd() {
@@ -17,7 +17,7 @@ export function SearchAd() {
       <div className="an-dm">
         <b>Sponset</b>
         <Mark />
-        moeelektro.no
+        brattvikelektro.no
       </div>
       <b className="an-tt">Elektriker i Bærum – ledig denne uken</b>
       <p className="an-sn">Sikringsskap, lader til elbil og feilsøking. Fast pris før vi starter.</p>
@@ -35,7 +35,7 @@ export function FeedAd() {
       <div className="an-fh">
         <Mark big />
         <span>
-          <b>Moe Elektro</b>
+          <b>Brattvik Elektro</b>
           <small>Sponset</small>
         </span>
       </div>

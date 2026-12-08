@@ -69,7 +69,7 @@ export const SERVICES: CanvasService[] = [
     k: "ads",
     title: "Annonsering på Google og Facebook",
     tab: "Annonsering",
-    client: "Moe Elektro",
+    client: "Brattvik Elektro",
     color: "#C24A1C",
     text: "Annonser som når folk i nærheten når de leter etter det dere gjør, og en egen side som gjør klikket om til en henvendelse.",
     items: ["Google-søk, Facebook og Instagram", "Egen landingsside for annonsen", "Dere ser hvilke annonser som gir henvendelser", "Rapport hver måned"],
