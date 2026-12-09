@@ -48,3 +48,6 @@ tools/node_modules/
 
 # taste-skill working folder
 .taste-skill/
+
+# built from src/lib/content/blog/nyheter/*.json by scripts/nyheter/bygg-indeks.mjs
+src/lib/content/blog/nyheter/generated.ts

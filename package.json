@@ -3,11 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/nyheter/bygg-indeks.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/nyheter/bygg-indeks.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:email": "node --test tools/test-email-actions.mjs"
+    "test:email": "node --test tools/test-email-actions.mjs",
+    "nyheter:utkast": "node scripts/nyheter/lag-utkast.mjs"
   },
   "dependencies": {
     "@react-email/components": "^1.0.10",
@@ -21,6 +24,7 @@
     "sanity": "^5.18.0"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
