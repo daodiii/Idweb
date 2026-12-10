@@ -46,17 +46,11 @@ export function HomeFooter() {
             <span>
               <Link href="/personvern">Personvern</Link>
               <Link href="/vilkar">Vilkår</Link>
+              {/* the CC BY photographs on the homepage are credited on /vilkar#bilder */}
+              <Link href="/vilkar#bilder">Bilder</Link>
               <CookieSettingsButton className="cookie-btn" />
             </span>
           </div>
-          <p className="foot-credit">
-            Bilder på forsiden er KI-redigert fra foto av{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Lofoten_-_Norway.jpg" rel="noopener">Bouke ten Cate</a> (
-            <a href="https://creativecommons.org/licenses/by/4.0/deed.no" rel="license noopener">CC BY 4.0</a>),{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Norway_-_Fjord_light_(37810185651).jpg" rel="noopener">Thatcher Clay</a> (
-            <a href="https://creativecommons.org/licenses/by/2.0/deed.no" rel="license noopener">CC BY 2.0</a>) og{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash).jpg" rel="noopener">Johannes Groll</a>, via Wikimedia Commons.
-          </p>
         </div>
       </footer>
     </div>
