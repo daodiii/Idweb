@@ -118,7 +118,7 @@ const SECTIONS: { num: string; id?: string; heading: string; body: React.ReactNo
           beskjed. Er tjenesten levert i sin helhet innen fristen, etter at du
           har bedt om det og bekreftet at angreretten da går tapt, har du ikke
           lenger angrerett. Gi beskjed på{" "}
-          <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>, gjerne med
+          <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a>, gjerne med
           Forbrukertilsynets standard angreskjema.
         </p>
         <p>
@@ -184,10 +184,10 @@ const SECTIONS: { num: string; id?: string; heading: string; body: React.ReactNo
           <br />
           E-post:{" "}
           <a
-            href="mailto:hei@ilyassolutions.no"
+            href="mailto:post@ilyassolutions.no"
            
           >
-            hei@ilyassolutions.no
+            post@ilyassolutions.no
           </a>
           <br />
           Telefon:{" "}
