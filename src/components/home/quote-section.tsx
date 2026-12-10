@@ -167,7 +167,7 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
             {QUOTE_TERMS.map((t) => <li key={t}>{t}</li>)}
           </ul>
           <p className="qt-reach">
-            Heller snakke med oss? <a href="tel:+4798406164">+47 984 06 164</a> <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
+            Heller snakke med oss? <a href="tel:+4798406164">+47 984 06 164</a> <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a>
           </p>
           {/* the request so far, read out to screen readers as it changes; the card itself shows it to everyone else */}
           <div className="qt-sum" aria-live="polite">
