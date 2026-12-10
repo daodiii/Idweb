@@ -106,9 +106,6 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
         </p>
         <ul>
           <li>
-            <strong>Resend</strong> (Resend Inc., USA): sender meldingene fra skjemaene til e-posten vår.
-          </li>
-          <li>
             <strong>Google Analytics</strong> (Google Ireland Ltd. og Google LLC, USA): statistikk, bare hvis du har
             sagt ja.
           </li>
@@ -116,7 +113,8 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
             <strong>Vertsleverandøren</strong> som driver nettsiden: serverlogger.
           </li>
           <li>
-            <strong>E-postleverandøren vår</strong>: oppbevarer e-postene vi sender og mottar.
+            <strong>Google Workspace</strong> (Google Ireland Ltd. og Google LLC, USA): sender meldingene fra skjemaene
+            og oppbevarer e-postene vi sender og mottar.
           </li>
         </ul>
       </>
@@ -127,7 +125,7 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
     heading: "Overføring til land utenfor EØS",
     body: (
       <p>
-        Resend og Google er amerikanske selskaper, så opplysninger kan bli overført til USA. Overføringen skjer på
+        Google har et amerikansk morselskap, så opplysninger kan bli overført til USA. Overføringen skjer på
         grunnlag av EU–US Data Privacy Framework der leverandøren er sertifisert, og ellers EU-kommisjonens
         standardkontrakter (SCC).
       </p>

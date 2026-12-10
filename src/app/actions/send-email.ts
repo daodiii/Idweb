@@ -1,10 +1,10 @@
 "use server";
 
-import { Resend } from "resend";
 import { ContactFormEmail } from "@/lib/emails/contact-form-email";
 import { NEED_OPTIONS } from "@/lib/home/contact";
 import { QuoteRequestEmail } from "@/lib/emails/quote-request-email";
 import { checkQuote, quoteFromForm, quoteRows, type QuoteErrors } from "@/lib/home/quote";
+import { sendFormMail } from "@/lib/mail";
 import { withinRateLimit } from "@/lib/rate-limit";
 
 export type ContactFormState = {
@@ -111,17 +111,14 @@ export async function sendContactEmail(
   const body = needs.length ? `Trenger: ${needs.join(", ")}\n\n${message}` : message;
 
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: "Ilyas Solutions Kontakt <kontakt@kontakt.idweb.no>",
-      to: [process.env.CONTACT_EMAIL || "hei@idweb.no"],
+    const { error } = await sendFormMail({
       replyTo: email,
       subject: `${possibleSpam(company ?? "", name, message) ? "[Mulig spam] " : ""}Ny henvendelse fra ${name}`,
       react: ContactFormEmail({ name, email, phone, company, message: body }),
     });
 
     if (error) {
-      console.error("Resend error:", JSON.stringify(error));
+      console.error("Mail error:", error);
       return {
         success: false,
         message:
@@ -176,10 +173,7 @@ export async function sendQuoteRequest(
 
   const rows = quoteRows(quote, { contact: false });
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: "Ilyas Solutions Kontakt <kontakt@kontakt.idweb.no>",
-      to: [process.env.CONTACT_EMAIL || "hei@idweb.no"],
+    const { error } = await sendFormMail({
       replyTo: quote.email,
       subject: `${possibleSpam(quote.company, quote.name, quote.industry, quote.message) ? "[Mulig spam] " : ""}Tilbudsforespørsel fra ${quote.company}`,
       react: QuoteRequestEmail({
@@ -192,7 +186,7 @@ export async function sendQuoteRequest(
     });
 
     if (error) {
-      console.error("Resend error:", JSON.stringify(error));
+      console.error("Mail error:", error);
       return {
         success: false,
         message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@ilyassolutions.no.",

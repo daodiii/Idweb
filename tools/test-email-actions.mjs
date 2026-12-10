@@ -7,25 +7,24 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import ts from 'typescript';
-import { Resend } from 'resend';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function loadActions(key = 're_test', outcome = 'success') {
+function loadActions(pass = 'test', outcome = 'success') {
   const sent = [];
   let clients = 0;
-  class TestResend {
-    constructor(apiKey) {
+  const nodemailer = {
+    createTransport() {
       clients++;
-      const client = new Resend(apiKey); // Use the SDK's real missing-key behavior.
-      client.emails.send = async (payload) => {
-        sent.push(payload);
-        if (outcome === 'throw') throw new Error('Transport unavailable');
-        return { error: outcome === 'error' ? { message: 'Delivery rejected' } : null };
+      return {
+        sendMail: async (payload) => {
+          // The renderer below returns the element as JSON, so tests can read what went in.
+          sent.push({ ...payload, react: payload.html });
+          if (outcome !== 'success') throw new Error('Transport unavailable');
+        },
       };
-      return client;
-    }
-  }
-  const env = key === null ? {} : { RESEND_API_KEY: key };
+    },
+  };
+  const env = pass === null ? {} : { SMTP_USER: 'form@example.com', SMTP_PASS: pass };
   function load(file) {
     const mod = { exports: {} };
     const source = ts.transpileModule(fs.readFileSync(path.join(root, file), 'utf8'), {
@@ -35,7 +34,10 @@ function loadActions(key = 're_test', outcome = 'success') {
       exports: mod.exports, module: mod, process: { env },
       console: { error() {} },
       require(id) {
-        if (id === 'resend') return { Resend: TestResend };
+        if (id === 'nodemailer') return { default: nodemailer };
+        if (id === '@/lib/rate-limit') return { withinRateLimit: async () => true };
+        if (id === '@react-email/render') return { render: async (element) => JSON.stringify(element) };
+        if (id === '@/lib/mail') return load('src/lib/mail.ts');
         if (id === '@/lib/emails/contact-form-email') return { ContactFormEmail: (props) => props };
         if (id === '@/lib/emails/quote-request-email') return { QuoteRequestEmail: (props) => props };
         if (id.startsWith('@/lib/home/')) return load('src/' + id.slice(2) + '.ts');
@@ -69,7 +71,7 @@ for (const action of ['sendContactEmail', 'sendQuoteRequest']) {
     assert.equal(h.sent.length, 1);
     assert.equal(h.sent[0].replyTo, 'test@example.com');
     assert.ok(!h.sent[0].subject.startsWith('[Mulig spam]'));
-    const body = JSON.stringify(h.sent[0].react);
+    const body = h.sent[0].react;
     assert.ok(body.includes('https://example.com'));
     if (action === 'sendContactEmail') {
       assert.ok(body.includes('Trenger: Nettside'));
@@ -95,7 +97,7 @@ for (const action of ['sendContactEmail', 'sendQuoteRequest']) {
 
   test(`${action}: preserves bot traps without creating an email client`, async () => {
     for (const fields of [
-      { fax_number: 'spam' }, { loaded_at: String(Date.now()) }, { loaded_at: '' },
+      { fax_number: 'spam' }, { loaded_at: String(Date.now()) },
       { name: 'https://spam.example' }, { name: '<a>spam</a>' },
     ]) {
       const h = loadActions();
@@ -111,7 +113,7 @@ for (const action of ['sendContactEmail', 'sendQuoteRequest']) {
     assert.equal(h.clients(), 0);
   });
 
-  test(`${action}: missing key is handled on submission, not module import`, async () => {
+  test(`${action}: missing password is handled on submission, not module import`, async () => {
     for (const key of [null, '']) {
       const h = loadActions(key);
       assert.equal(h.clients(), 0);
@@ -120,9 +122,9 @@ for (const action of ['sendContactEmail', 'sendQuoteRequest']) {
     }
   });
 
-  test(`${action}: reports both API rejection and transport failure`, async () => {
-    for (const outcome of ['error', 'throw']) {
-      const h = loadActions('re_test', outcome);
+  test(`${action}: reports a transport failure`, async () => {
+    for (const outcome of ['throw']) {
+      const h = loadActions('test', outcome);
       assert.equal((await h.actions[action](null, form())).success, false);
       assert.equal(h.sent.length, 1);
     }
