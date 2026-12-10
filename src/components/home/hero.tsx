@@ -91,8 +91,8 @@ export function Hero({ variant = "dagens" }: { variant?: HeroVariant }) {
     );
   }
   if (variant === "d") {
-    // D «Skyv»: 80 % of today's height, the words and two buttons centred; the hero stands still while the page slides
-    // up over it (the rest of the page is wrapped in .hk-over in page.tsx)
+    // D «Skyv»: 80 % of today's height, the words and two buttons centred, the client logos along the foot of the
+    // photographs (as C); the hero stands still while the page slides up over it (.hk-over in page.tsx)
     return (
       <section className="hero hf hf-over hk hk-d" aria-labelledby="hero-h">
         <HeroRull />
@@ -106,6 +106,9 @@ export function Hero({ variant = "dagens" }: { variant?: HeroVariant }) {
               Se arbeidet vårt
             </Link>
           </div>
+        </div>
+        <div className="hk-c-logos">
+          <LogoTicker lys />
         </div>
       </section>
     );

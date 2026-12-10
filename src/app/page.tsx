@@ -39,7 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
       <ButtonGlow />
       <Hero variant={variant} />
       <div className={variant === "d" ? "hk-over" : "hk-rest"}>
-        {variant !== "c" && <LogoTicker />}
+        {variant !== "c" && variant !== "d" && <LogoTicker />}
         <WorkSection />
         <ServicesSection />
         {/* the clients' words follow the services, so the examples are answered by real clients before the Bjørvika image */}

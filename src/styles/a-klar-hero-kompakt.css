@@ -46,9 +46,9 @@
 /* D «Skyv»: 80 % of today's height, the words and both buttons centred. The hero stands still (sticky) while the rest
    of the page (.hk-over) slides up over it with a rounded edge; as it is covered it sinks back and darkens. */
 .ka.calm .hk-d{position:sticky;top:0;z-index:0;min-height:calc(clamp(600px,calc(100svh - 72px),940px) * .8);background:#0b120e}
-.ka.calm .hk-d .hfr-scrim{background:rgba(8,12,10,.34)} /* flat neutral scrim: the words sit in the middle */
+.ka.calm .hk-d .hfr-scrim{background:linear-gradient(180deg,rgba(8,12,10,.36) 0%,rgba(8,12,10,.3) 60%,rgba(8,12,10,.7) 100%)} /* taste-skill-ignore: neutral scrim under the words and the logos */
 .ka.calm .hk-dim{position:absolute;inset:0;z-index:1;background:#0b120e;opacity:0;pointer-events:none}
-.ka.calm .hk .hk-d-in{position:relative;z-index:2;display:grid;justify-items:center;align-content:center;gap:24px;text-align:center;padding-block:56px 72px}
+.ka.calm .hk .hk-d-in{position:relative;z-index:2;display:grid;justify-items:center;align-content:center;gap:24px;text-align:center;padding-block:48px 150px}
 .ka.calm .hk-d h1{max-width:14em}
 .ka.calm .hk-d .hf-lede{max-width:46ch;text-align:center}
 .ka.calm .hk-d .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
@@ -57,7 +57,6 @@
 .ka.calm .hk-d .btn.hk-sek::after{display:none}
 @media (hover:hover) and (pointer:fine){.ka.calm .hk-d .btn.hk-sek:hover{background:var(--pine)}}
 .ka.calm .hk-over{position:relative;z-index:1;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--bg)}
-.ka.calm .hk-over > .tk:first-child{padding-top:36px}
 @media (max-width:760px){
   .ka.calm .hk-d .actions{display:grid;width:100%;max-width:420px}
   .ka.calm .hk-d .btn{width:100%;justify-content:center}
