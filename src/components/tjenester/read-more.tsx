@@ -3,7 +3,7 @@ import { Marker } from "@/components/home/marker";
 import { getBlogPost } from "@/lib/content/blog";
 import { SecHead } from "@/components/tjenester/service-parts";
 
-type Side = "nettside" | "seo" | "timebestilling" | "nettbutikk" | "ai-chatbot" | "vedlikehold" | "kundeportal";
+type Side = "nettside" | "seo" | "annonsering" | "timebestilling" | "nettbutikk" | "ai-chatbot" | "vedlikehold" | "kundeportal";
 
 /** Related services (descriptive anchor text) and articles per service page, so every page links into the rest of the site. */
 const LINKS: Record<Side, { services: { href: string; label: string }[]; posts: string[] }> = {
@@ -18,10 +18,18 @@ const LINKS: Record<Side, { services: { href: string; label: string }[]; posts: 
   seo: {
     services: [
       { href: "/tjenester/nettside", label: "Skreddersydd nettside for bedrift" },
-      { href: "/tjenester/timebestilling", label: "Timebestilling på nettsiden" },
+      { href: "/tjenester/annonsering", label: "Annonsering på Google og Facebook" },
       { href: "/webbyra-oslo", label: "Webbyrå i Oslo" },
     ],
     posts: ["seo-for-nybegynnere", "google-bedriftsprofil-guide", "mobiloptimalisering"],
+  },
+  annonsering: {
+    services: [
+      { href: "/tjenester/seo", label: "SEO og synlighet på Google" },
+      { href: "/tjenester/nettside", label: "Skreddersydd nettside for bedrift" },
+      { href: "/tjenester/kundeportal", label: "Kundeportal for henvendelser" },
+    ],
+    posts: ["nettside-som-genererer-leads", "konverteringsoptimalisering", "google-bedriftsprofil-guide"],
   },
   timebestilling: {
     services: [

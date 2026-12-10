@@ -1,55 +1,23 @@
 /**
- * The four service scenes for the homepage canvas, each for a fictional example client. Every scene is static
+ * The four service scenes for the homepage canvas (Annonsering, Kundeportal, Synlighet, Drift), each for a fictional example client. Every scene is static
  * markup authored here plus a timeline of steps; nothing user-supplied is ever inserted.
  * Ported from the approved mockup (idweb-hero/tjenester/tjenester2.html, «Lerretet»).
  */
-import { EIO, EO, type Api, type Scene } from "./scene-kit";
+import { EIO, type Api, type Scene } from "./scene-kit";
 import type { SceneKey } from "./data";
 
 /* ---------- small SVG pieces ---------- */
 const CHECK_W = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg>';
-/* Nordvik Arkitekter: a black timber cabin on the shore at dusk, used full-bleed in the hero (desktop and phone). */
-const NV = (id: string, cls: string) => `<svg class="${cls}" viewBox="0 0 424 196" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-  <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2533"/><stop offset=".5" stop-color="#2D5568"/><stop offset=".8" stop-color="#C98966"/><stop offset="1" stop-color="#F0B585"/></linearGradient>
-  <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4A5B"/><stop offset="1" stop-color="#0B1C26"/></linearGradient>
-  <radialGradient id="${id}g"><stop offset="0" stop-color="#FFD7A1" stop-opacity=".9"/><stop offset="1" stop-color="#FFD7A1" stop-opacity="0"/></radialGradient>
-  <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD48C"/><stop offset="1" stop-color="#EE8738"/></linearGradient>
-  <linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#07131B" stop-opacity=".78"/><stop offset=".62" stop-color="#07131B" stop-opacity="0"/></linearGradient></defs>
-  <rect width="424" height="196" fill="url(#${id}s)"/>
-  <g fill="#fff" opacity=".8"><circle cx="40" cy="22" r=".9"/><circle cx="120" cy="14" r=".7"/><circle cx="208" cy="30" r=".8"/><circle cx="352" cy="18" r="1"/><circle cx="392" cy="42" r=".7"/><circle cx="276" cy="10" r=".7"/></g>
-  <circle cx="318" cy="150" r="74" fill="url(#${id}g)" opacity=".5"/>
-  <path d="M0 132 L48 104 L86 122 L140 88 L196 124 L250 100 L300 126 L352 96 L424 124 V160 H0Z" fill="#36596A"/>
-  <path d="M0 146 L60 126 L120 140 L190 118 L260 140 L340 122 L424 140 V160 H0Z" fill="#244452"/>
-  <rect y="150" width="424" height="46" fill="url(#${id}w)"/>
-  <g stroke="#F3B784" stroke-linecap="round" opacity=".6"><path d="M300 158h38" stroke-width="1.6"/><path d="M306 165h26" stroke-width="1.3"/><path d="M312 172h14"/></g>
-  <path d="M196 196 L214 160 L250 152 L300 156 L352 150 L388 166 L424 160 V196Z" fill="#161B20"/>
-  <ellipse cx="282" cy="152" rx="48" ry="8" fill="url(#${id}g)" opacity=".75"/>
-  <path d="M240 152 V122 L268 100 L332 116 V152Z" fill="#14181C"/>
-  <path d="M236 123 L268 98 L336 114" fill="none" stroke="#2C3339" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="252" y="122" width="56" height="28" fill="url(#${id}l)"/>
-  <path d="M266 122v28M280 122v28M294 122v28" stroke="#14181C" stroke-width="1.6"/>
-  <rect x="314" y="128" width="10" height="22" fill="url(#${id}l)" opacity=".85"/>
-  <path d="M232 152H344" stroke="#2C3339" stroke-width="2"/>
-  <path d="M0 196 V168 L40 158 L92 166 L130 182 L150 196Z" fill="#0F1418"/>
-  <rect width="424" height="196" fill="url(#${id}o)"/></svg>`;
-/* Project thumbnails: summer shore, winter farm, city block. */
-const HVALER = (id: string) => `<svg viewBox="0 0 136 66" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD1DC"/><stop offset="1" stop-color="#F3E1CB"/></linearGradient></defs>
-  <rect width="136" height="66" fill="url(#${id})"/><circle cx="104" cy="22" r="7" fill="#F7D3A4"/><rect y="44" width="136" height="22" fill="#7C9DA8"/><path d="M96 48h24M100 52h14" stroke="#EAF2F4" stroke-width="1" opacity=".7"/>
-  <path d="M0 52 L28 40 L66 44 L94 36 L136 48 V66 H0Z" fill="#646D71"/><path d="M58 40 V28 L72 20 L94 26 V40Z" fill="#1A1E22"/><rect x="63" y="29" width="18" height="10" fill="#FFC680"/><path d="M69 29v10M75 29v10" stroke="#1A1E22"/>
-  <path d="M0 66 V56 L40 52 L72 58 L92 66Z" fill="#3E4549"/></svg>`;
-const VALDRES = (id: string) => `<svg viewBox="0 0 136 66" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB4CA"/><stop offset="1" stop-color="#EAF0F6"/></linearGradient></defs>
-  <rect width="136" height="66" fill="url(#${id})"/><path d="M0 40 L26 22 L44 32 L70 14 L98 30 L118 20 L136 30 V66 H0Z" fill="#E5ECF3"/><path d="M70 14 L98 30 L84 30 L76 22Z M26 22 L44 32 L34 32Z M118 20 L136 30 L126 30Z" fill="#C3D1DF"/>
-  <path d="M0 50 Q68 40 136 50 V66 H0Z" fill="#F8FAFC"/>
-  <path d="M40 51 V41 L52 34 L64 41 V51Z" fill="#3A2A20"/><path d="M38 42 L52 33 L66 42" fill="none" stroke="#F8FAFC" stroke-width="2.6" stroke-linejoin="round"/><rect x="47" y="43" width="5" height="5" fill="#FFC680"/>
-  <path d="M72 53 V45 L82 39 L92 45 V53Z" fill="#4A3426"/><path d="M70 46 L82 38 L94 46" fill="none" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round"/><rect x="79" y="46" width="4" height="4" fill="#FFC680"/>
-  <path d="M0 66 V59 Q60 55 136 61 V66Z" fill="#DFE7EF"/></svg>`;
-const FROGNER_WIN = [30, 46, 62, 78, 94]
-  .flatMap((x) => [16, 32, 48].map((y) => `<rect x="${x}" y="${y}" width="9" height="10" fill="${(x === 46 && y === 16) || (x === 94 && y === 32) || (x === 30 && y === 48) ? "#FFD08A" : "#34424F"}"/>`))
-  .join("");
-const FROGNER = (id: string) => `<svg viewBox="0 0 136 66" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D6B8"/><stop offset="1" stop-color="#C6AA83"/></linearGradient></defs>
-  <rect width="136" height="66" fill="#C2D5E6"/><rect x="22" y="8" width="92" height="58" fill="url(#${id})"/><rect x="18" y="5" width="100" height="4" fill="#B59A74"/>
-  <path d="M22 29.5H114M22 45.5H114" stroke="#A88E69" stroke-width="1.2"/>${FROGNER_WIN}<rect x="58" y="58" width="20" height="2" fill="#2B3540"/>
-  <circle cx="11" cy="46" r="13" fill="#6C7D4C"/><circle cx="127" cy="50" r="11" fill="#7B8B57"/><rect y="61" width="136" height="5" fill="#8D9096"/></svg>`;
+/* Brattvik Elektro: a house at dusk with an electric car charging in the drive, the picture in the feed ad. */
+const EV = `<svg viewBox="0 0 268 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sv-evs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset=".7" stop-color="#8A6A78"/><stop offset="1" stop-color="#E7A982"/></linearGradient></defs>
+  <rect width="268" height="88" fill="url(#sv-evs)"/>
+  <path d="M0 66 Q70 58 140 64 T268 60 V88 H0Z" fill="#3B3F45"/>
+  <path d="M40 66 V36 L76 16 L112 36 V66Z" fill="#E9E2D6"/><path d="M34 38 L76 13 L118 38" fill="none" stroke="#7A3524" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="52" y="42" width="14" height="12" fill="#FFD48C"/><rect x="84" y="42" width="14" height="24" fill="#5B4A3E"/>
+  <rect x="150" y="40" width="7" height="26" rx="2" fill="#F4F1EA"/><circle cx="153.5" cy="47" r="2" fill="#5CD08B"/>
+  <path d="M153.5 56 C 158 70, 170 70, 178 62" fill="none" stroke="#14161B" stroke-width="2"/>
+  <path d="M172 66 Q176 52 192 50 H222 Q236 50 242 60 L248 62 V70 H172Z" fill="#C24A1C"/><path d="M188 52 H220 L230 60 H182Z" fill="#9FC3DA"/>
+  <circle cx="190" cy="70" r="6" fill="#14161B"/><circle cx="232" cy="70" r="6" fill="#14161B"/></svg>`;
 
 const FLOUR = [[186, 76], [196, 72], [208, 70], [222, 73], [234, 78], [204, 80], [216, 84], [192, 86], [228, 88], [244, 86]];
 const BAKE = (id: string) => `<svg viewBox="0 0 286 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
@@ -81,56 +49,58 @@ const NI = {
 
 /* ---------- scenes ---------- */
 export const SCENES: Record<SceneKey, Scene> = {
-  web: {
-    dur: 6500,
-    html: `<div class="sc sc-web">
-      <div class="bw blk" style="left:16px;top:20px;width:448px;height:400px">
-        <div class="bar"><i></i><i></i><i></i><span class="url"><span class="u"></span></span><span class="pub hid">Publisert</span></div>
-        <div class="site wf">
-          <div class="nav blk"><b class="lg">Nordvik</b><span class="lk">Prosjekter</span><span class="lk">Kontoret</span><span class="lk">Kontakt</span></div>
-          <div class="hro blk"><div class="fill"></div>${NV("sv-nvh", "land hid")}<span class="cap hid">Hytte på Hvaler · 2025</span><h4 class="hl hid"><span class="t"></span></h4><span class="hbtn hid">Se prosjektene</span></div>
-          <div class="cards">
-            <div class="cardx blk"><div class="img">${HVALER("sv-c1")}</div><b>Hytte på Hvaler</b><small>Fritid · 2025</small></div>
-            <div class="cardx blk"><div class="img">${VALDRES("sv-c2")}</div><b>Tun i Valdres</b><small>Bolig · 2024</small></div>
-            <div class="cardx blk"><div class="img">${FROGNER("sv-c3")}</div><b>Bygård på Frogner</b><small>Rehabilitering · 2024</small></div>
-          </div>
+  ads: {
+    dur: 7800,
+    html: `<div class="sc sc-ads">
+      <div class="card ad-srch hid" style="left:16px;top:16px;width:300px;height:196px">
+        <div class="ad-q"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#5A606C" stroke-width="1.7"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><span class="v"></span></div>
+        <div class="ad-hit hid">
+          <div class="ad-dm"><b>Sponset</b><i class="ad-fv">BE</i>brattvikelektro.no</div>
+          <div class="ad-tt">Elektriker i Bærum – ledig denne uken</div>
+          <div class="ad-sn">Sikringsskap, lader til elbil og feilsøking. Fast pris før vi starter.</div>
+          <div class="ad-sl"><span>Få tilbud</span><span>Ring oss</span></div>
         </div>
-        <div class="pal hid"><span>Farger</span><i class="sw s1"></i><i class="sw s2"></i><i class="sw s3"></i></div>
       </div>
-      <div class="ph blk hid" style="left:480px;top:60px;width:144px;height:304px">
-        <div class="st"><span>09:41</span><span>●●●</span></div>
-        <div class="pn"><b>Nordvik</b><i></i></div>
-        <div class="phh"><h5>Hus som hører til stedet.</h5>${NV("sv-nvp", "")}</div>
-        <div class="pc"><div class="img">${HVALER("sv-c1p")}</div><b>Hytte på Hvaler</b></div>
+      <div class="card ad-feed hid" style="left:16px;top:224px;width:300px;height:200px">
+        <div class="ad-fh"><i class="ad-fv">BE</i><span><b>Brattvik Elektro</b><small>Sponset</small></span></div>
+        <div class="ad-img">${EV}</div>
+        <p>Lader til elbilen, montert på én dag.</p>
+        <div class="ad-cta">Få tilbud<span>→</span></div>
+      </div>
+      <div class="bw ad-lp hid" style="left:332px;top:16px;width:292px;height:236px">
+        <div class="bar"><i></i><i></i><i></i><span class="url" style="width:164px;margin-left:-64px">brattvikelektro.no/tilbud</span></div>
+        <div class="ad-form">
+          <h4>Få tilbud på jobben</h4>
+          <label>Navn</label><div class="ad-fld f1"><span class="v"></span></div>
+          <label>Hva gjelder det?</label><div class="ad-fld f2"><span class="v"></span></div>
+          <div class="ad-send"><span class="s1">Send</span><span class="s2">Sendt ✓</span></div>
+        </div>
+      </div>
+      <div class="card ad-inbox hid" style="left:332px;top:264px;width:292px;height:160px">
+        <div class="ad-ih">Nye henvendelser<small>i dag</small></div>
+        <div class="ad-row r1 hid"><i>KN</i><span><b>Kari Nilsen</b><small>Lader til elbil</small></span><em class="g">Fra Google-annonsen</em></div>
+        <div class="ad-row r2 hid"><i>OB</i><span><b>Ola Berg</b><small>Nytt sikringsskap</small></span><em class="m">Fra Facebook-annonsen</em></div>
       </div>
     </div>`,
     run(a: Api) {
-      a.enter(".bw", 0);
-      a.type(".u", "nordvikarkitekter.no", 250, 42);
-      a.at(650, () => a.qa(".site .blk").forEach((el, j) => a.anim(el, [{ clipPath: "inset(0 100% 0 0 round 8px)" }, { clipPath: "inset(0 0 0 0 round 8px)" }], { duration: 520, delay: j * 80, fill: "backwards", easing: EIO })));
-      a.show(".pal", 1350, { from: "translateY(6px) scale(.97)" });
-      a.cursor(".pal .s1", 1550);
-      a.at(2200, () => {
-        const hero = a.q(".hro"), h = a.pos(hero), s = a.pos(a.q(".pal .s1"));
-        const x = s.x + s.w / 2 - h.x, y = s.y + s.h / 2 - h.y;
-        hero.classList.add("done");
-        a.anim(a.q(".fill"), [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(560px at ${x}px ${y}px)` }], { duration: 950, fill: "forwards", easing: EO });
-        a.anim(a.q(".pal"), [{ opacity: 1 }, { opacity: 0, transform: "scale(.97)" }], { duration: 220, delay: 260, fill: "forwards" });
-      });
-      a.away(2500);
-      a.show(".hl", 2650, { from: "none", d: 1 });
-      a.type(".hl .t", "Hus som hører til stedet.", 2700, 32);
-      a.at(3550, () => { const l = a.q(".hro .land"); l.classList.remove("hid"); a.anim(l, [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 900, fill: "backwards" }); });
-      a.show(".hro .cap", 4100, { from: "translateY(-4px)" });
-      a.show(".hbtn", 3850);
-      a.at(4000, () => a.q(".nav").classList.add("done"));
-      [0, 1, 2].forEach((j) => a.at(4250 + j * 130, () => {
-        const c = a.qa(".cardx")[j];
-        c.classList.add("done");
-        a.anim(c.querySelector(".img"), [{ clipPath: "inset(0 0 100% 0 round 7px)" }, { clipPath: "inset(0 0 0 0 round 7px)" }], { duration: 650, fill: "backwards" });
-      }));
-      a.show(".ph", 4900, { from: "translateX(26px)", d: 700 });
-      a.pop(".pub", 5700);
+      a.show(".ad-srch", 0, { d: 550, from: "translateY(10px) scale(.985)" });
+      a.type(".ad-q .v", "elektriker bærum", 300, 22);
+      a.show(".ad-hit", 1250, { from: "translateY(6px)" });
+      a.show(".ad-feed", 1650, { d: 550, from: "translateY(10px) scale(.985)" });
+      a.cursor(".ad-tt", 2150);
+      a.at(2900, () => a.q(".ad-hit").classList.add("on"));
+      a.show(".ad-lp", 3000, { d: 550, from: "translateX(14px)" });
+      a.at(3500, () => a.q(".f1").classList.add("focus"));
+      a.type(".f1 .v", "Kari Nilsen", 3500, 22);
+      a.at(4150, () => { a.q(".f1").classList.remove("focus"); a.q(".f2").classList.add("focus"); });
+      a.type(".f2 .v", "Lader til elbil", 4150, 24);
+      a.at(4850, () => a.q(".f2").classList.remove("focus"));
+      a.cursor(".ad-send", 4850);
+      a.at(5550, () => a.q(".ad-send").classList.add("ok"));
+      a.away(5750);
+      a.show(".ad-inbox", 5800, { d: 500, from: "translateY(10px)" });
+      a.show(".ad-row.r1", 6150, { from: "translateX(-8px)" });
+      a.show(".ad-row.r2", 6750, { from: "translateX(-8px)" });
     },
   },
 
@@ -316,7 +286,7 @@ export const SCENES: Record<SceneKey, Scene> = {
 
 /* where the camera looks inside each scene over time: [ms, x, y, w, h] in canvas units */
 export const FOCUS: Record<SceneKey, number[][]> = {
-  web: [[0, 16, 20, 448, 400], [4750, 300, 40, 330, 370], [5900, 0, 0, 640, 440]],
+  ads: [[0, 16, 16, 300, 408], [2900, 332, 16, 292, 236], [5700, 0, 0, 640, 440]],
   portal: [[0, 165, 45, 310, 350], [3500, 0, 0, 640, 440], [4500, 166, 60, 458, 364], [5900, 330, 10, 300, 260], [6700, 0, 0, 640, 440]],
   seo: [[0, 16, 16, 372, 408], [4250, 396, 10, 236, 424], [7900, 0, 0, 640, 440]],
   ops: [[0, 16, 16, 286, 190], [2300, 16, 210, 286, 214], [4100, 312, 10, 318, 420], [5300, 0, 0, 640, 440]],

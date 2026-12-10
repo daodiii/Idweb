@@ -56,9 +56,10 @@ export function ClientTiles({ copy = false }: { copy?: boolean }) {
   );
 }
 
-export function LogoTicker() {
+/** lys: white marks, for the strip laid over the hero photographs (hero mockup C). */
+export function LogoTicker({ lys = false }: { lys?: boolean }) {
   return (
-    <section className="tk" aria-label="Kunder vi har laget nettsider for">
+    <section className={lys ? "tk tk-lys" : "tk"} aria-label="Kunder vi har laget nettsider for">
       <div className="tk-vp">
         <div className="tk-track">
           <ClientTiles />

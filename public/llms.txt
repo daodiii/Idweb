@@ -1,6 +1,6 @@
 # Ilyas Solutions (tidligere IDweb og Nidus)
 
-> Ilyas Solutions er et webbyrå i Oslo som lager skreddersydde nettsider og systemer for norske bedrifter: nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, drift og kundeportal. Fast pris avtalt før vi starter, ingen bindingstid.
+> Ilyas Solutions er et webbyrå i Oslo som lager skreddersydde nettsider og systemer for norske bedrifter: nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, annonsering, drift og kundeportal. Fast pris avtalt før vi starter, ingen bindingstid.
 
 - Kontakt: hei@ilyassolutions.no, +47 984 06 164 (man–fre 08–17)
 - Sted: Oslo. Vi har ikke kontor for besøk, og jobber med bedrifter i hele Norge.
@@ -15,6 +15,7 @@
 - [Nettbutikk](https://www.ilyassolutions.no/tjenester/nettbutikk): betaling og frakt i én flyt
 - [AI-chatbot](https://www.ilyassolutions.no/tjenester/ai-chatbot): svarer på spørsmål og tar imot henvendelser
 - [SEO og AI-synlighet](https://www.ilyassolutions.no/tjenester/seo): strukturerte data og innhold for Google, kart og AI-søk
+- [Annonsering](https://www.ilyassolutions.no/tjenester/annonsering): annonser på Google, Facebook og Instagram, med landingsside og månedlig rapport
 - [Drift og vedlikehold](https://www.ilyassolutions.no/tjenester/vedlikehold): oppdateringer, sikkerhetskopier og endringer
 - [Kundeportal](https://www.ilyassolutions.no/tjenester/kundeportal): innlogging for kunder og ansatte
 - [Webbyrå i Oslo](https://www.ilyassolutions.no/webbyra-oslo)

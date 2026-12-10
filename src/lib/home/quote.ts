@@ -17,6 +17,7 @@ export const QUOTE_EXTRAS = [
   { id: "butikk", name: "Nettbutikk", text: "Selg varene på nett, med betaling og frakt." },
   { id: "portal", name: "Kundeportal", text: "Henvendelser og kunder samlet bak én innlogging." },
   { id: "seo", name: "SEO og AI-synlighet", text: "Bli funnet på Google og i svar fra ChatGPT." },
+  { id: "ads", name: "Annonsering", text: "Annonser på Google og Facebook som gir henvendelser." },
   { id: "drift", name: "Drift og vedlikehold", text: "Vi holder siden oppe, oppdatert og trygg." },
 ] as const;
 

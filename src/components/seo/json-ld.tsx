@@ -22,6 +22,7 @@ const SERVICES = [
   { name: "Nettbutikk", path: "/tjenester/nettbutikk" },
   { name: "AI-chatbot", path: "/tjenester/ai-chatbot" },
   { name: "SEO og AI-synlighet", path: "/tjenester/seo" },
+  { name: "Annonsering", path: "/tjenester/annonsering" },
   { name: "Drift og vedlikehold", path: "/tjenester/vedlikehold" },
   { name: "Kundeportal", path: "/tjenester/kundeportal" },
   { name: "Webbyrå i Oslo", path: "/webbyra-oslo" },

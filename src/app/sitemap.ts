@@ -15,6 +15,7 @@ const STATIC_PATHS = [
   "/tjenester/nettbutikk",
   "/tjenester/ai-chatbot",
   "/tjenester/seo",
+  "/tjenester/annonsering",
   "/tjenester/vedlikehold",
   "/tjenester/kundeportal",
   "/webbyra-oslo",
