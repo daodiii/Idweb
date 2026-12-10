@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogKey, ogPages } from "@/lib/og-pages";
 
 interface PageMetadataInput {
-  /** The page's own title; the layout adds « | Nidus» to the <title>. */
+  /** The page's own title; the layout adds « | Ilyas Solutions» to the <title>. */
   title: string;
   description: string;
   /** Canonical path, e.g. "/om-oss". Also names the page's link preview image. */
@@ -31,12 +31,12 @@ export function pageMetadata({ title, description, path, type = "website", publi
     openGraph: {
       type,
       locale: "nb_NO",
-      siteName: "Nidus",
+      siteName: "Ilyas Solutions",
       url: path,
       title,
       description,
       images: [image],
-      ...(type === "article" && { publishedTime, modifiedTime, authors: ["Nidus"] }),
+      ...(type === "article" && { publishedTime, modifiedTime, authors: ["Ilyas Solutions"] }),
     },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };

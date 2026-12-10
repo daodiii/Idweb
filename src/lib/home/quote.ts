@@ -1,7 +1,7 @@
 /**
  * The homepage quote request («Få et pristilbud»): what a visitor can ask for, the checks the wizard runs per step,
- * and the summary both the wizard and the e-mail to Nidus show. The server action runs the same checks, so the
- * wording a visitor sees is the same whichever side catches a mistake. No prices anywhere: Nidus replies with an offer.
+ * and the summary both the wizard and the e-mail to Ilyas Solutions show. The server action runs the same checks, so the
+ * wording a visitor sees is the same whichever side catches a mistake. No prices anywhere: Ilyas Solutions replies with an offer.
  */
 
 export type QuoteMode = "ny" | "har";
@@ -136,7 +136,7 @@ export function quoteFromForm(form: FormData): Quote {
   };
 }
 
-/** The request as label/value rows, in the order Nidus reads them. Empty optional rows are left out. */
+/** The request as label/value rows, in the order Ilyas Solutions reads them. Empty optional rows are left out. */
 export function quoteRows(q: Quote, { contact = true } = {}): [string, string][] {
   const rows: [string, string][] = [];
   if (q.mode) rows.push(["Behov", QUOTE_MODES[q.mode].summary]);

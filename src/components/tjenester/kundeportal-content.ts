@@ -44,7 +44,7 @@ export const TRUST = [
 export const FAQS: readonly FAQ[] = [
   { question: "Hva koster kundeportalen?", answer: "Dere får pris før vi starter, ut fra hvilke moduler dere trenger." },
   { question: "Må vi bytte nettside?", answer: "Nei. Chatten og bookingen legges inn på nettsiden dere har, også om vi ikke har laget den." },
-  { question: "Hvem ser kundene våre?", answer: "Dere ser bare deres egne. Nidus har tilgang for å sette opp og drifte portalen." },
+  { question: "Hvem ser kundene våre?", answer: "Dere ser bare deres egne. Ilyas Solutions har tilgang for å sette opp og drifte portalen." },
   { question: "Kan portalen sende faktura?", answer: "Nei. Portalen er laget for å få og beholde kunder, ikke for betaling." },
   { question: "Hva om vi trenger noe portalen ikke har?", answer: "Si fra. Vi bygger portalen selv, så vi ser på det og gir dere pris først." },
 ];

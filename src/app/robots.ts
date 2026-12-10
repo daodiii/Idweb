@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/studio"],
       },
     ],
-    sitemap: "https://www.nidus.no/sitemap.xml",
+    sitemap: "https://www.ilyassolutions.no/sitemap.xml",
   };
 }

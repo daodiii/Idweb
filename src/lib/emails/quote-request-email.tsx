@@ -19,16 +19,16 @@ interface QuoteRequestEmailProps {
   rows: [string, string][];
 }
 
-/** The e-mail Nidus gets when someone asks for a price offer on the homepage. */
+/** The e-mail Ilyas Solutions gets when someone asks for a price offer on the homepage. */
 export function QuoteRequestEmail({ name, company, email, phone, rows }: QuoteRequestEmailProps) {
   return (
     <Html lang="nb">
       <Head />
-      <Preview>Tilbudsforespørsel fra {company} via nidus.no</Preview>
+      <Preview>Tilbudsforespørsel fra {company} via ilyassolutions.no</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
           <Heading style={styles.heading}>Ny tilbudsforespørsel</Heading>
-          <Text style={styles.subheading}>Sendt fra «Få et pristilbud» på forsiden av nidus.no</Text>
+          <Text style={styles.subheading}>Sendt fra «Få et pristilbud» på forsiden av ilyassolutions.no</Text>
           <Hr style={styles.hr} />
 
           {rows.map(([label, value]) => (
@@ -61,7 +61,7 @@ export function QuoteRequestEmail({ name, company, email, phone, rows }: QuoteRe
 
           <Hr style={styles.hr} />
           <Text style={styles.footer}>
-            Denne e-posten ble sendt automatisk fra nidus.no. Svar direkte til {email}.
+            Denne e-posten ble sendt automatisk fra ilyassolutions.no. Svar direkte til {email}.
           </Text>
         </Container>
       </Body>

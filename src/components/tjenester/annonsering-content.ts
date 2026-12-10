@@ -1,5 +1,5 @@
 /**
- * Copy for the «Annonsering» page (Google search ads and Meta ads). Nidus starts its first ads client in January 2027, so
+ * Copy for the «Annonsering» page (Google search ads and Meta ads). Ilyas Solutions starts its first ads client in January 2027, so
  * the page shows how the work is done and no results; client numbers go in only from real accounts, with permission.
  * The example business in the pictures (Brattvik Elektro) is made up and labelled as an example.
  */

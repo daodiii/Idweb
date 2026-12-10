@@ -58,7 +58,17 @@ const nextConfig: NextConfig = {
     qualities: [75, 90],
   },
   async redirects() {
+    // The old brand domains send every path to the same path on the new domain in one hop. Both stay attached to this
+    // project in Vercel, so the request reaches the app and is answered here instead of chaining through nidus.no.
+    const oldHosts = ["nidus.no", "www.nidus.no", "idweb.no", "www.idweb.no"];
+    const fromOldDomains = oldHosts.map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://www.ilyassolutions.no/:path*",
+      permanent: true,
+    }));
     return [
+      ...fromOldDomains,
       // /priser was indexed and linked externally; the page is gone, so send
       // that traffic to the contact form rather than 404.
       {

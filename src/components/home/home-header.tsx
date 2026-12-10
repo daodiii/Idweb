@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NidusLogo } from "@/components/home/nidus-logo";
+import { BrandLogo } from "@/components/home/brand-logo";
 import { MenuButton } from "@/components/home/menu-button";
 import { LINKS } from "@/lib/home/nav-links";
 import { HeaderAutohide } from "@/components/home/header-autohide";
@@ -17,8 +17,8 @@ export function HomeHeader() {
       </a>
       <header className="top">
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="Nidus, til forsiden">
-            <NidusLogo eager />
+          <Link href="/" className="logo" aria-label="Ilyas Solutions, til forsiden">
+            <BrandLogo />
           </Link>
           <nav className="navlinks" aria-label="Hovedmeny">
             {LINKS.map((l) =>

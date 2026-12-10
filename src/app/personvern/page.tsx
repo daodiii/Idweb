@@ -13,8 +13,8 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
     heading: "Hvem er behandlingsansvarlig?",
     body: (
       <p>
-        Nidus, drevet av Ilyas Solutions v/ Daod Ilyas (org.nr: 837 228 972), er behandlingsansvarlig for personopplysninger som samles inn via
-        denne nettsiden. Kontakt oss på <a href="mailto:hei@nidus.no">hei@nidus.no</a> dersom du har spørsmål om
+        Ilyas Solutions v/ Daod Ilyas (org.nr: 837 228 972), er behandlingsansvarlig for personopplysninger som samles inn via
+        denne nettsiden. Kontakt oss på <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a> dersom du har spørsmål om
         hvordan vi behandler personopplysninger.
       </p>
     ),
@@ -151,7 +151,7 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
       <p>
         Du har rett til innsyn i opplysningene vi har om deg, til å få feil rettet, til å få opplysninger slettet, til
         å protestere mot behandling vi gjør på grunnlag av berettiget interesse, til dataportabilitet og til å trekke
-        tilbake samtykke. Kontakt oss på <a href="mailto:hei@nidus.no">hei@nidus.no</a>, så svarer vi innen 30
+        tilbake samtykke. Kontakt oss på <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>, så svarer vi innen 30
         dager.
       </p>
     ),
@@ -176,11 +176,11 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
       <>
         <p>For spørsmål om personvern, ta kontakt med oss:</p>
         <p>
-          Nidus (Ilyas Solutions v/ Daod Ilyas)
+          Ilyas Solutions v/ Daod Ilyas
           <br />
           Org.nr: 837 228 972
           <br />
-          E-post: <a href="mailto:hei@nidus.no">hei@nidus.no</a>
+          E-post: <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
           <br />
           Telefon: <a href="tel:+4798406164">+47 984 06 164</a>
         </p>

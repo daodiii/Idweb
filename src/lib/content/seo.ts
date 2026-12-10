@@ -8,9 +8,9 @@
 
 export const SEO = {
   home: {
-    title: "Nidus – webbyrå for skreddersydde nettsider og systemer",
+    title: "Ilyas Solutions – webbyrå for skreddersydde nettsider og systemer",
     description:
-      "Nidus lager skreddersydde nettsider, timebestilling, nettbutikker og kundeportaler for norske bedrifter. Fastpris før vi starter, ingen bindingstid.",
+      "Ilyas Solutions lager skreddersydde nettsider, timebestilling, nettbutikker og kundeportaler for norske bedrifter. Fastpris før vi starter, ingen bindingstid.",
   },
   services: {
     title: "Tjenester: nettsider, systemer, annonsering og drift",
@@ -20,7 +20,7 @@ export const SEO = {
   about: {
     title: "Om oss — kundene forteller",
     description:
-      "Hvordan er det å jobbe med Nidus? Kundene våre forteller med egne ord. Et webbyrå i Oslo for nettsider, timebestilling, nettbutikk og kundeportaler.",
+      "Hvordan er det å jobbe med Ilyas Solutions? Kundene våre forteller med egne ord. Et webbyrå i Oslo for nettsider, timebestilling, nettbutikk og kundeportaler.",
   },
   faq: {
     title: "Vanlige spørsmål om nettsider, priser og webdesign",

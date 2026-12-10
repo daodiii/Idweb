@@ -1,15 +1,15 @@
 // Run after changing the logo: node tools/create-favicons.mjs
-// Renders the approved Night Signal still into favicons, app icons and the structured-data logo.
+// Renders tools/assets/ilyas-icon.svg (placeholder mark until a logo is drawn) into favicons, app icons and the structured-data logo.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const icon = await fs.readFile(path.join(root, 'tools/assets/idweb-night-signal.png'));
+const icon = await fs.readFile(path.join(root, 'tools/assets/ilyas-icon.svg'));
 
-const render = (size) => sharp(icon).resize(size, size).ensureAlpha().png().toBuffer();
-const palette = (size) => sharp(icon).resize(size, size)
+const render = (size) => sharp(icon, { density: 384 }).resize(size, size).ensureAlpha().png().toBuffer();
+const palette = (size) => sharp(icon, { density: 384 }).resize(size, size)
   .png({ palette: true, colours: 256, effort: 10 }).toBuffer();
 
 const outputs = [

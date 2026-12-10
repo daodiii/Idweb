@@ -5,7 +5,7 @@ import {
 
 export const metadata = {
   ...studioMetadata,
-  title: "Nidus Studio",
+  title: "Ilyas Solutions Studio",
   robots: {
     index: false,
     follow: false,
