@@ -45,7 +45,8 @@
 
 /* D «Skyv»: 80 % of today's height, the words and both buttons centred. The hero stands still (sticky) while the rest
    of the page (.hk-over) slides up over it with a rounded edge; as it is covered it sinks back and darkens. */
-.ka.calm .hk-d{position:sticky;top:0;z-index:0;min-height:calc(clamp(600px,calc(100svh - 72px),940px) * .8);background:#0b120e}
+/* .hero.hk-d: four classes, to beat .ka.calm .hero.hf{position:relative} in a-klar-hero.css */
+.ka.calm .hero.hk-d{position:sticky;top:0;z-index:0;min-height:calc(clamp(600px,calc(100svh - 72px),940px) * .8);background:#0b120e}
 .ka.calm .hk-d .hfr-scrim{background:linear-gradient(180deg,rgba(8,12,10,.36) 0%,rgba(8,12,10,.3) 60%,rgba(8,12,10,.7) 100%)} /* taste-skill-ignore: neutral scrim under the words and the logos */
 .ka.calm .hk-dim{position:absolute;inset:0;z-index:1;background:#0b120e;opacity:0;pointer-events:none}
 .ka.calm .hk .hk-d-in{position:relative;z-index:2;display:grid;justify-items:center;align-content:center;gap:24px;text-align:center;padding-block:48px 150px}
@@ -68,7 +69,7 @@
   .ka.calm .hk-d .hk-d-in{animation:hk-lift linear both;animation-timeline:scroll(root);animation-range:0 60svh}
 }
 @keyframes hk-sink{to{transform:scale(1.06)}}
-@keyframes hk-dim{to{opacity:.55}}
+@keyframes hk-dim{to{opacity:.7}}
 @keyframes hk-lift{to{transform:translateY(-48px);opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .ka.calm .hk-d :is(.hfr-pics,.hk-dim,.hk-d-in){animation:none}

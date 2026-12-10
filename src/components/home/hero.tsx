@@ -102,8 +102,8 @@ export function Hero({ variant = "dagens" }: { variant?: HeroVariant }) {
           <p className="hf-lede">{LEDE}</p>
           <div className="actions">
             <Book />
-            <Link className="btn hk-sek" href="/#arbeid">
-              Se arbeidet vårt
+            <Link className="btn hk-sek" href="/tjenester">
+              Våre tjenester
             </Link>
           </div>
         </div>
