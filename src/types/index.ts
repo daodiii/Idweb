@@ -2,7 +2,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   /** Shorter title for <title> and link previews when `title` would be cut off in search results (over ~52 chars,
-   * since the layout adds « | Nidus»). The page's H1 keeps `title`. */
+   * since the layout adds « | Ilyas Solutions»). The page's H1 keeps `title`. */
   seoTitle?: string;
   excerpt: string;
   metaDescription: string;
@@ -10,6 +10,16 @@ export interface BlogPost {
   readingTime: string;
   category: string;
   sections: BlogSection[];
+  /** Unsplash photo id; overrides the slug lookup in covers.ts. Used by generated news posts. */
+  coverPhoto?: string;
+  /** Articles the post is based on, listed under the text as «Kilder». */
+  sources?: BlogSource[];
+}
+
+export interface BlogSource {
+  title: string;
+  url: string;
+  publisher: string;
 }
 
 export interface BlogSection {

@@ -18,7 +18,7 @@ import { Tick } from "@/components/klar/tick";
 
 const PATH = "/webbyra-oslo";
 
-/** Honest proof only: things that are true of every Nidus delivery. */
+/** Honest proof only: things that are true of every Ilyas Solutions delivery. */
 const PROOF = ["Ingen bindingstid — du eier siden", "Norsk utvikler, rask levering", "Bygget for fart og mobil"];
 
 export const metadata: Metadata = pageMetadata({ title: WEBBYRA_OSLO_SEO.title, description: WEBBYRA_OSLO_SEO.description, path: PATH });

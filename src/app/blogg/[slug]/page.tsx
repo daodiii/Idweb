@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <h1>{post.title}</h1>
           <p className="lede">{post.excerpt}</p>
           <div className="art-cover">
-            <Image src={coverFor(post.slug, 1600)} alt={post.title} fill sizes="(max-width: 1200px) 100vw, 1136px" priority />
+            <Image src={coverFor(post.slug, 1600, post.coverPhoto)} alt={post.title} fill sizes="(max-width: 1200px) 100vw, 1136px" priority />
           </div>
         </div>
       </header>
@@ -158,6 +158,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               )}
             </section>
           ))}
+          {post.sources && post.sources.length > 0 && (
+            <section>
+              <h2>Kilder</h2>
+              <ul>
+                {post.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noopener">
+                      {source.title}
+                    </a>{" "}
+                    ({source.publisher})
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </article>
 

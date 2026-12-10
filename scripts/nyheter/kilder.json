@@ -1,0 +1,13 @@
+[
+  { "name": "Google Search Central", "feed": "https://developers.google.com/search/blog/feed.xml" },
+  { "name": "Google AI", "feed": "https://blog.google/technology/ai/rss/" },
+  { "name": "web.dev", "feed": "https://web.dev/feed.xml" },
+  { "name": "Chrome for Developers", "feed": "https://developer.chrome.com/static/blog/feed.xml" },
+  { "name": "OpenAI", "feed": "https://openai.com/news/rss.xml" },
+  { "name": "Vercel", "feed": "https://vercel.com/atom" },
+  { "name": "Cloudflare", "feed": "https://blog.cloudflare.com/rss/" },
+  { "name": "GitHub", "feed": "https://github.blog/feed/" },
+  { "name": "Smashing Magazine", "feed": "https://www.smashingmagazine.com/feed/" },
+  { "name": "Search Engine Journal", "feed": "https://www.searchenginejournal.com/feed/" },
+  { "name": "The Verge (AI)", "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" }
+]

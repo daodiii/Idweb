@@ -26,15 +26,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nidus — Nettsideutvikling i Norge",
-    template: "%s | Nidus",
+    default: "Ilyas Solutions — Nettsideutvikling i Norge",
+    template: "%s | Ilyas Solutions",
   },
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold. Få et uforpliktende tilbud i dag.",
-  metadataBase: new URL("https://www.nidus.no"),
+  metadataBase: new URL("https://www.ilyassolutions.no"),
   alternates: {
     languages: {
-      "nb-NO": "https://www.nidus.no",
+      "nb-NO": "https://www.ilyassolutions.no",
     },
   },
   // Pages set their own title, address and preview through pageMetadata (lib/metadata.ts); this is only the
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "nb_NO",
-    siteName: "Nidus",
+    siteName: "Ilyas Solutions",
     images: [{ url: "/og/hjem.png", width: 1200, height: 630 }],
   },
   twitter: {
@@ -62,10 +62,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-32x32.png?v=nidus", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png?v=nidus", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=ilyas", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=ilyas", sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=nidus", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=ilyas", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
 };

@@ -47,7 +47,7 @@ const FIELD_TARGET: Partial<Record<QuoteField, string>> = {
  * «Få et pristilbud»: the homepage's closing call to action, under the northern lights. A night sky with the moment's
  * aurora lightens into the footer's navy; the promise and the three terms sit on the left, and a short wizard (what
  * they need, how big the site is, a little about them, who gets the offer) floats on the right as a bright card.
- * Nidus replies with a price offer. Remounted with a new key for «Send en ny forespørsel», which also resets the
+ * Ilyas Solutions replies with a price offer. Remounted with a new key for «Send en ny forespørsel», which also resets the
  * action state.
  */
 export function QuoteSection() {
@@ -167,7 +167,7 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
             {QUOTE_TERMS.map((t) => <li key={t}>{t}</li>)}
           </ul>
           <p className="qt-reach">
-            Heller snakke med oss? <a href="tel:+4798406164">+47 984 06 164</a> <a href="mailto:hei@nidus.no">hei@nidus.no</a>
+            Heller snakke med oss? <a href="tel:+4798406164">+47 984 06 164</a> <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
           </p>
           {/* the request so far, read out to screen readers as it changes; the card itself shows it to everyone else */}
           <div className="qt-sum" aria-live="polite">

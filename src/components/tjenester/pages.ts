@@ -27,6 +27,11 @@ export const SERVICE_PAGES = {
     title: "SEO og AI-synlighet for bedrifter",
     description: "Bli funnet på Google og i AI-søk. Riktig struktur, strukturerte data og omtaler som gjør bedriften lett å finne.",
   },
+  annonsering: {
+    name: "Annonsering",
+    title: "Google Ads og Facebook-annonser for bedrifter",
+    description: "Annonser på Google, Facebook og Instagram som gir henvendelser. Vi setter opp, lager landingssiden, måler hva som virker og sender rapport hver måned.",
+  },
   vedlikehold: {
     name: "Drift og vedlikehold",
     title: "Drift og vedlikehold av nettside",

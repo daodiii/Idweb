@@ -1,15 +1,15 @@
 import { quoteSentence, type Testimonial } from "@/lib/home/testimonials";
 
 /**
- * Om oss, «Med kundenes ord»: the clients describe Nidus, and the page explains what each of their words means
+ * Om oss, «Med kundenes ord»: the clients describe Ilyas Solutions, and the page explains what each of their words means
  * for a new customer. Every quoted sentence goes through quoteSentence, so it is always the client's own wording.
  */
 
 export const ABOUT_HERO = {
   kicker: "Iqra Senter om å jobbe med oss",
-  headline: quoteSentence("iqra", "Nidus tok det derfra."),
+  headline: quoteSentence("iqra", "Ilyas Solutions tok det derfra."),
   lede:
-    "Vi er Nidus, et webbyrå i Oslo. Vi kunne skrevet mye om oss selv, men kundene våre vet best hvordan vi er å jobbe med. Så vi lar dem fortelle.",
+    "Vi er Ilyas Solutions, et webbyrå i Oslo. Vi kunne skrevet mye om oss selv, men kundene våre vet best hvordan vi er å jobbe med. Så vi lar dem fortelle.",
 } as const;
 
 export type AboutChapter = {
@@ -77,9 +77,9 @@ export const ABOUT_WHO = {
   kicker: "Kundene skriver «de». Her er hvem «de» er.",
   heading: "Et webbyrå i Oslo, startet for å gjøre det enklere.",
   paragraphs: [
-    "Vi startet Nidus, som het IDweb fram til desember 2026, fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
+    "Vi startet Ilyas Solutions, som het IDweb og senere Nidus fram til desember 2026, fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
     "I dag lager vi nettsider, timebestilling, nettbutikker, kundeportaler og AI-chatboter for norske bedrifter. Og du snakker med den som bygger.",
-    "Nidus drives av Daod Ilyas gjennom Ilyas Solutions, org.nr 837 228 972.",
+    "Ilyas Solutions er et enkeltpersonforetak drevet av Daod Ilyas, org.nr 837 228 972.",
   ],
 } as const;
 

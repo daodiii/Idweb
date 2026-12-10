@@ -18,7 +18,7 @@ function Phone({ src, alt, className }: { src: string; alt: string; className: s
 /**
  * Selected work, right after the client logos, laid out like the reference: a stack of calm grey cards on the left,
  * each staging one client's site with the phone in front, and the text on the right, holding its place while the cards
- * scroll past. Only Nidus's own designs are shown, and no card links to a client domain that still serves an older site.
+ * scroll past. Only Ilyas Solutions's own designs are shown, and no card links to a client domain that still serves an older site.
  */
 export function WorkSection() {
   return (

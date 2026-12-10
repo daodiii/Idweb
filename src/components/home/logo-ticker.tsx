@@ -3,7 +3,7 @@ import { RingebuMark } from "@/components/home/ringebu-mark";
 import "@/styles/client-tiles.css";
 
 /**
- * Under the hero: the logos of the clients Nidus has built sites for, on tiles in each client's own colours, sliding
+ * Under the hero: the logos of the clients Ilyas Solutions has built sites for, on tiles in each client's own colours, sliding
  * past on their own. Not interactive. The row is rendered twice so the loop is seamless; the copy is hidden from
  * screen readers. With reduced motion the row stands still and wraps. The tiles alone also stand in a grid on /om-oss.
  */
@@ -56,9 +56,10 @@ export function ClientTiles({ copy = false }: { copy?: boolean }) {
   );
 }
 
-export function LogoTicker() {
+/** lys: white marks, for the strip laid over the hero photographs (hero mockup C). */
+export function LogoTicker({ lys = false }: { lys?: boolean }) {
   return (
-    <section className="tk" aria-label="Kunder vi har laget nettsider for">
+    <section className={lys ? "tk tk-lys" : "tk"} aria-label="Kunder vi har laget nettsider for">
       <div className="tk-vp">
         <div className="tk-track">
           <ClientTiles />

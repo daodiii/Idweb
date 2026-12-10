@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllSlugs, getBlogPost } from "@/lib/content/blog";
 import { CASES } from "@/lib/content/kundecase";
 
-const BASE_URL = "https://www.nidus.no";
+const BASE_URL = "https://www.ilyassolutions.no";
 
 // Only dated entries get `lastmod`. The pages below used to carry the build date, which changed on every deploy
 // whether the page did or not; Google stops trusting lastmod that doesn't track real edits, the blog dates included.
@@ -15,6 +15,7 @@ const STATIC_PATHS = [
   "/tjenester/nettbutikk",
   "/tjenester/ai-chatbot",
   "/tjenester/seo",
+  "/tjenester/annonsering",
   "/tjenester/vedlikehold",
   "/tjenester/kundeportal",
   "/webbyra-oslo",

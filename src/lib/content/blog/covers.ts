@@ -16,6 +16,6 @@ const COVER_PHOTOS: Record<string, string> = {
 
 const FALLBACK_PHOTO = "photo-1499750310107-5fef28a66643";
 
-export function coverFor(slug: string, width: 800 | 1600 = 800): string {
-  return `https://images.unsplash.com/${COVER_PHOTOS[slug] ?? FALLBACK_PHOTO}?w=${width}&q=80`;
+export function coverFor(slug: string, width: 800 | 1600 = 800, photo?: string): string {
+  return `https://images.unsplash.com/${photo ?? COVER_PHOTOS[slug] ?? FALLBACK_PHOTO}?w=${width}&q=80`;
 }

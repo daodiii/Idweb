@@ -23,8 +23,8 @@ export async function sendFormMail(mail: {
     auth: { user, pass },
   });
   await transport.sendMail({
-    from: { name: "Nidus Kontakt", address: process.env.SMTP_FROM || user },
-    to: process.env.CONTACT_EMAIL || "hei@nidus.no",
+    from: { name: "Ilyas Solutions Kontakt", address: process.env.SMTP_FROM || user },
+    to: process.env.CONTACT_EMAIL || "hei@ilyassolutions.no",
     replyTo: mail.replyTo,
     subject: mail.subject.replace(/[\r\n]+/g, " "),
     html: await render(mail.react),
