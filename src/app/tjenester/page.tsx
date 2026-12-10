@@ -16,7 +16,7 @@ const CRUMBS = [
 ];
 
 /**
- * The overview of the seven services, in the calm system. Tick what fits and the matching services light up while the rest step back;
+ * The overview of the eight services, in the calm system. Tick what fits and the matching services light up while the rest step back;
  * each service is shown by a crop of its own page's picture. Ends on the homepage's quote request.
  */
 export default function TjenesterPage() {
@@ -48,7 +48,7 @@ export default function TjenesterPage() {
         <div className="wrap">
           <div className="sp-sh">
             <h2 id="ov-h">
-              Sju tjenester, én <Marker>leverandør</Marker>.
+              Åtte tjenester, én <Marker>leverandør</Marker>.
             </h2>
             <p>{SECTION.lede}</p>
           </div>

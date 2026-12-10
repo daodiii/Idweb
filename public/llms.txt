@@ -1,6 +1,6 @@
 # Nidus (tidligere IDweb)
 
-> Nidus er et webbyrå i Oslo som lager skreddersydde nettsider og systemer for norske bedrifter: nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, drift og kundeportal. Fast pris avtalt før vi starter, ingen bindingstid.
+> Nidus er et webbyrå i Oslo som lager skreddersydde nettsider og systemer for norske bedrifter: nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, annonsering, drift og kundeportal. Fast pris avtalt før vi starter, ingen bindingstid.
 
 - Kontakt: hei@nidus.no, +47 984 06 164 (man–fre 08–17)
 - Sted: Oslo. Vi har ikke kontor for besøk, og jobber med bedrifter i hele Norge.
@@ -15,6 +15,7 @@
 - [Nettbutikk](https://www.nidus.no/tjenester/nettbutikk): betaling og frakt i én flyt
 - [AI-chatbot](https://www.nidus.no/tjenester/ai-chatbot): svarer på spørsmål og tar imot henvendelser
 - [SEO og AI-synlighet](https://www.nidus.no/tjenester/seo): strukturerte data og innhold for Google, kart og AI-søk
+- [Annonsering](https://www.nidus.no/tjenester/annonsering): annonser på Google, Facebook og Instagram, med landingsside og månedlig rapport
 - [Drift og vedlikehold](https://www.nidus.no/tjenester/vedlikehold): oppdateringer, sikkerhetskopier og endringer
 - [Kundeportal](https://www.nidus.no/tjenester/kundeportal): innlogging for kunder og ansatte
 - [Webbyrå i Oslo](https://www.nidus.no/webbyra-oslo)

@@ -21,6 +21,7 @@ export function HomeFooter() {
               <Link href="/tjenester/nettbutikk">Nettbutikk</Link>
               <Link href="/tjenester/ai-chatbot">AI-chatbot</Link>
               <Link href="/tjenester/seo">SEO og AI-synlighet</Link>
+              <Link href="/tjenester/annonsering">Annonsering</Link>
               <Link href="/tjenester/vedlikehold">Drift</Link>
               <Link href="/tjenester/kundeportal">Kundeportal</Link>
               <Link href="/webbyra-oslo">Webbyrå i Oslo</Link>

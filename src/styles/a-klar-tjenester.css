@@ -67,42 +67,49 @@
 .ka .cv .pub{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:18px;padding:0 8px;border-radius:999px;background:#14161B;color:#fff;font-size:10px;font-weight:600}
 .ka .cv .pub::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
 .ka .cv .card{position:absolute;background:#fff;border:1px solid #E3E6EC;border-radius:14px;box-shadow:0 1px 2px rgba(20,22,27,.05),0 28px 56px -28px rgba(13,26,18,.32)}
-/* --- scene: nettside (Nordvik Arkitekter) --- */
-.ka .sc-web{--fj:#183B4A;--cu:#D08A4E}
-.ka .sc-web .site{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:0 12px 12px}
-.ka .sc-web .nav{flex:none;height:36px;display:flex;align-items:center;gap:14px;padding:0 4px;border-radius:6px}
-.ka .sc-web .lg{margin-right:auto;font:800 15px/1 var(--font-bricolage),"Bricolage Grotesque",var(--font);letter-spacing:-.03em;color:var(--fj)}
-.ka .sc-web .lk{font-size:10.5px;color:#4A505B}
-.ka .sc-web .hro{position:relative;flex:none;height:196px;border-radius:10px;overflow:hidden}
-.ka .sc-web .fill{position:absolute;inset:0;background:var(--fj);clip-path:circle(0px at 90% 10%)}
-.ka .sc-web .land{position:absolute;inset:0;width:100%;height:100%}
-.ka .sc-web .cap{position:absolute;right:12px;top:10px;font-size:9.5px;color:rgba(255,255,255,.8)}
-.ka .sc-web .hl{position:absolute;left:18px;bottom:54px;width:196px;margin:0;font:800 26px/1.02 var(--font-bricolage),"Bricolage Grotesque",var(--font);letter-spacing:-.035em;color:#fff}
-.ka .sc-web .hbtn{position:absolute;left:18px;bottom:18px;height:24px;padding:0 12px;border-radius:999px;background:var(--cu);color:#1B1410;font-size:10.5px;font-weight:600;line-height:24px}
-.ka .sc-web .cards{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ka .sc-web .cardx{display:flex;flex-direction:column;gap:2px;border-radius:8px}
-.ka .sc-web .cardx .img{height:66px;border-radius:7px;overflow:hidden;margin-bottom:5px}
-.ka .sc-web .cardx .img svg{display:block;width:100%;height:100%}
-.ka .sc-web .cardx b{font-size:11px;font-weight:650}
-.ka .sc-web .cardx small{font-size:9.5px;color:#5A606C}
-.ka .sc-web .site.wf .blk:not(.done){border:1.5px dashed #B6C0D8}
-.ka .sc-web .site .blk>*{transition:opacity .45s ease}
-.ka .sc-web .site.wf .blk:not(.done)>*{opacity:0}
-.ka .sc-web .pal{position:absolute;top:84px;right:24px;z-index:5;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:10px;background:#fff;font-size:10px;color:#5A606C;box-shadow:0 10px 24px -10px rgba(20,22,27,.35),0 0 0 1px rgba(20,22,27,.06)}
-.ka .sc-web .sw{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.1)}
-.ka .sc-web .s1{background:#183B4A}.sc-web .s2{background:#8C3B2E}.sc-web .s3{background:#3B3F58}
-.ka .sc-web .ph{position:absolute;display:flex;flex-direction:column;background:#fff;border:5px solid #16181D;border-radius:24px;overflow:hidden;box-shadow:0 28px 50px -24px rgba(13,26,18,.45)}
-.ka .sc-web .ph .st{flex:none;height:20px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-size:8.5px;font-weight:600}
-.ka .sc-web .ph .pn{flex:none;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
-.ka .sc-web .ph .pn b{font:800 11px/1 var(--font-bricolage),"Bricolage Grotesque",var(--font);color:var(--fj);letter-spacing:-.02em}
-.ka .sc-web .ph .pn i{width:12px;height:7px;border-top:1.5px solid #14161B;border-bottom:1.5px solid #14161B}
-.ka .sc-web .ph .phh{position:relative;flex:none;height:150px;margin:0 6px;border-radius:8px;overflow:hidden;background:var(--fj)}
-.ka .sc-web .ph .phh h5{position:absolute;z-index:1;left:10px;top:12px;width:108px;margin:0;font:800 15px/1.02 var(--font-bricolage),"Bricolage Grotesque",var(--font);letter-spacing:-.03em;color:#fff}
-.ka .sc-web .ph .phh svg{position:absolute;inset:0;width:100%;height:100%}
-.ka .sc-web .ph .pc{margin:8px 6px 0}
-.ka .sc-web .ph .pc .img{height:56px;border-radius:6px;overflow:hidden}
-.ka .sc-web .ph .pc .img svg{display:block;width:100%;height:100%}
-.ka .sc-web .ph .pc b{display:block;margin-top:4px;font-size:9.5px;font-weight:650}
+/* --- scene: annonsering (Moe Elektro) --- */
+.ka .sc-ads{--el:#C24A1C;--gl:#1A6B3C;--mt:#3456A8;font-family:var(--font-figtree),"Figtree",var(--font)}
+.ka .sc-ads .ad-srch{padding:16px}
+.ka .sc-ads .ad-q{height:36px;display:flex;align-items:center;gap:9px;padding:0 14px;border:1.5px solid #DADDE3;border-radius:999px;font-size:13px}
+.ka .sc-ads .ad-hit{margin-top:14px;padding:10px 12px;border-radius:10px;transition:background-color .4s,box-shadow .4s}
+.ka .sc-ads .ad-hit.on{background:#FBF1EC;box-shadow:inset 0 0 0 1.5px rgba(194,74,28,.35)}
+.ka .sc-ads .ad-dm{display:flex;align-items:center;gap:6px;font-size:10px;color:#5A606C}
+.ka .sc-ads .ad-dm b{font-weight:700;color:#14161B}
+.ka .sc-ads .ad-fv{width:16px;height:16px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--el);color:#fff;font-style:normal;font-size:7px;font-weight:700;letter-spacing:.02em}
+.ka .sc-ads .ad-tt{margin-top:4px;font-size:13.5px;font-weight:650;line-height:1.25;color:#1F3F8A}
+.ka .sc-ads .ad-sn{margin-top:3px;font-size:10.5px;line-height:1.4;color:#5A606C}
+.ka .sc-ads .ad-sl{display:flex;gap:6px;margin-top:8px}
+.ka .sc-ads .ad-sl span{height:20px;padding:0 9px;border-radius:999px;border:1px solid #D5D9E0;color:#1F3F8A;font-size:10px;font-weight:600;line-height:18px}
+.ka .sc-ads .ad-feed{padding:12px;display:flex;flex-direction:column;overflow:hidden}
+.ka .sc-ads .ad-fh{display:flex;align-items:center;gap:8px}
+.ka .sc-ads .ad-fh .ad-fv{width:26px;height:26px;font-size:9.5px}
+.ka .sc-ads .ad-fh b{display:block;font-size:11.5px;line-height:1.2}
+.ka .sc-ads .ad-fh small{display:block;font-size:9.5px;color:#5A606C}
+.ka .sc-ads .ad-img{flex:none;height:84px;margin:9px -12px 0;overflow:hidden}
+.ka .sc-ads .ad-img svg{display:block;width:100%;height:100%}
+.ka .sc-ads .ad-feed p{margin:8px 0 0;font-size:11.5px;font-weight:600;line-height:1.3}
+.ka .sc-ads .ad-cta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 10px;border-radius:7px;background:#F1F2F5;font-size:10.5px;font-weight:650}
+.ka .sc-ads .ad-form{flex:1;display:flex;flex-direction:column;padding:12px 16px 14px;background:#FFFBF8}
+.ka .sc-ads .ad-form h4{margin:0 0 8px;font-size:15px;font-weight:750;letter-spacing:-.01em;color:#14161B}
+.ka .sc-ads .ad-form label{font-size:10px;color:#5A606C;margin-bottom:3px}
+.ka .sc-ads .ad-fld{height:28px;margin-bottom:8px;padding:0 10px;border:1.5px solid #E2DCD6;border-radius:8px;background:#fff;font-size:11.5px;line-height:25px;transition:border-color .2s,box-shadow .2s}
+.ka .sc-ads .ad-fld.focus{border-color:var(--el);box-shadow:0 0 0 3px rgba(194,74,28,.14)}
+.ka .sc-ads .ad-send{position:relative;margin-top:2px;height:30px;border-radius:8px;background:var(--el);color:#fff;font-size:12px;font-weight:650;transition:transform .16s var(--eo),background-color .3s}
+.ka .sc-ads .ad-send span{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .25s}
+.ka .sc-ads .ad-send .s2{opacity:0}
+.ka .sc-ads .ad-send.ok{background:#1A6B3C}
+.ka .sc-ads .ad-send.ok .s1{opacity:0}.ka .sc-ads .ad-send.ok .s2{opacity:1}
+.ka .sc-ads .ad-inbox{padding:12px 14px}
+.ka .sc-ads .ad-ih{display:flex;align-items:center;padding-bottom:8px;border-bottom:1px solid #F0F1F4;font-size:12px;font-weight:700}
+.ka .sc-ads .ad-ih small{margin-left:auto;font-size:10.5px;font-weight:500;color:#5A606C}
+.ka .sc-ads .ad-row{display:flex;align-items:center;gap:9px;height:50px;border-bottom:1px solid #F4F5F7}
+.ka .sc-ads .ad-row:last-child{border-bottom:0}
+.ka .sc-ads .ad-row i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:#F3E2D8;color:#8A3A18;font-style:normal;font-size:9.5px;font-weight:700}
+.ka .sc-ads .ad-row b{display:block;font-size:11.5px;line-height:1.25}
+.ka .sc-ads .ad-row small{display:block;font-size:10px;color:#5A606C}
+.ka .sc-ads .ad-row em{margin-left:auto;flex:none;height:20px;padding:0 8px;border-radius:999px;font-style:normal;font-size:9.5px;font-weight:650;line-height:20px}
+.ka .sc-ads .ad-row em.g{background:#E3F1E8;color:var(--gl)}
+.ka .sc-ads .ad-row em.m{background:#E6ECF8;color:var(--mt)}
 /* --- scene: kundeportal (Bjølsen Fysioterapi) --- */
 .ka .sc-portal{--pl:#5B3B8C;--li:#F2EDF9;font-family:var(--font-figtree),"Figtree",var(--font)}
 .ka .sc-portal .pt{position:absolute;overflow:hidden;background:#fff;border:1px solid #E6E1EE;border-radius:16px;box-shadow:0 1px 2px rgba(20,22,27,.05),0 28px 56px -28px rgba(60,30,110,.4)}

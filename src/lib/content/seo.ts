@@ -13,9 +13,9 @@ export const SEO = {
       "Nidus lager skreddersydde nettsider, timebestilling, nettbutikker og kundeportaler for norske bedrifter. Fastpris før vi starter, ingen bindingstid.",
   },
   services: {
-    title: "Tjenester: nettsider, systemer og drift",
+    title: "Tjenester: nettsider, systemer, annonsering og drift",
     description:
-      "Nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, drift og kundeportal. Alt bedriften trenger på nett, fra én leverandør.",
+      "Nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, annonsering, drift og kundeportal. Alt bedriften trenger på nett, fra én leverandør.",
   },
   about: {
     title: "Om oss — kundene forteller",
