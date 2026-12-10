@@ -1,0 +1,76 @@
+/* ---------- compact hero mockups (feat/hero-kompakt, components/home/hero.tsx, /?hero=a|b|c|d) ----------
+   All four keep the three photographs (HeroRull) and the headline, and end well inside the first screen so the client
+   logos and the start of the next section show before any scrolling. Remove the variants that are not picked. */
+
+.ka.calm .hk{position:relative}
+/* the calm hero rule splits .hero .wrap into two columns (a-klar-calm.css); these heroes lay out their own */
+.ka.calm .hk .wrap{grid-template-columns:minmax(0,1fr)}
+.ka.calm .hk-a .wrap{display:block}
+.ka.calm .hk h1{font-size:clamp(38px,9.6vw,52px)}
+@media (min-width:1080px){.ka.calm .hk h1{font-size:clamp(52px,4.7vw,70px)}}
+.ka.calm .hk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 48px}
+@media (max-width:760px){.ka.calm .hk-row{grid-template-columns:1fr}}
+
+/* A «Ramme»: a framed window of photographs on the paper; the words sit inside its lower edge */
+.ka.calm .hk-a{padding-block:clamp(12px,2svh,24px) 0}
+.ka.calm .hk-frame{position:relative;height:clamp(440px,58svh,600px);border-radius:var(--r-card);overflow:clip;background:#0b120e}
+.ka.calm .hk-a .hfr-scrim{background:linear-gradient(180deg,rgba(8,12,10,.18) 0%,rgba(8,12,10,0) 30%,rgba(8,12,10,.66) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
+.ka.calm .hk-in{position:absolute;inset:0;z-index:5;display:grid;align-content:end;gap:22px;padding:clamp(24px,4vw,56px)}
+.ka.calm .hk-a h1{max-width:14em;color:#FAF8F4}
+.ka.calm .hk-a .hf-lede{max-width:46ch;color:rgba(250,248,244,.92)}
+.ka.calm .hk-a .btn{--cone-light:#fff;--cone:#fff;--cone-deep:#DCE7DE;--cone-ink:var(--forest)}
+@media (max-width:760px){
+  .ka.calm .hk-frame{height:clamp(440px,64svh,540px)}
+  .ka.calm .hk-a h1{font-size:clamp(32px,8.6vw,40px)}
+  .ka.calm .hk-in{padding:24px 20px}
+}
+
+/* B «Panorama»: the words on the paper in green, the photographs as one wide band under them, edge to edge */
+.ka.calm .hk .hk-b-top{display:grid;gap:26px;padding-block:clamp(28px,5svh,56px) 0}
+.ka.calm .hk-b h1{max-width:14em}
+.ka.calm .hk-b .hf-lede{max-width:46ch}
+.ka.calm .hk-band{position:relative;height:clamp(220px,33svh,360px);margin-top:clamp(28px,4svh,44px);overflow:clip;background:#0b120e}
+.ka.calm .hk-band .hfr-scrim{display:none}
+@media (max-width:760px){.ka.calm .hk-band{height:clamp(200px,28svh,260px)}}
+
+/* C «Kundene i bildet»: today's hero, shorter, with the client logos sliding along the foot of the photographs */
+.ka.calm .hk-c{min-height:clamp(560px,calc(100svh - 72px - 88px),840px);background:#0b120e}
+.ka.calm .hk-c .hf-head{padding-block:clamp(40px,8svh,96px) 168px}
+.ka.calm .hk-c .hfr-scrim{background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.24) 40%,rgba(8,12,10,.1) 58%,rgba(8,12,10,.72) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
+.ka.calm .hk-c-logos{position:absolute;inset:auto 0 0;z-index:5}
+.ka.calm .tk-lys{padding-block:12px 20px}
+.ka.calm .tk-lys .tk-t{color:#FAF8F4;opacity:.86}
+.ka.calm .tk-lys :is(.tk-rahma,.tk-iqra,.tk-brobekk) img{filter:brightness(0) invert(1)}
+.ka.calm .tk-lys .tk-mk img{filter:grayscale(1) invert(1) contrast(1.6);mix-blend-mode:screen}
+
+/* D «Skyv»: 80 % of today's height, the words and both buttons centred. The hero stands still (sticky) while the rest
+   of the page (.hk-over) slides up over it with a rounded edge; as it is covered it sinks back and darkens. */
+.ka.calm .hk-d{position:sticky;top:0;z-index:0;min-height:calc(clamp(600px,calc(100svh - 72px),940px) * .8);background:#0b120e}
+.ka.calm .hk-d .hfr-scrim{background:rgba(8,12,10,.34)} /* flat neutral scrim: the words sit in the middle */
+.ka.calm .hk-dim{position:absolute;inset:0;z-index:1;background:#0b120e;opacity:0;pointer-events:none}
+.ka.calm .hk .hk-d-in{position:relative;z-index:2;display:grid;justify-items:center;align-content:center;gap:24px;text-align:center;padding-block:56px 72px}
+.ka.calm .hk-d h1{max-width:14em}
+.ka.calm .hk-d .hf-lede{max-width:46ch;text-align:center}
+.ka.calm .hk-d .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.ka.calm .hk-d .btn.book{--cone-light:#fff;--cone:#fff;--cone-deep:#DCE7DE;--cone-ink:var(--forest)}
+.ka.calm .hk-d .btn.hk-sek{--cone-light:#1F7049;--cone:#0B5232;--cone-deep:#033E21;--cone-ink:#fff;background:var(--forest);color:#fff}
+.ka.calm .hk-d .btn.hk-sek::after{display:none}
+@media (hover:hover) and (pointer:fine){.ka.calm .hk-d .btn.hk-sek:hover{background:var(--pine)}}
+.ka.calm .hk-over{position:relative;z-index:1;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--bg)}
+.ka.calm .hk-over > .tk:first-child{padding-top:36px}
+@media (max-width:760px){
+  .ka.calm .hk-d .actions{display:grid;width:100%;max-width:420px}
+  .ka.calm .hk-d .btn{width:100%;justify-content:center}
+  .ka.calm .hk-over{margin-top:-20px;border-radius:20px 20px 0 0}
+}
+@supports (animation-timeline:scroll()){
+  .ka.calm .hk-d .hfr-pics{animation:hk-sink linear both;animation-timeline:scroll(root);animation-range:0 85svh}
+  .ka.calm .hk-d .hk-dim{animation:hk-dim linear both;animation-timeline:scroll(root);animation-range:0 85svh}
+  .ka.calm .hk-d .hk-d-in{animation:hk-lift linear both;animation-timeline:scroll(root);animation-range:0 60svh}
+}
+@keyframes hk-sink{to{transform:scale(1.06)}}
+@keyframes hk-dim{to{opacity:.55}}
+@keyframes hk-lift{to{transform:translateY(-48px);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .ka.calm .hk-d :is(.hfr-pics,.hk-dim,.hk-d-in){animation:none}
+}

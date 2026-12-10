@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/vilkar",
 });
 
-const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
+const SECTIONS: { num: string; id?: string; heading: string; body: React.ReactNode }[] = [
   {
     num: "01",
     heading: "Generelt",
@@ -201,6 +201,21 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
       </>
     ),
   },
+  {
+    num: "13",
+    id: "bilder",
+    heading: "Bilder",
+    body: (
+      <p>
+        Naturbildene på forsiden er KI-redigert fra foto av{" "}
+        <a href="https://commons.wikimedia.org/wiki/File:Lofoten_-_Norway.jpg" rel="noopener">Bouke ten Cate</a> (
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.no" rel="license noopener">CC BY 4.0</a>),{" "}
+        <a href="https://commons.wikimedia.org/wiki/File:Norway_-_Fjord_light_(37810185651).jpg" rel="noopener">Thatcher Clay</a> (
+        <a href="https://creativecommons.org/licenses/by/2.0/deed.no" rel="license noopener">CC BY 2.0</a>) og{" "}
+        <a href="https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash).jpg" rel="noopener">Johannes Groll</a>, via Wikimedia Commons.
+      </p>
+    ),
+  },
 ];
 
 export default function VilkarPage() {
@@ -224,7 +239,7 @@ export default function VilkarPage() {
       <div className="wrap">
         <div className="prose terms">
           {SECTIONS.map((s) => (
-            <section key={s.num}>
+            <section key={s.num} id={s.id}>
               <h2>
                 <span className="n" aria-hidden="true">
                   {s.num}

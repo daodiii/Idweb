@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { SEO } from "@/lib/content/seo";
 import { bricolage, figtree, inter, youngSerif } from "@/lib/home/fonts";
-import { Hero } from "@/components/home/hero";
+import { Hero, type HeroVariant } from "@/components/home/hero";
 import { LogoTicker } from "@/components/home/logo-ticker";
 import { WorkSection } from "@/components/home/work-section";
 import { ServicesSection } from "@/components/home/services-section";
@@ -17,6 +17,7 @@ import "@/styles/a-klar.css";
 import "@/styles/a-klar-tjenester.css";
 import "@/styles/a-klar-calm.css";
 import "@/styles/a-klar-hero.css";
+import "@/styles/a-klar-hero-kompakt.css";
 
 export const metadata: Metadata = pageMetadata({ title: SEO.home.title, description: SEO.home.description, path: "/" });
 
@@ -28,20 +29,25 @@ export const metadata: Metadata = pageMetadata({ title: SEO.home.title, descript
  * Its face is Schibsted Grotesk (--font-brand, set on <body>). The client faces (Bricolage, Figtree, Young Serif, Inter)
  * belong to the example clients in the services section and the ticker.
  */
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
+  // MOCKUP SWITCH (feat/hero-kompakt): remove with the variants that are not picked
+  const h = (await searchParams).hero;
+  const variant: HeroVariant = h === "a" || h === "b" || h === "c" || h === "d" ? h : "dagens";
   return (
     <div className={`ka calm ${bricolage.variable} ${figtree.variable} ${youngSerif.variable} ${inter.variable}`}>
       <MarkerReveal />
       <ButtonGlow />
-      <Hero />
-      <LogoTicker />
-      <WorkSection />
-      <ServicesSection />
-      {/* the clients' words follow the services, so the examples are answered by real clients before the Bjørvika image */}
-      <Testimonials />
-      <Moment />
-      <DemoSection id="prosess" html={FLYT_HTML} warm />
-      <QuoteSection />
+      <Hero variant={variant} />
+      <div className={variant === "d" ? "hk-over" : "hk-rest"}>
+        {variant !== "c" && <LogoTicker />}
+        <WorkSection />
+        <ServicesSection />
+        {/* the clients' words follow the services, so the examples are answered by real clients before the Bjørvika image */}
+        <Testimonials />
+        <Moment />
+        <DemoSection id="prosess" html={FLYT_HTML} warm />
+        <QuoteSection />
+      </div>
     </div>
   );
 }
