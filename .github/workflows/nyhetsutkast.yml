@@ -1,0 +1,83 @@
+# Writes a news article draft on Monday, Wednesday and Friday morning and opens it as a pull request.
+# Merging the pull request publishes the article; closing it throws the draft away.
+# Needs the repository secret ANTHROPIC_API_KEY, and "Allow GitHub Actions to create and approve
+# pull requests" switched on under Settings > Actions > General.
+name: Nyhetsutkast
+
+on:
+  schedule:
+    - cron: "0 5 * * 1,3,5" # 06:00 Oslo in winter, 07:00 in summer
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: nyhetsutkast
+  cancel-in-progress: false
+
+jobs:
+  utkast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip when two drafts are already waiting
+        id: queue
+        run: |
+          gh label create nyhetsutkast --color 0E8A16 --description "Automatisk artikkelutkast" 2>/dev/null || true
+          open=$(gh pr list --label nyhetsutkast --state open --json number --jq 'length')
+          echo "Open drafts: $open"
+          if [ "$open" -ge 2 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: List sources used by earlier drafts
+        if: steps.queue.outputs.skip == 'false'
+        run: |
+          gh pr list --label nyhetsutkast --state all --limit 500 --json body --jq '.[].body' \
+            | grep -o 'nyhetskilde: [^ ]*' | cut -d' ' -f2 > "$RUNNER_TEMP/brukte-kilder.txt" || true
+          gh pr list --label nyhetsutkast --state all --limit 500 --json title --jq '.[].title' > "$RUNNER_TEMP/brukte-titler.txt"
+          wc -l < "$RUNNER_TEMP/brukte-kilder.txt"
+
+      - uses: actions/setup-node@v4
+        if: steps.queue.outputs.skip == 'false'
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        if: steps.queue.outputs.skip == 'false'
+        run: npm ci
+
+      - name: Write the draft
+        id: draft
+        if: steps.queue.outputs.skip == 'false'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/nyheter/lag-utkast.mjs --exclude-file "$RUNNER_TEMP/brukte-kilder.txt" --previous-titles "$RUNNER_TEMP/brukte-titler.txt" --pr-body "$RUNNER_TEMP/pr-body.md"
+
+      - name: Check that the site still builds
+        if: steps.draft.outputs.slug != ''
+        run: npm run build
+
+      - name: Open the pull request
+        if: steps.draft.outputs.slug != ''
+        env:
+          SLUG: ${{ steps.draft.outputs.slug }}
+          TITLE: ${{ steps.draft.outputs.title }}
+        run: |
+          branch="nyheter/$SLUG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add "src/lib/content/blog/nyheter/$SLUG.json"
+          git commit -m "Nyhetsutkast: $TITLE"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Utkast: $TITLE" \
+            --body-file "$RUNNER_TEMP/pr-body.md" \
+            --label nyhetsutkast \
+            --assignee "${{ github.repository_owner }}"

@@ -17,7 +17,7 @@ export function PostCard({ post, lead }: PostCardProps) {
     <Link href={`/blogg/${post.slug}`} className={`post${lead ? " lead" : ""}`}>
       <span className="shot">
         <Image
-          src={coverFor(post.slug, lead ? 1600 : 800)}
+          src={coverFor(post.slug, lead ? 1600 : 800, post.coverPhoto)}
           alt=""
           fill
           sizes={lead ? "(max-width: 900px) 100vw, 680px" : "(max-width: 560px) 104px, (max-width: 900px) 50vw, 370px"}

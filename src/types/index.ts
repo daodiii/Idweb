@@ -10,6 +10,16 @@ export interface BlogPost {
   readingTime: string;
   category: string;
   sections: BlogSection[];
+  /** Unsplash photo id; overrides the slug lookup in covers.ts. Used by generated news posts. */
+  coverPhoto?: string;
+  /** Articles the post is based on, listed under the text as «Kilder». */
+  sources?: BlogSource[];
+}
+
+export interface BlogSource {
+  title: string;
+  url: string;
+  publisher: string;
 }
 
 export interface BlogSection {
