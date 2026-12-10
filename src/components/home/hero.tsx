@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Marker } from "@/components/home/marker";
 import { HeroRull } from "@/components/home/hero-rull";
 
-const LEDE = "Nettside, timebestilling, nettbutikk, AI‑chatbot, synlighet i Google og ChatGPT, annonsering, kundeportal og drift. Alt på ett sted.";
+const LEDE = "Nettsider, systemer og markedsføring for norske bedrifter.";
 
 /**
  * Hero: the promise, one line naming what we build, one button, and Norwegian nature behind it. The photographs fill

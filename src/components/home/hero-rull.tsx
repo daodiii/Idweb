@@ -10,7 +10,7 @@ const BILDER = [
 ] as const;
 
 /** How long each photograph stands before the next comes in (ms). */
-export const HOLD = 5500;
+export const HOLD = 4000;
 
 /**
  * The hero's photographs: one fills the hero, and every HOLD ms the next rises in over it from below like a blind
