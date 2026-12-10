@@ -16,7 +16,7 @@ const CRUMBS = [
 
 const CONTACT_ROWS = [
   { label: "Telefon", value: "+47 984 06 164", href: "tel:+4798406164", meta: "Hverdager 08–17" },
-  { label: "E-post", value: "hei@nidus.no", href: "mailto:hei@nidus.no", meta: "Svar innen 24 timer" },
+  { label: "E-post", value: "hei@ilyassolutions.no", href: "mailto:hei@ilyassolutions.no", meta: "Svar innen 24 timer" },
   { label: "Åpningstider", value: "Mandag – fredag", href: null, meta: "08:00 – 17:00" },
 ] as const;
 

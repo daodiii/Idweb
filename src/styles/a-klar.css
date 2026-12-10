@@ -4,12 +4,12 @@
 
 /* ---------- A · Klar: tokens and page furniture ---------- */
 .ka{
-  /* the green Nidus brand (docs/specs/green-brand.md): four greens from the logo, Paper and Ink as neutrals */
+  /* the green Ilyas Solutions brand (docs/specs/green-brand.md): four greens from the logo, Paper and Ink as neutrals */
   --forest:#033E21;
   --pine:#0B5232;
   --signal-green:#2D6A49;
   --lime:#7FA88C;
-  /* Booking and next-step buttons (spec decisions 8 and 9). Nidus kit, 2026-12-06: copper lives only in the logo, so
+  /* Booking and next-step buttons (spec decisions 8 and 9). Ilyas Solutions kit, 2026-12-06: copper lives only in the logo, so
      these are green with white text, lit where the pointer is. The Pine cone values were #ECC79A / #D19A62 / #A8723F
      with Ink text: restore those four lines to bring the copper buttons back. */
   --cone-light:#1F7049;
@@ -92,7 +92,8 @@
 .ka .top{position:relative;z-index:10;border-bottom:1px solid var(--line);background:var(--bg)}
 .ka .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .ka .logo{display:flex;align-items:center;gap:10px}
-.ka .logo-lockup{display:block;flex:none;height:42px;width:auto}
+.ka .wordmark{display:block;flex:none;font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1;white-space:nowrap;color:var(--forest)}
+.ka .wordmark-dark{color:#fff}
 .ka .navlinks{display:flex;gap:28px;font-size:15px;color:var(--ink)}
 .ka .hasmenu{position:relative}
 .ka .hasmenu>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
@@ -113,7 +114,7 @@
 .ka .menubtn:active{transform:scale(.95)}
 .ka .menubtn:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
 @media (max-width:820px){.ka .top-end > .btn{display:none}}
-@media (max-width:600px){.ka .top .wrap{height:64px;gap:12px}.ka .logo-lockup{height:36px}.ka .top-end .btn{white-space:nowrap}.ka [id]{scroll-margin-top:80px}}
+@media (max-width:600px){.ka .top .wrap{height:64px;gap:12px}.ka .wordmark{font-size:21px}.ka .top-end .btn{white-space:nowrap}.ka [id]{scroll-margin-top:80px}}
 
 /* hero copy */
 .ka .hero{padding-block:44px 64px;overflow-x:clip}
@@ -362,7 +363,7 @@
 .ka .g-foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
 .ka .g-foot > div{display:flex;flex-direction:column;gap:10px;font-size:14px}
 .ka .g-foot .brand{display:flex;align-items:center;gap:10px}
-.ka .g-foot .brand .logo-lockup{height:46px}
+.ka .g-foot .brand .wordmark{font-size:28px}
 .ka .g-foot p{color:var(--soft);max-width:32ch}
 @media (hover:hover) and (pointer:fine){.ka .g-foot a:hover{color:#DCE7DE}}
 .ka .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint);border-top:1px solid var(--line);padding-top:24px}

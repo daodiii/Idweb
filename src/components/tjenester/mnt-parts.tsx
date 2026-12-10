@@ -21,14 +21,14 @@ export function NightLog({ kind = "update", title = "Driftslogg" }: { kind?: Nig
   );
 }
 
-/** A little message thread with Nidus. */
+/** A little message thread with Ilyas Solutions. */
 export function Thread({ messages }: { messages: readonly { from: "bot" | "me"; text: string }[] }) {
   return (
-    <div className="ch-win mn-thread" role="log" aria-label="Meldinger med Nidus">
+    <div className="ch-win mn-thread" role="log" aria-label="Meldinger med Ilyas Solutions">
       <div className="ch-head">
         <span className="ch-ava" aria-hidden="true">ID</span>
         <span>
-          <b>Nidus</b>
+          <b>Ilyas Solutions</b>
           <small>Meldinger</small>
         </span>
       </div>

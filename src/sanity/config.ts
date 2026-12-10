@@ -7,7 +7,7 @@ import { schemaTypes } from "@/sanity/schemas";
 
 export default defineConfig({
   name: "idweb-studio",
-  title: "Nidus Studio",
+  title: "Ilyas Solutions Studio",
 
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "v3dl2k9r",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",

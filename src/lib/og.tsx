@@ -24,11 +24,6 @@ const fonts = (async () => {
   ];
 })();
 
-/** The Nidus lockup (woven N and NIDUS) from the brand kit (nidus-brand-v2), as a data URI Satori can draw. */
-const logo = readFile(path.join(process.cwd(), "src/lib/og-logo.svg")).then(
-  (svg) => `data:image/svg+xml;base64,${svg.toString("base64")}`,
-);
-
 /**
  * The link preview for every page (1200×630), in the green brand: white card, Forest headline, Pine kicker,
  * a pale green corner and the Pine booking pill. Satori only lays out flex boxes, so every element with more than one
@@ -65,8 +60,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- Satori draws plain img elements only */}
-          <img src={await logo} alt="" width={204} height={64} />
+          <span style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1, color: "#033E21" }}>Ilyas Solutions</span>
           <span style={{ marginLeft: 14, fontSize: 20, fontWeight: 600, letterSpacing: 2, color: "#56665C" }}>WEBBYRÅ OG SYSTEMUTVIKLER</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
@@ -87,7 +81,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           >
             Book en gratis prat
           </span>
-          <span style={{ fontSize: 24, fontWeight: 600, color: "#56665C" }}>nidus.no · Oslo</span>
+          <span style={{ fontSize: 24, fontWeight: 600, color: "#56665C" }}>ilyassolutions.no · Oslo</span>
         </div>
       </div>
     ),

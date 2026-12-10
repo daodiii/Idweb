@@ -1,8 +1,8 @@
-# Nidus (tidligere IDweb)
+# Ilyas Solutions (tidligere IDweb og Nidus)
 
-> Nidus er et webbyrå i Oslo som lager skreddersydde nettsider og systemer for norske bedrifter: nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, drift og kundeportal. Fast pris avtalt før vi starter, ingen bindingstid.
+> Ilyas Solutions er et webbyrå i Oslo som lager skreddersydde nettsider og systemer for norske bedrifter: nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, drift og kundeportal. Fast pris avtalt før vi starter, ingen bindingstid.
 
-- Kontakt: hei@nidus.no, +47 984 06 164 (man–fre 08–17)
+- Kontakt: hei@ilyassolutions.no, +47 984 06 164 (man–fre 08–17)
 - Sted: Oslo. Vi har ikke kontor for besøk, og jobber med bedrifter i hele Norge.
 - Drives av: Ilyas Solutions, eier Daod Ilyas
 - Org.nr: 837 228 972
@@ -10,23 +10,23 @@
 
 ## Tjenester
 
-- [Skreddersydd nettside](https://www.nidus.no/tjenester/nettside): design og kode fra bunnen av, rask på mobil
-- [Timebestilling](https://www.nidus.no/tjenester/timebestilling): kundene bestiller time selv, med bekreftelse og påminnelse
-- [Nettbutikk](https://www.nidus.no/tjenester/nettbutikk): betaling og frakt i én flyt
-- [AI-chatbot](https://www.nidus.no/tjenester/ai-chatbot): svarer på spørsmål og tar imot henvendelser
-- [SEO og AI-synlighet](https://www.nidus.no/tjenester/seo): strukturerte data og innhold for Google, kart og AI-søk
-- [Drift og vedlikehold](https://www.nidus.no/tjenester/vedlikehold): oppdateringer, sikkerhetskopier og endringer
-- [Kundeportal](https://www.nidus.no/tjenester/kundeportal): innlogging for kunder og ansatte
-- [Webbyrå i Oslo](https://www.nidus.no/webbyra-oslo)
+- [Skreddersydd nettside](https://www.ilyassolutions.no/tjenester/nettside): design og kode fra bunnen av, rask på mobil
+- [Timebestilling](https://www.ilyassolutions.no/tjenester/timebestilling): kundene bestiller time selv, med bekreftelse og påminnelse
+- [Nettbutikk](https://www.ilyassolutions.no/tjenester/nettbutikk): betaling og frakt i én flyt
+- [AI-chatbot](https://www.ilyassolutions.no/tjenester/ai-chatbot): svarer på spørsmål og tar imot henvendelser
+- [SEO og AI-synlighet](https://www.ilyassolutions.no/tjenester/seo): strukturerte data og innhold for Google, kart og AI-søk
+- [Drift og vedlikehold](https://www.ilyassolutions.no/tjenester/vedlikehold): oppdateringer, sikkerhetskopier og endringer
+- [Kundeportal](https://www.ilyassolutions.no/tjenester/kundeportal): innlogging for kunder og ansatte
+- [Webbyrå i Oslo](https://www.ilyassolutions.no/webbyra-oslo)
 
 ## Kundecaser
 
-- [MK Auto](https://www.nidus.no/referanser/mk-auto)
-- [Kongsvinger Tannhelse](https://www.nidus.no/referanser/kongsvinger-tannhelse)
+- [MK Auto](https://www.ilyassolutions.no/referanser/mk-auto)
+- [Kongsvinger Tannhelse](https://www.ilyassolutions.no/referanser/kongsvinger-tannhelse)
 
 ## Mer
 
-- [Om oss](https://www.nidus.no/om-oss)
-- [Spørsmål og svar](https://www.nidus.no/faq)
-- [Artikler](https://www.nidus.no/blogg)
-- [Kontakt](https://www.nidus.no/kontakt)
+- [Om oss](https://www.ilyassolutions.no/om-oss)
+- [Spørsmål og svar](https://www.ilyassolutions.no/faq)
+- [Artikler](https://www.ilyassolutions.no/blogg)
+- [Kontakt](https://www.ilyassolutions.no/kontakt)

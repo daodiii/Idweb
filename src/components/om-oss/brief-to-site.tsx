@@ -16,7 +16,7 @@ export function BriefToSite() {
           Vi trenger en ny nettside, men vet ikke helt hvor vi skal begynne.
         </p>
         <p className="om-b2s-msg out">
-          <span className="who">Nidus</span>
+          <span className="who">Ilyas Solutions</span>
           Da tar vi en prat. Vi stiller spørsmålene.
         </p>
         <div className="om-b2s-win" aria-hidden="true">
