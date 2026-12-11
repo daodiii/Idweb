@@ -1,8 +1,8 @@
 /* ---------- homepage hero (components/home/hero.tsx), «Skyv» ----------
-   The three photographs (HeroRull) with the words and two buttons centred, about 80 % of a screen tall, and the client
-   logos sliding along the foot of the photographs in white. The hero stands still (sticky) while the rest of the page
+   The painted fjord (HeroTegnet) with the words and two buttons centred, about 80 % of a screen tall, and the client
+   logos sliding along the foot of the picture in white. The hero stands still (sticky) while the rest of the page
    (.hk-over in page.tsx) slides up over it with a rounded edge; as it is covered it zooms in slightly and darkens.
-   Builds on a-klar-hero.css (.hf, .hf-over, .hfr-*). */
+   Builds on a-klar-hero.css (.hf, .hf-over, .hfr-pics, .hfr-scrim). */
 
 /* .hero.hk-d: four classes, to beat .ka.calm .hero.hf{position:relative} in a-klar-hero.css */
 .ka.calm .hero.hk-d{position:sticky;top:0;z-index:0;min-height:calc(clamp(600px,calc(100svh - 72px),940px) * .8);background:#0b120e}

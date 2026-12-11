@@ -24,27 +24,7 @@
   .ka.calm .hf-over h1{font-size:clamp(56px,5.5vw,88px)}
 }
 
-/* the photographs: one at a time fills the hero; every HOLD ms (HeroRull) the next rises in over it from below like a
-   blind, and the page scrolls normally. .on is the photograph coming in / standing, .forrige the one it covers.
-   Reduced motion: no change by itself (JS) and no motion. */
-.ka.calm .hf-rull{background:#0b120e}
-.ka.calm .hfr-pics{position:absolute;inset:0;z-index:0;isolation:isolate;--ease:cubic-bezier(.7,0,.2,1);--inn:1.5s}
-.ka.calm .hfr-pic{position:absolute;inset:0;overflow:hidden;visibility:hidden;z-index:0}
-.ka.calm .hfr-pic.forrige{visibility:visible;z-index:1}
-.ka.calm .hfr-pic.on{visibility:visible;z-index:2;animation:var(--inn) var(--ease) both}
-.ka.calm .hfr-pic.on .hfr-in{animation:var(--inn) var(--ease) both}
-.ka.calm .hfr-pic.on.forste,.ka.calm .hfr-pic.on.forste .hfr-in{animation:none}
-.ka.calm .hfr-pic.on.forste img{animation:hf-settle 2.6s var(--out) both}
-.ka.calm .hfr-in{position:absolute;inset:0}
-.ka.calm .hfr-in img{object-fit:cover}
+/* the hero's picture layer (HeroTegnet stacks its three lights in .hfr-pics) and the scrim that keeps the words readable */
+.ka.calm .hfr-pics{position:absolute;inset:0;z-index:0;isolation:isolate}
 .ka.calm .hfr-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.26) 44%,rgba(8,12,10,0) 62%,rgba(8,12,10,.5) 100%)} /* taste-skill-ignore: neutral scrim under text on the photographs */
-.ka.calm .hf-rull .hf-head{align-content:start;padding-block:clamp(48px,11svh,128px) 64px}
-.ka.calm .hfr-pic.on{animation-name:hfr-rull}
-.ka.calm .hfr-pic.on .hfr-in{animation-name:hfr-rull-in}
-@keyframes hfr-rull{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes hfr-rull-in{from{transform:translateY(14%)}to{transform:none}}
-
-@media (prefers-reduced-motion:reduce){
-  .ka.calm .hfr-pic.on,.ka.calm .hfr-pic.on .hfr-in{animation:none}
-}
+  background:linear-gradient(180deg,rgba(8,12,10,.58) 0%,rgba(8,12,10,.26) 44%,rgba(8,12,10,0) 62%,rgba(8,12,10,.5) 100%)} /* taste-skill-ignore: neutral scrim under text on the picture */
