@@ -1,0 +1,77 @@
+/*
+ * /tjenester, calm version: the same recipe as the nettside page. A cool tinted page, one rounded painted panel (the day fjord),
+ * a narrow intro, then the eight services as quiet link cards, each with one small piece of the service cut by the card's
+ * bottom edge. Scoped under .pg-tjenester (inside .ka.calm.sp).
+ */
+.ka .pg-tjenester{--ink:#132646;--tc-bg:#F3F5F9;--tc-sh:0 1px 2px rgba(19,38,70,.06),0 24px 48px -28px rgba(19,38,70,.28);--tc-gap:clamp(96px,10vw,150px);background:var(--tc-bg)}
+.ka .pg-tjenester h2{margin:0;font-size:clamp(32px,3.6vw,50px);font-weight:500;letter-spacing:-.035em;line-height:1.08;color:var(--ink);text-wrap:balance}
+.ka .pg-tjenester p{color:var(--ink)}
+
+/* hero: crumbs, then one rounded painted panel with the headline */
+.ka .pg-tjenester .tc-hero{padding:clamp(20px,3vw,40px) 0 0}
+.ka .pg-tjenester .tc-crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none;font-size:16px;color:var(--ink)}
+.ka .pg-tjenester .tc-panel{position:relative;display:grid;place-items:center;margin:clamp(20px,2.4vw,32px) clamp(12px,2vw,30px) 0;min-height:clamp(420px,40vw,600px);border-radius:clamp(20px,2vw,28px);overflow:hidden;isolation:isolate}
+.ka .pg-tjenester .tc-panel picture,.ka .pg-tjenester .tc-panel img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.ka .pg-tjenester .tc-panel img{object-fit:cover;object-position:50% 58%}
+.ka .pg-tjenester .tc-panel::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(10,22,44,.66),rgba(10,22,44,.34) 70%,rgba(10,22,44,.16))}
+.ka .pg-tjenester .tc-panel-text{display:grid;justify-items:center;gap:18px;padding:56px 24px;text-align:center}
+.ka .pg-tjenester .tc-panel h1{margin:0;max-width:16ch;font-size:clamp(38px,4.6vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1.02;color:#fff;text-wrap:balance}
+.ka .pg-tjenester .tc-panel p{margin:0 0 10px;max-width:34ch;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:#fff;text-wrap:balance}
+.ka .pg-tjenester .btn.book{background:#FFC933;background-image:none;color:var(--ink)}
+
+/* intro: one narrow column */
+.ka .pg-tjenester .tc-intro{padding:var(--tc-gap) 0 clamp(56px,6vw,88px)}
+.ka .pg-tjenester .tc-intro-in{max-width:720px;margin-inline:auto}
+.ka .pg-tjenester .tc-intro p{margin:24px 0 0;font-size:clamp(17px,1.35vw,19px);line-height:1.65}
+
+/* the eight cards: the website wide, then rows of three */
+.ka .pg-tjenester .tc-cards{padding-bottom:var(--tc-gap)}
+.ka .pg-tjenester .tc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);margin:0;padding:0;list-style:none}
+.ka .pg-tjenester .tc-card{grid-column:span 2}
+.ka .pg-tjenester .tc-nettside{grid-column:span 4}
+.ka .pg-tjenester .tc-card > a{position:relative;display:flex;flex-direction:column;height:100%;min-height:440px;padding:clamp(26px,2.6vw,40px) clamp(24px,2.6vw,40px) 0;border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--tc-sh);transition:transform 260ms var(--out),box-shadow 260ms var(--out)}
+.ka .pg-tjenester .tc-card > a:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(19,38,70,.06),0 30px 56px -28px rgba(19,38,70,.36)}
+.ka .pg-tjenester .tc-card > a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.ka .pg-tjenester .tc-white > a{background:#fff;color:var(--ink)}
+.ka .pg-tjenester .tc-blue > a{background:#86C8F7;color:var(--ink)}
+.ka .pg-tjenester .tc-navy > a{background:var(--ink);color:#fff}
+.ka .pg-tjenester .tc-wine > a{background:#7E1D3C;color:#fff}
+.ka .pg-tjenester .tc-text{display:grid;gap:10px;padding-right:52px}
+.ka .pg-tjenester .tc-text b{font-size:clamp(24px,2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.ka .pg-tjenester .tc-text > span{max-width:34ch;font-size:16px;line-height:1.5}
+.ka .pg-tjenester .tc-go{position:absolute;top:clamp(26px,2.6vw,40px);right:clamp(24px,2.6vw,40px);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F3F5F9;color:var(--ink);transition:transform 260ms var(--out)}
+.ka .pg-tjenester :is(.tc-navy,.tc-wine,.tc-blue) .tc-go{background:#fff}
+.ka .pg-tjenester .tc-card > a:hover .tc-go{transform:translateX(3px)}
+.ka .pg-tjenester .tc-go svg{width:18px;height:18px}
+
+/* the piece of the service: starts low in the card and runs off the bottom edge */
+.ka .pg-tjenester .tc-art{display:flex;justify-content:center;height:230px;margin-top:auto;padding-top:32px;overflow:hidden;pointer-events:none;box-sizing:content-box}
+.ka .pg-tjenester .tx-art{width:min(360px,100%);align-self:flex-start;filter:drop-shadow(0 18px 26px rgba(19,38,70,.18))}
+.ka .pg-tjenester .tx-art > *{margin:0 auto}
+.ka .pg-tjenester .tx-entries{display:grid;gap:10px}
+
+/* the wide website card: a real client site in a browser frame */
+.ka .pg-tjenester .tc-nettside .tc-art{height:260px}
+.ka .pg-tjenester .tx-art-nettside{width:min(640px,100%);filter:none}
+.ka .pg-tjenester .tc-browser{display:block;padding:12px 12px 0;border-radius:14px 14px 0 0;background:#0B1424;box-shadow:0 30px 50px -24px rgba(0,0,0,.55)}
+.ka .pg-tjenester .tc-dots{display:flex;gap:6px;margin-bottom:10px}
+.ka .pg-tjenester .tc-dots i{width:9px;height:9px;border-radius:50%;background:#2A3A55}
+.ka .pg-tjenester .tc-shot{position:relative;display:block;aspect-ratio:16 / 9;border-radius:6px 6px 0 0;overflow:hidden;background:#fff}
+.ka .pg-tjenester .tc-shot img{object-fit:cover;object-position:0 0}
+
+@media (max-width:1100px){
+  .ka .pg-tjenester .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ka .pg-tjenester .tc-card{grid-column:span 1}
+  .ka .pg-tjenester .tc-nettside{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .ka .pg-tjenester .tc-grid{grid-template-columns:1fr}
+  .ka .pg-tjenester .tc-card > a{min-height:0}
+  .ka .pg-tjenester .tc-art{height:210px}
+  .ka .pg-tjenester .tc-nettside .tc-art{height:190px}
+  .ka .pg-tjenester .tc-panel{min-height:480px}
+  .ka .pg-tjenester .tc-panel h1{font-size:clamp(34px,9.6vw,42px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ka .pg-tjenester .tc-card > a,.ka .pg-tjenester .tc-go{transition:none}
+}
