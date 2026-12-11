@@ -11,7 +11,7 @@
   --vh-grey:#EEF1F6;
   --vh-ink-soft:rgba(255,255,255,.74);
   --vh-lift:0 2px 4px rgba(0,0,0,.18),0 50px 90px -40px rgba(0,0,0,.7);
-  --vh-display:clamp(32px,3.3vw,48px);
+  --vh-display:var(--vh-h2);
   --vh-h2:clamp(28px,2.9vw,44px);
   --vh-lead:clamp(18px,1.45vw,21px);
   background:var(--vh-navy);
@@ -130,7 +130,7 @@
   .ka.calm.sp .pg-vh .vhs-faq-head{position:static}
 }
 @media (max-width:720px){
-  .ka.calm.sp .pg-vh{--vh-display:clamp(24px,7.9vw,52px);--vh-h2:clamp(30px,8.4vw,42px)}
+  .ka.calm.sp .pg-vh{--vh-display:clamp(24px,7.9vw,40px);--vh-h2:clamp(30px,8.4vw,42px)}
   .ka.calm.sp .pg-vh .vhs-nights{grid-template-columns:minmax(0,1fr);gap:56px}
   .ka.calm.sp .pg-vh .vhs-nights h3{margin-top:22px}
   .ka.calm.sp .pg-vh .vhs-nights li:nth-child(even){margin-top:0}

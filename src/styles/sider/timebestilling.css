@@ -11,7 +11,7 @@
   --tb-green:#3DBE78;
   --tb-grey:#EEF1F6;
   --tb-lift:0 1px 2px rgba(19,38,70,.08),0 30px 60px -34px rgba(19,38,70,.45);
-  --tb-display:clamp(36px,3.9vw,58px);
+  --tb-display:var(--tb-h2);
   --tb-h2:clamp(28px,2.9vw,44px);
   --tb-lead:clamp(18px,1.45vw,21px);
   color:var(--ink);
@@ -184,7 +184,7 @@
 
 /* ---------- phone: the day runs down the screen ---------- */
 @media (max-width:720px){
-  .ka.calm.sp .pg-tb{--tb-display:clamp(36px,10.4vw,48px);--tb-h2:clamp(28px,8vw,36px)}
+  .ka.calm.sp .pg-tb{--tb-display:var(--tb-h2);--tb-h2:clamp(28px,8vw,36px)}
   .ka.calm.sp .pg-tb .tbs-hero-row{grid-template-columns:minmax(0,1fr);gap:24px}
   .ka.calm.sp .pg-tb .tbs-hero-foot{flex-direction:column;align-items:flex-start;gap:28px}
   .ka.calm.sp .pg-tb .tbs-rib-stage{padding:0;display:grid;grid-template-columns:72px minmax(0,1fr);height:640px}

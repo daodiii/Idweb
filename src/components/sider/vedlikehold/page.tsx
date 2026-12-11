@@ -1,5 +1,4 @@
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
-import { Marker } from "@/components/home/marker";
 import { QuoteSection } from "@/components/home/quote-section";
 import { ReadMore } from "@/components/tjenester/read-more";
 import { SERVICE_PAGES } from "@/components/tjenester/pages";
@@ -42,7 +41,7 @@ export function VedlikeholdSide() {
               <div>
             <h1 id="sp-h1">
                   <span className="vhs-h1-line">
-                    Vi <Marker>passer</Marker> på nettsiden
+                    Vi passer på nettsiden
                   </span>{" "}
                   <span className="vhs-h1-line">etter lansering.</span>
             </h1>

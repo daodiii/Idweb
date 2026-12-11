@@ -1,12 +1,11 @@
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
-import { Marker } from "@/components/home/marker";
 import { QuoteSection } from "@/components/home/quote-section";
 import { ReadMore } from "@/components/tjenester/read-more";
 import { SERVICE_PAGES } from "@/components/tjenester/pages";
 import { BookButton, Crumbs, ServiceShell } from "@/components/tjenester/service-parts";
 import { ModuleChooser } from "@/components/tjenester/module-chooser";
 import { FAQS, PROMISES, TRUST, WE_DO, YOU_DO } from "@/components/tjenester/kundeportal-content";
-import { PortalZoom } from "@/components/sider/kundeportal/zoom";
+import { PortalLogin, PortalZoom } from "@/components/sider/kundeportal/zoom";
 import "@/styles/sider/kundeportal.css";
 
 /**
@@ -33,7 +32,7 @@ export function KundeportalSide() {
             <Crumbs current="Kundeportal" />
             <div className="kps-hero-grid">
               <h1 id="sp-h1">
-                <span className="kps-h1-line"><Marker>Alle</Marker> henvendelsene</span>{" "}
+                <span className="kps-h1-line">Alle henvendelsene</span>{" "}
                 <span className="kps-h1-line">på ett sted.</span>
               </h1>
               <div className="kps-hero-side">
@@ -46,6 +45,9 @@ export function KundeportalSide() {
                   ))}
                 </ul>
                 <BookButton />
+              </div>
+              <div className="kps-hero-login">
+                <PortalLogin />
               </div>
             </div>
           </div>

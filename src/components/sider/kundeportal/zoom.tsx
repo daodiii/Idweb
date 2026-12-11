@@ -6,7 +6,8 @@ import { ENTRIES, MODULES } from "@/components/tjenester/kundeportal-content";
 
 type Scene = { id: string; title: string; text: string; view: ReactNode };
 
-function Login() {
+/** The portal login screen, as on the real portal («Logg inn», «E-post», «Passord»). Shown in the hero. */
+export function PortalLogin() {
   return (
     <div className="kps-login" data-ui="">
       <b className="kps-login-brand">Kundeportal</b>
@@ -38,7 +39,6 @@ function Inbox() {
 const ALL = MODULES.map((m) => m.id);
 
 const SCENES: readonly Scene[] = [
-  { id: "login", title: "Én innlogging", text: "Dere logger inn med e-post og passord. Én innlogging for alle modulene dere har.", view: <Login /> },
   {
     id: "innboks",
     title: "Innboksen",

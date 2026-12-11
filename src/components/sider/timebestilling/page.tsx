@@ -1,5 +1,4 @@
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
-import { Marker } from "@/components/home/marker";
 import { QuoteSection } from "@/components/home/quote-section";
 import { ReadMore } from "@/components/tjenester/read-more";
 import { SERVICE_PAGES } from "@/components/tjenester/pages";
@@ -43,7 +42,7 @@ export function TimebestillingSide() {
               </span>
               <span className="tbs-line">
                 <span>
-                  også om <Marker>natten</Marker>.
+                  også om natten.
                 </span>
               </span>
             </h1>
