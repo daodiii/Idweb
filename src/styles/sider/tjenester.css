@@ -49,6 +49,8 @@
 .ka .pg-tjenester .tx-art{width:min(360px,100%);align-self:flex-start;filter:drop-shadow(0 18px 26px rgba(19,38,70,.18))}
 .ka .pg-tjenester .tx-art > *{margin:0 auto}
 .ka .pg-tjenester .tx-entries{display:grid;gap:10px}
+/* the booking widget's button keeps to one line in the narrow card; the business name wraps instead */
+.ka.calm.sp .pg-tjenester .tb-pill-btn{flex:none;white-space:nowrap}
 
 /* the wide website card: a real client site in a browser frame */
 .ka .pg-tjenester .tc-nettside .tc-art{height:260px}
