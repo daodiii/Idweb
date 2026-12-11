@@ -1,23 +1,15 @@
-/* /referanser: every client is its own world. Scoped under .ka.pg-ref, on top of a-klar.css.
-   White page; colour comes only from the clients (each tile a field of their own colour), and the close lines the four
-   colours up beside the brand's navy. Five type sizes: display (h1), heading (h2, client names), lead 20px, body 17px,
-   small 14px. */
+/* /referanser: every client is its own world. Scoped under .ka.calm.sp.pg-ref: the page wears the services pages'
+   calm system (header, hero, quote section) and adds the work grid, where each tile is a field of the client's own
+   colour. */
 
-.ka.pg-ref{--d:clamp(64px,11vw,168px);--h2:clamp(40px,5vw,72px);--lead:20px;--body:17px;--small:14px;--tile-shadow:0 1px 2px rgba(19,38,70,.10),0 26px 50px -24px rgba(19,38,70,.42)}
+.ka.pg-ref{--lead:20px;--body:17px;--small:14px;--tile-shadow:0 1px 2px rgba(19,38,70,.10),0 26px 50px -24px rgba(19,38,70,.42)}
 
-/* ── head ────────────────────────────────────────────────────────────────── */
-.ka.pg-ref .rf-head{padding-block:36px clamp(40px,4vw,64px)}
-.ka.pg-ref .rf-crumbs{display:flex;gap:8px;font-size:var(--small);color:var(--soft)}
-.ka.pg-ref .rf-crumbs a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
-.ka.pg-ref .rf-head-g{margin-top:clamp(48px,7vw,104px)}
-.ka.pg-ref .rf-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);align-items:end;gap:24px 48px;margin-bottom:clamp(56px,6vw,96px)}
-.ka.pg-ref h1{font:700 var(--d)/.9 var(--font);letter-spacing:-.05em;color:var(--heading)}
-.ka.pg-ref .rf-lede{font-size:var(--lead);line-height:1.5;color:var(--ink);text-wrap:pretty}
-@media (prefers-reduced-motion:no-preference){
-  .ka.pg-ref h1{animation:rf-up 900ms var(--out) both}
-  .ka.pg-ref .rf-lede,.ka.pg-ref .rf-filter{animation:rf-fade 700ms var(--out) 240ms both}
-}
-@keyframes rf-up{from{transform:translateY(.35em);opacity:0}to{transform:none;opacity:1}}
+/* ── head: the services page's calm hero (sp-hero, ovp-head); only the gap above the filter is ours ── */
+.ka.calm.pg-ref .rf-hero{padding-bottom:clamp(40px,5vw,72px)}
+.ka.calm.pg-ref .ovp-head h1{font-size:clamp(38px,4.6vw,68px);max-width:18ch}
+.ka.calm.pg-ref .ovp-head .sp-lede{max-width:40ch}
+.ka.pg-ref .rf-bar{margin-bottom:clamp(56px,6vw,96px)}
+@media (prefers-reduced-motion:no-preference){.ka.pg-ref .rf-filter{animation:rf-fade 700ms var(--out) 240ms both}}
 @keyframes rf-fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ── filter: words with counts, no chips ─────────────────────────────────── */
@@ -46,7 +38,7 @@
 .ka.pg-ref .rf-link:focus-visible .rf-tile{outline:3px solid var(--cobalt);outline-offset:4px}
 
 .ka.pg-ref .rf-cap{display:flex;flex-direction:column;gap:6px;margin-top:24px}
-.ka.pg-ref .rf-cap b{font:700 clamp(26px,2.4vw,34px)/1.08 var(--font);letter-spacing:-.025em;color:var(--heading)}
+.ka.pg-ref .rf-cap b{font:500 clamp(26px,2.4vw,34px)/1.12 var(--font);letter-spacing:-.03em;color:var(--heading)}
 .ka.pg-ref .rf-cap > span{font-size:var(--body);color:var(--ink)}
 .ka.pg-ref .rf-more{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:var(--body);border-bottom:2px solid currentColor;padding-bottom:2px}
 .ka.pg-ref .rf-more svg{transition:transform 260ms var(--out)}
@@ -107,10 +99,8 @@
 }
 
 @media (max-width:860px){
-  .ka.pg-ref .rf-head-g{margin-top:40px}
-  .ka.pg-ref .rf-bar{grid-template-columns:minmax(0,1fr);margin-bottom:48px}
-  .ka.pg-ref .rf-lede{grid-row:1}
-  .ka.pg-ref .rf-filter{gap:4px 14px}
+    .ka.pg-ref .rf-bar{margin-bottom:48px}
+    .ka.pg-ref .rf-filter{gap:4px 14px}
   .ka.pg-ref .rf-filter button{font-size:17px}
   .ka.pg-ref .rf-grid{grid-template-columns:minmax(0,1fr);gap:72px}
   .ka.pg-ref .rf-col{gap:72px}
@@ -122,20 +112,7 @@
   .ka.pg-ref .rf-desk-bar i{width:4px;height:4px}
 }
 
-/* ── the close: the clients' colours, then the field left for the next one ── */
-.ka.pg-ref .rf-strip{display:flex;height:clamp(120px,14vw,200px)}
-.ka.pg-ref .rf-strip span{flex:1;display:flex;align-items:flex-end;padding:16px 20px;font-size:var(--small);font-weight:600;color:rgba(255,255,255,.86)}
-.ka.pg-ref .rf-strip span.is-light{color:var(--heading)}
-.ka.pg-ref .rf-end-field{background:#86C8F7;color:var(--heading);padding-block:clamp(88px,9vw,144px)}
-.ka.pg-ref .rf-end-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:end}
-.ka.pg-ref .rf-end h2{font:700 var(--h2)/1 var(--font);letter-spacing:-.04em;color:var(--heading)}
-.ka.pg-ref .rf-end p{font-size:var(--lead);line-height:1.5;color:var(--heading);max-width:36ch}
-.ka.pg-ref .rf-end .btn{margin-top:28px}
-@media (max-width:860px){
-  .ka.pg-ref .rf-strip{height:auto;flex-wrap:wrap}
-  .ka.pg-ref .rf-strip span{flex:1 1 50%;height:84px;padding:12px 16px}
-  .ka.pg-ref .rf-end-g{grid-template-columns:minmax(0,1fr)}
-}
+/* ── the close is the site's shared quote section (QuoteSection), as on /tjenester ── */
 
 @media (prefers-reduced-motion:reduce){
   .ka.pg-ref .rf-tile,.ka.pg-ref .rf-phone,.ka.pg-ref .rf-desk,.ka.pg-ref .rf-desk-view img,.ka.pg-ref .rf-kong-p img{transition:none}

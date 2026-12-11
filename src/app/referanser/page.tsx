@@ -1,10 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { quoteSentence } from "@/lib/home/testimonials";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { Arrow } from "@/components/home/arrow";
+import { Marker } from "@/components/home/marker";
+import { QuoteSection } from "@/components/home/quote-section";
+import { ServiceShell } from "@/components/tjenester/service-parts";
 import { Desk, Phone, WorkGrid, type WorkTile } from "@/components/sider/referanser/work-grid";
 import "@/styles/sider/referanser.css";
 
@@ -100,28 +101,27 @@ const TILES: WorkTile[] = [
 ];
 
 /** The close: the four client colours side by side, and the last field left for the next client. */
-const SWATCHES = [
-  { name: "Kongsvinger Tannhelse", colour: "#1F3D45" },
-  { name: "MK Auto", colour: "#151010" },
-  { name: "Iqra Senter", colour: "#174234" },
-  { name: "Ringebu Tannlegesenter", colour: "#F1E3D5", light: true },
-];
 
 /** The client cases: every client a tile in its own colour, filterable by trade, then a close in the clients' colours. */
 export default function KundecaserPage() {
   return (
-    <div className="ka pg-ref">
+    <ServiceShell className="pg-ref">
       <BreadcrumbJsonLd items={CRUMBS} />
 
-      <section className="rf-head" aria-labelledby="rf-h1">
+      <section className="sp-hero rf-hero" aria-labelledby="rf-h1">
         <div className="wrap">
-          <nav className="rf-crumbs" aria-label="Brødsmuler">
-            <Link href="/">Hjem</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Kundecaser</span>
+          <nav className="crumbs sp-crumbs" aria-label="Brødsmuler">
+            <ol>
+              <li aria-current="page">Kundecaser</li>
+            </ol>
           </nav>
-          <div className="rf-head-g">
-            <h1 id="rf-h1">Kundecaser</h1>
+          <div className="ovp-head">
+            <h1 id="rf-h1">
+              Fire kunder, fire nettsider i hver sin <Marker>farge</Marker>.
+            </h1>
+            <p className="sp-lede">
+              Fire av kundene våre. Les hvordan vi laget sidene til MK Auto og Kongsvinger Tannhelse.
+            </p>
           </div>
         </div>
       </section>
@@ -130,31 +130,11 @@ export default function KundecaserPage() {
         <div className="wrap">
           <WorkGrid
             tiles={TILES}
-            lede={<p className="rf-lede">Fire av kundene våre, hver i sin egen farge. Les hvordan vi laget sidene til MK Auto og Kongsvinger Tannhelse.</p>}
           />
         </div>
       </section>
 
-      <section className="rf-end" aria-labelledby="rf-end-h">
-        <div className="rf-strip" aria-hidden="true">
-          {SWATCHES.map((s) => (
-            <span key={s.name} className={s.light ? "is-light" : undefined} style={{ background: s.colour }}>
-              {s.name}
-            </span>
-          ))}
-        </div>
-        <div className="rf-end-field">
-          <div className="wrap rf-end-g">
-            <h2 id="rf-end-h">Skal vi lage deres?</h2>
-            <div>
-              <p>Fortell hva bedriften trenger, så viser vi hvordan siden deres kan bli.</p>
-              <Link href="/kontakt" className="btn">
-                Book en gratis prat <Arrow />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      <QuoteSection />
+    </ServiceShell>
   );
 }
