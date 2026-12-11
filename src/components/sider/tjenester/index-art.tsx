@@ -8,13 +8,24 @@ import { ENTRIES } from "@/components/tjenester/kundeportal-content";
 import { UiOrders } from "@/components/tjenester/shop-ui";
 import { QAS } from "@/components/tjenester/chatbot-content";
 import type { ServicePageSlug } from "@/components/tjenester/pages";
-import { MiniSite, TRADES } from "@/components/sider/nettside/mini-site";
+import Image from "next/image";
 
-/** Each service's own working interface, taken from its page (the website is the nettside page's example bakery). */
+/** Each service's own working interface, taken from its page (the website is a real client site). */
 export function IndexArt({ slug }: { slug: ServicePageSlug }) {
   return (
     <div className={`tx-art tx-art-${slug}`} data-ui>
-      {slug === "nettside" && <MiniSite trade={TRADES[0]} />}
+      {slug === "nettside" && (
+        <span className="tc-browser">
+          <span className="tc-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="tc-shot">
+            <Image src="/images/arbeid/mk-auto-desktop-hd.webp" alt="" fill sizes="(max-width:1100px) 90vw, 700px" />
+          </span>
+        </span>
+      )}
       {slug === "timebestilling" && <BookingWidget />}
       {slug === "nettbutikk" && <UiOrders />}
       {slug === "ai-chatbot" && (

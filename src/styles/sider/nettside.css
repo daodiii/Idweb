@@ -4,7 +4,7 @@
  */
 .ka .pg-nettside{--ink:#132646;--nc-bg:#F3F5F9;--nc-sh:0 1px 2px rgba(19,38,70,.06),0 24px 48px -28px rgba(19,38,70,.28);--nc-gap:clamp(96px,10vw,150px);background:var(--nc-bg)}
 .ka .pg-nettside h2{margin:0;font-size:clamp(32px,3.6vw,50px);font-weight:500;letter-spacing:-.035em;line-height:1.08;color:var(--ink);text-wrap:balance}
-.ka .pg-nettside h3{margin:0;color:inherit;font-size:clamp(24px,2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.ka.calm.sp .pg-nettside .nc-card h3{margin:0;color:inherit;font-size:clamp(24px,2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .ka .pg-nettside p{color:var(--ink)}
 
 /* hero: crumbs, then one rounded painted panel with the headline */
