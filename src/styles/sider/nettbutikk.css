@@ -1,0 +1,142 @@
+/*
+ * /tjenester/nettbutikk: the road from product to parcel. Calm white for the shop's own screens; the receipt is the one paper
+ * object and it prints onto a yellow field. The admin sits on a navy band. Scoped under .pg-nettbutikk; the shop scene's own
+ * classes carry the sj- prefix.
+ */
+.ka .pg-nettbutikk{--ink:#132646;--nb-sh:0 1px 2px rgba(19,38,70,.10),0 30px 60px -30px rgba(19,38,70,.45)}
+.ka .pg-nettbutikk h2{margin:0;font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.04;color:var(--ink);text-wrap:balance}
+.ka .pg-nettbutikk p{color:var(--ink)}
+
+/* hero: type only */
+.ka .pg-nettbutikk .nb-hero{padding:clamp(28px,4vw,56px) 0 clamp(72px,8vw,120px)}
+.ka .pg-nettbutikk .nb-hero h1{margin:clamp(36px,5vw,80px) 0 0;font-size:clamp(40px,8.4vw,128px);font-weight:600;letter-spacing:-.05em;line-height:.98;color:var(--ink);max-width:11ch}
+.ka .pg-nettbutikk .nb-hero-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(32px,4vw,56px)}
+.ka .pg-nettbutikk .nb-hero-foot > p{margin:0;max-width:44ch;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.ka .pg-nettbutikk .nb-promises{display:grid;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.ka .pg-nettbutikk .nb-promises li{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:var(--ink)}
+.ka .pg-nettbutikk .nb-promises svg{flex:none;padding:4px;width:28px;height:28px;border-radius:50%;background:#3DBE78;color:var(--ink)}
+
+/* the road */
+.ka .pg-nettbutikk .nb-road{padding-bottom:clamp(80px,9vw,140px)}
+.ka .pg-nettbutikk .nb-road-head{display:flex;justify-content:space-between;align-items:end;gap:48px}
+.ka .pg-nettbutikk .nb-road-head p{margin:0;max-width:38ch;font-size:18px;line-height:1.5}
+
+.ka .pg-nettbutikk .sj{position:relative;height:420vh}
+.ka .pg-nettbutikk .sj-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.ka .pg-nettbutikk .sj-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%;padding-top:60px}
+.ka .pg-nettbutikk .sj-road{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(28px,4vh,48px);padding:0;list-style:none}
+.ka .pg-nettbutikk .sj-road li{padding:8px 16px;border-radius:999px;background:#F2F4F8;font-size:15px;font-weight:600;color:rgba(19,38,70,.62);transition:background-color 300ms var(--out),color 300ms var(--out)}
+.ka .pg-nettbutikk .sj-road li.done{color:var(--ink)}
+.ka .pg-nettbutikk .sj-road li.on{background:var(--ink);color:#fff}
+.ka .pg-nettbutikk .sj-say{display:grid}
+.ka .pg-nettbutikk .sj-say-i{grid-area:1 / 1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity 360ms var(--out),transform 480ms var(--out),visibility 0s linear 360ms}
+.ka .pg-nettbutikk .sj-say-i.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ka .pg-nettbutikk .sj-say h3{margin:0 0 16px;font-size:clamp(36px,4.4vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.ka .pg-nettbutikk .sj-say p{margin:0;max-width:40ch;font-size:19px;line-height:1.5}
+
+.ka .pg-nettbutikk .sj-stage{position:relative;display:grid;place-items:center;height:min(640px,calc(100vh - 140px));border-radius:32px;background:#86C8F7;box-shadow:var(--nb-sh);transition:background-color 500ms var(--out);overflow:hidden}
+.ka .pg-nettbutikk .sj[data-step="3"] .sj-stage{background:#FFC933}
+.ka .pg-nettbutikk .sj-tag{position:absolute;top:20px;left:24px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.8);font-size:13px;font-weight:600;color:var(--ink)}
+.ka .pg-nettbutikk .sj-slot{grid-area:1 / 1;opacity:0;visibility:hidden;transform:translateY(24px) scale(.98);transition:opacity 380ms var(--out),transform 520ms var(--out),visibility 0s linear 380ms}
+.ka .pg-nettbutikk .sj-slot.past{transform:translateY(-24px) scale(.98)}
+.ka .pg-nettbutikk .sj-slot.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+/* the receipt prints: it slides out of a slot at the top of the field */
+.ka .pg-nettbutikk .sj-slot:last-child{align-self:start}
+.ka .pg-nettbutikk .sj-slot:last-child.on .sj-receipt{animation:sj-print 1100ms var(--out) both}
+@keyframes sj-print{from{transform:translateY(-100%)}to{transform:none}}
+.ka .pg-nettbutikk .sj-slot:last-child::before{content:"";position:absolute;left:50%;top:0;width:400px;height:14px;margin-left:-200px;border-radius:0 0 10px 10px;background:var(--ink);z-index:2}
+
+/* the shop screen */
+.ka .pg-nettbutikk .sj-scr{width:min(360px,80vw);padding:20px 22px 22px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 2px 4px rgba(19,38,70,.12),0 30px 50px -24px rgba(19,38,70,.5);display:flex;flex-direction:column;gap:12px;font-size:15px}
+.ka .pg-nettbutikk .sj-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#46536B}
+.ka .pg-nettbutikk .sj-top b{font-size:18px;color:var(--ink)}
+.ka .pg-nettbutikk .sj-pic{display:grid;place-items:center;height:190px;border-radius:16px}
+.ka .pg-nettbutikk .sj-pic svg{width:120px;height:120px}
+.ka .pg-nettbutikk .sj-left{align-self:flex-start;padding:3px 10px;border-radius:999px;background:#E6F4EA;color:#14623A;font-size:13px;font-weight:600}
+.ka .pg-nettbutikk .sj-name{font-size:22px;letter-spacing:-.02em}
+.ka .pg-nettbutikk .sj-price{margin-top:-8px;font-size:18px}
+.ka .pg-nettbutikk .sj-choose{display:flex;gap:8px}
+.ka .pg-nettbutikk .sj-choose button{display:grid;place-items:center;width:56px;height:56px;padding:6px;border:0;border-radius:14px;background:#F2F4F8;cursor:pointer;transition:background-color 200ms var(--out),transform 160ms var(--out),box-shadow 200ms var(--out)}
+.ka .pg-nettbutikk .sj-choose button:hover{background:var(--t)}
+.ka .pg-nettbutikk .sj-choose button:active{transform:scale(.94)}
+.ka .pg-nettbutikk .sj-choose button.on{background:var(--t);box-shadow:inset 0 0 0 3px var(--ink)}
+.ka .pg-nettbutikk .sj-choose button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ka .pg-nettbutikk .sj-choose svg{width:40px;height:40px}
+.ka .pg-nettbutikk .sj-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ka .pg-nettbutikk .sj-btn{display:flex;justify-content:center;align-items:center;gap:8px;height:50px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:16px}
+.ka .pg-nettbutikk .sj-paid{background:#1C8A50}
+.ka .pg-nettbutikk .sj-line{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#F2F4F8}
+.ka .pg-nettbutikk .sj-line small{display:block;color:#46536B;font-size:13px}
+.ka .pg-nettbutikk .sj-thumb{display:grid;place-items:center;width:48px;height:48px;border-radius:10px}
+.ka .pg-nettbutikk .sj-thumb svg{width:34px;height:34px}
+.ka .pg-nettbutikk :is(.sj-ship,.sj-pay){display:grid;gap:8px}
+.ka .pg-nettbutikk .sj-ship small{font-size:13px;font-weight:600;color:#46536B}
+.ka .pg-nettbutikk :is(.sj-ship,.sj-pay) span{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#F2F4F8;font-weight:500}
+.ka .pg-nettbutikk :is(.sj-ship,.sj-pay) span.on{background:#E3ECF8;box-shadow:inset 0 0 0 2px var(--ink)}
+.ka .pg-nettbutikk :is(.sj-ship,.sj-pay) i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(19,38,70,.5)}
+.ka .pg-nettbutikk :is(.sj-ship,.sj-pay) .on i{box-shadow:inset 0 0 0 5px var(--ink)}
+.ka .pg-nettbutikk .sj-ship em{margin-left:auto;font-style:normal;color:#46536B}
+.ka .pg-nettbutikk .sj-sum{display:flex;justify-content:space-between;align-items:baseline;padding:4px 2px}
+.ka .pg-nettbutikk .sj-sum b{font-size:22px}
+.ka .pg-nettbutikk .sj-note{font-size:13px;color:#46536B;text-align:center}
+
+/* the receipt: white paper with a torn foot */
+.ka .pg-nettbutikk .sj-receipt{position:relative;width:min(380px,78vw);padding:44px 30px 52px;background:#fff;color:var(--ink);font-size:17px;box-shadow:0 30px 50px -24px rgba(19,38,70,.55);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.ka .pg-nettbutikk .sj-rc-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;margin-bottom:8px;box-shadow:0 3px 0 var(--ink)}
+.ka .pg-nettbutikk .sj-rc-head b{font-size:30px;letter-spacing:-.03em}
+.ka .pg-nettbutikk .sj-rc-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0}
+.ka .pg-nettbutikk .sj-rc-total{margin-top:6px;padding-top:16px;box-shadow:0 -2px 0 rgba(19,38,70,.2);font-size:22px}
+.ka .pg-nettbutikk .sj-rc-foot{margin:18px 0 0;font-size:14px;text-align:center}
+
+/* stacked version: phones and reduced motion */
+.ka .pg-nettbutikk .sj-stack{display:none}
+
+/* admin on navy */
+.ka .pg-nettbutikk .nb-admin{padding-block:clamp(80px,9vw,140px);background:#132646;color:#fff}
+.ka .pg-nettbutikk .nb-admin h2,.ka .pg-nettbutikk .nb-admin-head p{color:#fff}
+.ka .pg-nettbutikk .nb-admin-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.ka .pg-nettbutikk .nb-admin-head p{margin:0;font-size:18px;line-height:1.5}
+
+/* setup: text left, the two screens on a light blue field */
+.ka .pg-nettbutikk .nb-setup{padding-block:clamp(96px,11vw,170px)}
+.ka .pg-nettbutikk .nb-setup-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ka .pg-nettbutikk .nb-setup-text p{margin:18px 0 0;max-width:38ch;font-size:18px;line-height:1.5}
+.ka .pg-nettbutikk .nb-setup-field{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;padding:clamp(24px,4vw,56px);border-radius:32px;background:#86C8F7;box-shadow:var(--nb-sh)}
+
+/* sold out, on yellow */
+.ka .pg-nettbutikk .nb-sold{padding-bottom:clamp(96px,11vw,170px)}
+.ka .pg-nettbutikk .nb-sold-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(40px,6vw,88px) clamp(24px,5vw,80px);border-radius:32px;background:#FFC933;box-shadow:var(--nb-sh)}
+.ka .pg-nettbutikk .nb-sold-big{margin:0 0 16px;font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.ka .pg-nettbutikk .nb-sold-grid p:not(.nb-sold-big){margin:0;max-width:40ch;font-size:18px;line-height:1.5}
+
+/* related: three rows */
+.ka .pg-nettbutikk .nbx-rel{padding-bottom:clamp(96px,11vw,170px)}
+.ka .pg-nettbutikk .nbx-rel ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin:0;padding:0;list-style:none}
+.ka .pg-nettbutikk .nbx-rel h3{margin:0 0 10px;font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.ka .pg-nettbutikk .nbx-rel p{margin:0 0 14px;font-size:17px;line-height:1.5}
+.ka .pg-nettbutikk .nbx-rel a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* questions */
+.ka .pg-nettbutikk .nb-faq{padding-bottom:clamp(96px,11vw,170px)}
+.ka .pg-nettbutikk .nb-faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.ka .pg-nettbutikk .nb-faq-grid > div > p{margin:16px 0 0;font-size:18px}
+
+@media (max-width:900px),(prefers-reduced-motion:reduce){
+  .ka .pg-nettbutikk .sj{height:auto}
+  .ka .pg-nettbutikk .sj-pin{display:none}
+  .ka .pg-nettbutikk .sj-stack{display:grid;gap:56px;margin:32px auto 0;list-style:none}
+  .ka .pg-nettbutikk .sj-stack h3{margin:0 0 8px;font-size:clamp(28px,7vw,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;color:var(--ink)}
+  .ka .pg-nettbutikk .sj-stack p{margin:0 0 18px;font-size:17px;line-height:1.5}
+  .ka .pg-nettbutikk .sj-stack-field{display:grid;place-items:center;padding:32px 16px;border-radius:24px;background:#86C8F7;box-shadow:var(--nb-sh)}
+  .ka .pg-nettbutikk .sj-stack-3 .sj-stack-field{background:#FFC933}
+}
+@media (max-width:900px){
+  .ka .pg-nettbutikk :is(.nb-hero-foot,.nb-admin-head,.nb-setup-grid,.nb-sold-grid,.nb-faq-grid){grid-template-columns:1fr;gap:24px}
+  .ka .pg-nettbutikk .nb-road-head{display:grid;gap:12px}
+  .ka .pg-nettbutikk .nbx-rel ul{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .ka .pg-nettbutikk .nb-hero h1{font-size:clamp(38px,11.4vw,48px)}
+  .ka .pg-nettbutikk .nb-setup-field{grid-template-columns:1fr;border-radius:24px;padding:16px}
+  .ka .pg-nettbutikk .nb-sold-grid{border-radius:24px}
+}
