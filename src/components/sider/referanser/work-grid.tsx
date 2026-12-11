@@ -28,6 +28,8 @@ export type WorkTile = {
   /** Tile shape, width / height. */
   ratio: string;
   scene: ReactNode;
+  /** Optional muted film of the site that fades in over the still scene while the tile is in view. */
+  film?: string;
 };
 
 const FILTERS: { tag: Trade | "alle"; label: string }[] = [
@@ -93,6 +95,29 @@ export function WorkGrid({
     return () => io.disconnect();
   }, [tag]);
 
+  // Films play only while their tile is on screen; with reduced motion they never load and the still scene stays.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const films = [...grid.querySelectorAll<HTMLVideoElement>(".rf-film")];
+    const on = (e: Event) => (e.target as HTMLElement).classList.add("is-on");
+    films.forEach((v) => v.addEventListener("playing", on));
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }),
+      { threshold: 0.4 },
+    );
+    films.forEach((v) => io.observe(v));
+    return () => {
+      io.disconnect();
+      films.forEach((v) => v.removeEventListener("playing", on));
+    };
+  }, [tag]);
+
   return (
     <>
       <div className="rf-bar">
@@ -146,6 +171,18 @@ function Tile({ t }: { t: WorkTile }) {
       style={style}
     >
       {t.scene}
+      {t.film && (
+        <video
+          className="rf-film"
+          src={t.film}
+          muted
+          playsInline
+          loop
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      )}
     </div>
   );
   const caption = (

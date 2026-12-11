@@ -31,6 +31,7 @@ const TILES: WorkTile[] = [
     colour: "#1F3D45",
     href: "/referanser/kongsvinger-tannhelse",
     ratio: "4 / 5",
+    film: "/videos/caser/kongsvinger.mp4",
     scene: (
       <>
         <Image className="rf-bg" src="/images/arbeid/kongsvinger-festning.webp" alt="" fill priority sizes="(max-width: 860px) 100vw, 600px" />
@@ -46,6 +47,7 @@ const TILES: WorkTile[] = [
     colour: "#151010",
     href: "/referanser/mk-auto",
     ratio: "5 / 4",
+    film: "/videos/caser/mk-auto.mp4",
     scene: (
       <>
         <Desk className="rf-mk-d" src="/images/kunder/mk-auto/forside-pc.webp" h={5718} alt="Forsiden til MK Auto på PC: «Bruktbilforhandleren som prioriterer kunden»" />
@@ -61,6 +63,7 @@ const TILES: WorkTile[] = [
     colour: "#174234",
     quote: quoteSentence("iqra", "Vi er kjempefornøyde med resultatet."),
     ratio: "6 / 5",
+    film: "/videos/caser/iqra.mp4",
     scene: (
       <>
         <Phone className="rf-iq-1" src="/images/arbeid/iqra-mobil-1-v2.webp" alt="Iqra Senter på mobil: «Dette tilbyr vi», med helgeskolen åpnet" />
