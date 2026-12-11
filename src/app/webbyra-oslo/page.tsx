@@ -15,6 +15,8 @@ import { StepList } from "@/components/klar/step-list";
 import { FaqList } from "@/components/klar/faq-list";
 import { CtaCard } from "@/components/klar/cta-card";
 import { Tick } from "@/components/klar/tick";
+import { OsloMaleri } from "@/components/sider/oslo/oslo-maleri";
+import "@/styles/sider/webbyra-oslo.css";
 
 const PATH = "/webbyra-oslo";
 
@@ -30,7 +32,7 @@ export default function WebbyraOsloPage() {
   ];
 
   return (
-    <div className="ka">
+    <div className="ka pg-oslo">
       <ServiceJsonLd
         name={WEBBYRA_OSLO.title}
         description={WEBBYRA_OSLO_SEO.description}
@@ -63,6 +65,8 @@ export default function WebbyraOsloPage() {
           Se tjenestene
         </Link>
       </PageHead>
+
+      <OsloMaleri />
 
       <section className="sec" aria-labelledby="bygger-h">
         <div className="wrap g-2">
