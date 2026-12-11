@@ -197,15 +197,17 @@
    ========================================================================================================================== */
 
 /* ---------- the full-width moment: Bjørvika under the northern lights (moment.tsx) ---------- */
-.ka.calm .moment{position:relative;display:block;height:clamp(440px,38vw,640px);overflow:hidden;background:#030817;color:#fff}
+.ka.calm .moment{position:relative;display:block;height:clamp(440px,38vw,640px);overflow:hidden;background:#050A1E;color:#fff}
 .ka.calm .moment-art,.ka.calm .moment-art > *{position:absolute;inset:0;width:100%;height:100%}
-.ka.calm .moment-art img{object-fit:cover;object-position:50% 50%}
+.ka.calm .moment-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 /* the heading sits in the open sky top right, above Barcode, on a soft darkening so it reads over the aurora */
-.ka.calm .moment::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,8,23,.55),rgba(3,8,23,0) 34%)}
+.ka.calm .moment::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,10,30,.55),rgba(5,10,30,0) 34%)}
 .ka.calm .moment-in{position:relative;z-index:2;display:flex;justify-content:flex-end;padding-top:clamp(36px,4vw,64px)}
 .ka.calm .moment h2{max-width:13ch;margin:0;font-size:clamp(34px,4vw,60px);font-weight:500;letter-spacing:-.03em;line-height:1.06;color:#fff;text-align:right;text-wrap:balance;text-shadow:0 2px 24px rgba(3,8,23,.6)}
 .ka.calm .moment .mk path{stroke-opacity:.9}
-/* gentle motion: the aurora drifts and breathes, the ferry glides across Bjørvika; transforms only */
+/* gentle motion: the aurora drifts and breathes, the ferry glides across Bjørvika; transforms only.
+   The aurora's box is wider than the section, so its sides stay out of sight while it drifts. */
+.ka.calm .moment-art > .moment-aurora{left:-3%;width:106%}
 .ka.calm .moment-aurora{transform-origin:50% 35%;animation:nordlys-drift 26s ease-in-out infinite alternate;will-change:transform,opacity}
 @keyframes nordlys-drift{0%{transform:translateX(-1.2%) scaleY(.94);opacity:.8}50%{opacity:1}100%{transform:translateX(1.2%) scaleY(1.05);opacity:.9}}
 .ka.calm .moment-ferry-g{animation:ferge 80s ease-in-out infinite alternate}
@@ -213,7 +215,7 @@
 @media (prefers-reduced-motion:reduce){.ka.calm .moment-aurora,.ka.calm .moment-ferry-g{animation:none}}
 /* on phones the picture starts below a band of night sky that holds the heading, so it never sits on the towers */
 @media (max-width:700px){
-  .ka.calm .moment{height:520px;background:linear-gradient(#030817,#0A1633 150px)}
+  .ka.calm .moment{height:520px;background:linear-gradient(#050A1E,#081230 150px)}
   .ka.calm .moment-art{top:120px;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 70px);mask-image:linear-gradient(transparent,#000 70px)}
   .ka.calm .moment-art > *{height:100%}
   .ka.calm .moment-in{justify-content:flex-start}
@@ -261,7 +263,8 @@
   radial-gradient(1px 1px at 15% 44%,#fff 50%,transparent 60%),radial-gradient(1.2px 1.2px at 56% 40%,#fff 50%,transparent 60%),
   radial-gradient(1px 1px at 78% 48%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 31% 56%,#fff 50%,transparent 60%)}
 .ka.calm .qt-sky{position:absolute;inset:0 0 auto;z-index:-1;height:min(78%,760px);pointer-events:none;-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
-.ka.calm .qt-sky img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:.75;transform-origin:50% 35%;animation:nordlys-drift 26s ease-in-out infinite alternate}
+.ka.calm .qt-sky picture{display:block;width:106%;height:100%;margin-left:-3%;opacity:.6}
+.ka.calm .qt-sky img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:.75;transform-origin:50% 35%;animation:nordlys-drift 26s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.ka.calm .qt-sky img{animation:none}}
 .ka.calm .qt .wrap{position:relative}
 @media (min-width:901px){.ka.calm .qt-g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(48px,6vw,96px)}}

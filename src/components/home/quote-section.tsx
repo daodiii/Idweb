@@ -55,8 +55,11 @@ export function QuoteSection() {
   return (
     <section className="qt" id="kontakt" aria-labelledby="qt-h">
       <div className="qt-sky" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element -- the moment's vector aurora layer, reused */}
-        <img src="/images/bjorvika/nordlys-lys.svg" alt="" loading="lazy" decoding="async" />
+        {/* the moment's painted aurora layer, reused */}
+        <picture>
+          <source type="image/avif" srcSet="/images/bjorvika/oslo-lys-1280.avif" />
+          <img src="/images/bjorvika/oslo-lys-1280.webp" alt="" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <QuoteWizard key={round} onReset={() => setRound((r) => r + 1)} />
     </section>
