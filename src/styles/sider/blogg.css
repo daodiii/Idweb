@@ -4,7 +4,7 @@
  * colour (--jr-bg / --jr-ink, set per article from its topic in components/sider/blogg/journal.ts): the spread, the row
  * under the pointer, the cover field, the reading line and the dots all take it.
  */
-:is(.pg-blogg,.pg-artikkel){--jr-navy:#132646;--jr-text:#1E2A40;--jr-lift:0 1px 2px rgba(19,38,70,.10),0 24px 48px -24px rgba(19,38,70,.38)}
+:is(.pg-blogg,.pg-artikkel,.pg-faq){--jr-navy:#132646;--jr-text:#1E2A40;--jr-lift:0 1px 2px rgba(19,38,70,.10),0 24px 48px -24px rgba(19,38,70,.38)}
 
 /* ---------- index head: one sentence, the label greyed as its first word ---------- */
 .pg-blogg .jr-head{padding-block:40px clamp(36px,4vw,56px)}
@@ -64,18 +64,18 @@
 }
 
 /* ---------- the closing note: navy, set like a magazine's last page ---------- */
-:is(.pg-blogg,.pg-artikkel) .jr-cta{background:var(--jr-navy);color:#fff;padding-block:clamp(80px,9vw,136px)}
-:is(.pg-blogg,.pg-artikkel) .jr-cta-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(40px,6vw,96px);align-items:end}
-:is(.pg-blogg,.pg-artikkel) .jr-cta h2{max-width:22ch;color:#fff;font-size:clamp(34px,3.6vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1.04}
-:is(.pg-blogg,.pg-artikkel) .jr-cta-side{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-:is(.pg-blogg,.pg-artikkel) .jr-cta-side > p:first-child{font-size:18px;line-height:1.55;color:rgba(255,255,255,.86)}
-:is(.pg-blogg,.pg-artikkel) .jr-cta-btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:999px;background:#fff;color:var(--jr-navy);font-weight:600;font-size:17px;transition:transform 200ms var(--out),background-color 200ms}
-:is(.pg-blogg,.pg-artikkel) .jr-cta-btn:active{transform:scale(.97)}
-:is(.pg-blogg,.pg-artikkel) .jr-cta-btn:focus-visible,:is(.pg-blogg,.pg-artikkel) .jr-cta-reach a:focus-visible{outline:3px solid #86C8F7;outline-offset:3px}
-:is(.pg-blogg,.pg-artikkel) .jr-cta-reach{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:17px;font-weight:600}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta{background:var(--jr-navy);color:#fff;padding-block:clamp(80px,9vw,136px)}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(40px,6vw,96px);align-items:end}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta h2{max-width:22ch;color:#fff;font-size:clamp(34px,3.6vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1.04}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-side{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-side > p:first-child{font-size:18px;line-height:1.55;color:rgba(255,255,255,.86)}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:999px;background:#fff;color:var(--jr-navy);font-weight:600;font-size:17px;transition:transform 200ms var(--out),background-color 200ms}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-btn:active{transform:scale(.97)}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-btn:focus-visible,:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-reach a:focus-visible{outline:3px solid #86C8F7;outline-offset:3px}
+:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-reach{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:17px;font-weight:600}
 @media (hover:hover) and (pointer:fine){
-  :is(.pg-blogg,.pg-artikkel) .jr-cta-btn:hover{background:#86C8F7}
-  :is(.pg-blogg,.pg-artikkel) .jr-cta-reach a:hover{color:#86C8F7}
+  :is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-btn:hover{background:#86C8F7}
+  :is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-reach a:hover{color:#86C8F7}
 }
 
 /* ---------- article: the head ---------- */
@@ -153,7 +153,7 @@
 
 /* ---------- tablet and phone ---------- */
 @media (max-width:900px){
-  .pg-blogg .jr-lead,.pg-artikkel .ar-head-foot,:is(.pg-blogg,.pg-artikkel) .jr-cta-g,.pg-artikkel .ar-grid,.pg-artikkel .ar-next{grid-template-columns:minmax(0,1fr)}
+  .pg-blogg .jr-lead,.pg-artikkel .ar-head-foot,:is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta-g,.pg-artikkel .ar-grid,.pg-artikkel .ar-next{grid-template-columns:minmax(0,1fr)}
   .pg-artikkel .ar-meta{justify-self:start}
   .pg-artikkel .ar-toc{position:static;max-height:none;padding:0;border-radius:22px;background:#F2F4F8}
   .pg-artikkel .ar-toc summary{margin:0;padding:20px 24px;pointer-events:auto;cursor:pointer}
@@ -182,7 +182,7 @@
   :is(.pg-blogg,.pg-artikkel) .jr-row h3{font-size:22px}
   :is(.pg-blogg,.pg-artikkel) .jr-row .jr-ex{font-size:16px}
   :is(.pg-blogg,.pg-artikkel) .jr-row time,:is(.pg-blogg,.pg-artikkel) .jr-row-m{font-size:15px}
-  :is(.pg-blogg,.pg-artikkel) .jr-cta h2{font-size:34px}
+  :is(.pg-blogg,.pg-artikkel,.pg-faq) .jr-cta h2{font-size:34px}
   .pg-artikkel .ar-head h1{font-size:clamp(30px,8.6vw,36px);letter-spacing:-.035em}
   .pg-artikkel .ar-lede{font-size:19px}
   .pg-artikkel .ar-cover{padding:10px;border-radius:24px}
