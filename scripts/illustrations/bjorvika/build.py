@@ -250,7 +250,7 @@ def paint_hills(cv, sc):
 # ---------- what is built ----------
 class Built:
     """Buildings as a painter blocks them in: every facade a tone area of its own, cut into a few flat tones that drift
-    across it, the whole layer then moved by the hand's wobble so no edge is ruler-straight."""
+    across it. The outlines stay straight: the paint is loose inside a facade, never across its edge."""
 
     def __init__(self, sc):
         self.sc = sc
@@ -260,14 +260,14 @@ class Built:
         self.ang = np.full((HP, WP), 90, np.float32)
         self.own = np.zeros((HP, WP), np.uint16)  # which building stands in front at each pixel
         self.n = self.bid = 0
-        self.dx, self.dy = .8 * sc.wx + .3 * sc.n_fine, .5 * sc.wy
+        self.dx, self.dy = 0 * sc.wx, 0 * sc.wy  # no wobble: walls stand straight
         self.wins = []
 
     def next(self):
         """Start a new building: the windows added from here on are its own."""
         self.bid += 1
 
-    def face(self, pts, cols, key, foot=0.0, angle=90, drift=1.0):
+    def face(self, pts, cols, key, foot=0.0, angle=90, drift=.5):
         """One facade. key: its tone (0 dark .. 1 light); foot: how much lighter toward the street, where the city's
         light lies on it; angle: the way the brush runs on it."""
         p = np.asarray(pts, np.float64) * S
@@ -361,17 +361,29 @@ def city(cv, sc):
     # the Opera: marble roof sloping into the water, the stage tower, the glass foyer glowing
     slope = math.degrees(math.atan2(-65, 212))
     b.next()
-    b.face([(150, WL + 3), (362, WL - 62), (442, WL - 67), (512, WL - 40), (524, WL + 3)], M["marble"], .42, .12, angle=slope)
-    b.face([(196, WL + 3), (362, WL - 51), (398, WL - 54), (262, WL + 3)], M["marble"], .66, .1, angle=slope)   # the lit ramp
-    b.face([(150, WL + 3), (362, WL - 62), (442, WL - 67), (444, WL - 64.6), (362, WL - 59.4), (158, WL + 3)], M["marble"], .9, angle=slope)
-    b.face([(392, WL - 64), (396, WL - 116), (476, WL - 116), (474, WL - 66)], M["marble"], .36, .16)
-    b.face([(392, WL - 64), (396, WL - 116), (410, WL - 116), (407, WL - 64.6)], M["marble"], .2, .1)
-    b.face(box(392, WL - 118.5, 86, 3), M["marble"], .8)
-    b.face([(444, WL - 60), (510, WL - 38), (510, WL + 2), (444, WL + 2)], M["warm"], .56, .2)
-    b.face(band([bez((448, WL - 3), (466, WL - 29), (484, WL - 11), (506, WL - 27), k / 10) for k in range(11)], 4), M["warm"], .34)  # the oak wall inside
-    sc.glow += [(x, WL - 22, 2.4) for x in range(452, 510, 9)]
-    for px in [236, 262, 284, 300, 330, 452, 470]:  # people on the roof
-        py = WL + 3 - (px - 150) * 65 / 212 if px < 362 else WL - 67 + max(0, px - 442) * 27 / 70
+    # One light for the whole building: moon and city from the front, so the marble is brightest along its upper edge and
+    # darkens toward the water; every edge a straight line between the corners below.
+    A, B, C = (150, WL + 3), (362, WL - 62), (446, WL - 67)        # the roof's foot, its brow, the corner over the foyer
+    E = (518, WL - 42)                                              # where the roof's edge comes down over the foyer
+    # the stage tower: an upright box, its left side turned from the light
+    tx0, tx1, tt = 394, 474, WL - 116
+    b.face(box(tx0, tt, tx1 - tx0, 61), M["marble"], .4, .1)
+    b.face(box(tx0, tt, 12, 61), M["marble"], .18, .05)
+    b.face(box(tx0 - 1, tt - 2.5, tx1 - tx0 + 2, 2.8), M["marble"], .8)
+    b.face([A, B, C, (C[0], WL + 3)], M["marble"], .62, -.3, angle=slope)
+    b.face([A, B, (B[0], B[1] + 3.4), (A[0] + 14, WL + 3)], M["marble"], .95, angle=slope)   # the lit brow, parallel to the roof
+    b.face([B, C, (C[0], C[1] + 3), (B[0], B[1] + 3)], M["marble"], .9, angle=0)
+    # the glass foyer under the roof's edge, lit warm from inside: brightest at the floor, cut by upright mullions
+    b.face([C, E, (E[0], WL + 2), (C[0], WL + 2)], M["warm"], .5, .34)
+    b.face([C, E, (E[0], E[1] + 3), (C[0], C[1] + 3)], M["marble"], .9, angle=0)          # the roof's thin edge over the glass
+    for k in range(1, 10):
+        mx = C[0] + (E[0] - C[0]) * k / 10
+        my = C[1] + (E[1] - C[1]) * k / 10 + 3
+        b.win(mx - .45, my, .9, WL + 2 - my, M["warm"][0], .75)
+    b.win(C[0], WL - 30, E[0] - C[0], .9, M["warm"][0], .55)                               # the gallery floor inside
+    sc.glow += [(x, WL - 12, 2.6) for x in np.arange(C[0] + 4, E[0] - 2, 3)]
+    for px in [236, 262, 284, 300, 330]:  # people on the roof
+        py = A[1] + (px - A[0]) * (B[1] - A[1]) / (B[0] - A[0])
         b.win(px, py - 3.4, 1.2, 3.4, M["ink"][0])
     # Posthuset: two green glass slabs set back behind the station
     for x0, w, top in [(736, 44, 108), (781, 46, 96)]:
@@ -382,7 +394,7 @@ def city(cv, sc):
     b.next()
     b.block(846, 92, 70, WL - 12, M["navy"], .46)
     b.face(box(846, 86, 70, 7.5), M["pale"], .84)
-    sc.glow += [(x, 90, 2.0) for x in range(852, 916, 10)]
+    sc.glow += [(x, 90, 2.0) for x in np.arange(850, 914, 3)]
     b.grid(r, 855, 100, 60, WL - 120, 5, 5, .3, 2.6, 2.2)
     # Barcode, each building its own facade
     bars = [(930, 40, 228, "dark"), (972, 30, 200, "glass"), (1004, 46, 236, "pattern"), (1052, 34, 192, "darkgrid"),
@@ -421,13 +433,20 @@ def city(cv, sc):
                         b.win(x, yy, min(r.uniform(10, w), x0 + w - 2 - x), 1.3, r.choice(WIN), r.uniform(.35, .9))
             else:
                 b.grid(r, x0 + 4, top, w - 5, base - top, 4 if kind != "white" else 5, 5, .32, 2.4, 2)
-    # Munch: grey ribbed metal, the top third bowing out over the fjord, the lit top floor
+    # Munch: grey ribbed metal; the top third leans out over the fjord in one clean kink, its sides staying parallel; the
+    # lit top floor runs level along the roof. The left side is turned from the light all the way up.
     b.next()
-    b.face([(610, WL + 2), (610, WL - 122), (720, WL - 122), (720, WL + 2)], M["alu"], .44, .14)
-    b.face([(610, WL - 122), (586, WL - 176), (698, WL - 182), (720, WL - 122)], M["alu"], .6, 0)
-    b.face([(610, WL + 2), (610, WL - 122), (586, WL - 176), (600, WL - 176.6), (625, WL - 122), (625, WL + 2)], M["alu"], .24, .08)
-    b.face([(588, WL - 172), (697, WL - 178), (699, WL - 171), (591, WL - 166)], M["warm"], .8)
-    sc.glow += [(x, WL - 172 - (x - 588) * .055, 1.8) for x in range(596, 696, 12)]
+    K, T, L, R, LEAN, SIDE = WL - 122, WL - 180, 610, 720, 22, 13   # the kink, the roof, the walls, how far the top leans
+    b.face([(L, WL + 2), (L, K), (R, K), (R, WL + 2)], M["alu"], .46, .16)
+    b.face([(L, K), (L - LEAN, T), (R - LEAN, T), (R, K)], M["alu"], .52, -.06)
+    b.face([(L, WL + 2), (L, K), (L + SIDE, K), (L + SIDE, WL + 2)], M["alu"], .22, .08)
+    b.face([(L, K), (L - LEAN, T), (L - LEAN + SIDE, T), (L + SIDE, K)], M["alu"], .2, .04)
+    for k in range(1, 6):  # the ribs of the metal on the upright part
+        x = L + SIDE + (R - L - SIDE) * k / 6
+        b.win(x - .35, K + 3, .7, WL - K - 6, M["alu"][0], .35)
+    b.face(box(L - LEAN + SIDE, T + 3.5, R - L - SIDE, 5), M["warm"], .8)     # the lit top floor, level under the roof
+    b.face(box(L - LEAN - 1, T - 1.6, R - L + 2, 2), M["alu"], .85)          # the roof's edge catching the light
+    sc.glow += [(x, T + 6, 1.8) for x in np.arange(L - LEAN + SIDE + 3, R - LEAN - 2, 3)]
     b.grid(r, 626, WL - 118, 92, 114, 6, 5, .16, 2, 1.6)
     # Sørenga: brick and pale housing blocks at the water, balconies lit; a taller row behind, a lower one on the quay
     def housing(x0, w, hh, cols, key, p):
@@ -600,7 +619,7 @@ BRUSH = {
     2: (9, (12, 30), (5, 11), "cloud", .8, .02, 0),      # clouds: along the heaps
     3: (60, (4, 8), (2.2, 3.6), 90, .55, .04, 1),        # the far ridge: upright dabs, as on the fjord's headlands
     4: (44, (5, 10), (2.6, 4.2), 0, .55, .04, 1.2),      # the city on the hills: level dabs, roof by roof
-    5: (30, (8, 20), (2.8, 5), "built", .62, .035, 1.2), # what is built: down the wall, along the Opera's roof
+    5: (30, (8, 20), (2.8, 5), "built", .62, .035, 0),   # what is built: down the wall, along the Opera's roof; never past its edge
     13: (7, (40, 150), (2.2, 5.5), 0, .85, .03, 0),      # water: level
     14: (14, (8, 20), (3, 6), 80, .45, .05, 1.5),        # foreground
 }
@@ -616,6 +635,7 @@ def brushwork(sc, relief):
         return math.degrees(math.atan2(cgy[cy, cx], cgx[cy, cx])) + 90 + rng.normal(0, 14)  # "cloud": along the heaps
 
     loose = sc.n_mid + .6 * sc.n_fine > .55  # where the hand was loose a stroke runs over into the next tone area
+    loose &= sc.ids != 5  # on what is built a stroke stays in its own facade
     return lay_strokes(sc.ids, sc.sub, loose, sc.n_mid > .15, BRUSH, angle_of)
 
 
