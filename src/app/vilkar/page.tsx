@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHead } from "@/components/klar/page-head";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { LegalDoc } from "@/components/sider/juridisk/legal-doc";
+import "@/styles/sider/juridisk.css";
 
 export const metadata: Metadata = pageMetadata({
   title: "Vilkår og betingelser",
@@ -205,7 +207,7 @@ const SECTIONS: { num: string; id?: string; heading: string; body: React.ReactNo
 
 export default function VilkarPage() {
   return (
-    <div className="ka">
+    <div className="ka pg-legal">
       <BreadcrumbJsonLd
         items={[
           { name: "Hjem", href: "/" },
@@ -221,21 +223,7 @@ export default function VilkarPage() {
         title="Vilkår for våre tjenester."
         lede="Det vi avtaler. Sist oppdatert 6. desember 2026."
       />
-      <div className="wrap">
-        <div className="prose terms">
-          {SECTIONS.map((s) => (
-            <section key={s.num} id={s.id}>
-              <h2>
-                <span className="n" aria-hidden="true">
-                  {s.num}
-                </span>
-                {s.heading}
-              </h2>
-              {s.body}
-            </section>
-          ))}
-        </div>
-      </div>
+      <LegalDoc sections={SECTIONS} />
     </div>
   );
 }

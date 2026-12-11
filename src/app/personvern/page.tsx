@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHead } from "@/components/klar/page-head";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { LegalDoc } from "@/components/sider/juridisk/legal-doc";
+import "@/styles/sider/juridisk.css";
 import { SEO } from "@/lib/content/seo";
 import { CookieSettingsButton } from "@/components/ui/cookie-settings-button";
 
@@ -191,7 +193,7 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
 
 export default function PersonvernPage() {
   return (
-    <div className="ka">
+    <div className="ka pg-legal">
       <BreadcrumbJsonLd
         items={[
           { name: "Hjem", href: "/" },
@@ -207,21 +209,7 @@ export default function PersonvernPage() {
         title="Slik tar vi vare på ditt personvern."
         lede="Klart og ryddig. Sist oppdatert 20. oktober 2026."
       />
-      <div className="wrap">
-        <div className="prose terms">
-          {SECTIONS.map((s) => (
-            <section key={s.num}>
-              <h2>
-                <span className="n" aria-hidden="true">
-                  {s.num}
-                </span>
-                {s.heading}
-              </h2>
-              {s.body}
-            </section>
-          ))}
-        </div>
-      </div>
+      <LegalDoc sections={SECTIONS} />
     </div>
   );
 }
