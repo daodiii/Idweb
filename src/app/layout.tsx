@@ -62,10 +62,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-32x32.png?v=ilyas", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png?v=ilyas", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.svg?v=is", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png?v=is", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=is", sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=ilyas", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=is", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
 };
