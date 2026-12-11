@@ -39,12 +39,12 @@ export const NEEDS: readonly { slug: ServicePageSlug; q: string }[] = [
 ];
 
 export const SLUG_TINT: Record<ServicePageSlug, string> = {
-  nettside: "#DCE9F1",
-  timebestilling: "#DFECE3",
-  nettbutikk: "#F4E1DF",
-  "ai-chatbot": "#E9ECF7",
-  seo: "#DCECE9",
-  annonsering: "#F6E4DA",
-  vedlikehold: "#FCEBDB",
-  kundeportal: "#DCE9F1",
+  nettside: "#86C8F7",
+  timebestilling: "#3DBE78",
+  nettbutikk: "#FFC933",
+  "ai-chatbot": "#3DBE78",
+  seo: "#86C8F7",
+  annonsering: "#FFC933",
+  vedlikehold: "#3DBE78",
+  kundeportal: "#86C8F7",
 };

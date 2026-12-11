@@ -1,5 +1,5 @@
 /** A neutral picture slot: a soft tint and a small mountain-and-sun mark. No photos, no made-up shop. */
-export function Ph({ tint = "#DFECE3", className = "" }: { tint?: string; className?: string }) {
+export function Ph({ tint = "#3DBE78", className = "" }: { tint?: string; className?: string }) {
   return (
     <span className={`ui-ph ${className}`} style={{ background: tint }} aria-hidden="true">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -10,7 +10,7 @@ export function Ph({ tint = "#DFECE3", className = "" }: { tint?: string; classN
   );
 }
 
-const TINTS = ["#DFECE3", "#DCE9F1", "#F4E1DF"] as const;
+const TINTS = ["#3DBE78", "#86C8F7", "#FFC933"] as const;
 
 /** One product on its own page, as the customer sees it on a phone. */
 export function UiProductPage() {

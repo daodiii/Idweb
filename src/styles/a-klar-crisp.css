@@ -1,26 +1,9 @@
 /*
- * «Crisp»: the homepage in the Ilyas Solutions colours. A white page instead of warm paper, text and headings in the brand's
- * navy (Marin #132646, from the brand kit) instead of forest green, and navy where the green accents were (buttons, links,
- * the footer field). Loaded last on the homepage only, so it can be judged, kept or dropped as one layer; the other .ka
- * pages are untouched. The services bento sets its own strong fields and shadows (a-klar-tjenester.css).
+ * «Crisp»: the homepage's own sections in the Ilyas Solutions look. The white page, navy text and navy accents are the
+ * shared tokens in a-klar.css (every .ka page has them); this layer holds what only the homepage does: the header bar,
+ * the client cases on their own colours, the services in a navy box, the floating testimonial card, the light-blue
+ * «Slik jobber vi» band and the navy quote section. Loaded last on the homepage only.
  */
-:root:has(.ka.calm) .ka{
-  --bg:#FFFFFF;
-  --ink:#132646;
-  --heading:#132646;
-  --muted:#46536B;
-  --soft:#4E5A71;
-  --faint:#59647A;
-  --line:#E3E7EE;
-  --line-strong:#CBD3DF;
-  --surface:#F2F4F8;
-  --tint:var(--surface);
-  --orange-tint:#EEF2F8;
-  --forest:#132646;
-  --pine:#1D3765;
-  --accent-soft:rgba(19,38,70,.12);
-  --pass-soft:rgba(19,38,70,.1);
-}
 :root:has(.ka.calm) body{background:#FFFFFF}
 :root:has(.ka.calm) .ka .top{background:rgba(255,255,255,.82)}
 
