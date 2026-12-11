@@ -87,7 +87,6 @@ function Screen({ step, pick, onPick }: { step: number; pick: number; onPick?: (
       <div className="sj-scr">
         <div className="sj-top">
           <b>Handlekurv</b>
-          <span>Steg 1 av 2</span>
         </div>
         <div className="sj-line">
           <span className="sj-thumb" style={{ background: p.tint }}>
@@ -125,7 +124,6 @@ function Screen({ step, pick, onPick }: { step: number; pick: number; onPick?: (
       <div className="sj-scr">
         <div className="sj-top">
           <b>Betaling</b>
-          <span>Steg 2 av 2</span>
         </div>
         <div className="sj-pay">
           <span className="on">

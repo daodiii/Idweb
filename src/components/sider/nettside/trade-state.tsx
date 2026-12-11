@@ -96,7 +96,7 @@ export function LayerCode() {
         <span className="k">address</span>: {"{ "}
         <span className="k">addressLocality</span>: <span className="s">&quot;Oslo&quot;</span>
         {" },\n  "}
-        <span className="k">openingHours</span>: <span className="s">&quot;Mo-Fr 08:00-17:00&quot;</span>
+        <span className="k">openingHours</span>: <span className="s">&quot;{t.hours}&quot;</span>
         {"\n}"}
       </code>
     </pre>

@@ -15,6 +15,8 @@
 .ka .pg-annonsering .anx-hero-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,88px);align-items:end;margin-top:clamp(32px,4vw,64px)}
 .ka .pg-annonsering .anx-hero h1{margin:0;font-size:clamp(40px,6.4vw,100px);font-weight:600;letter-spacing:-.05em;line-height:.98;color:#fff;text-wrap:balance}
 .ka .pg-annonsering .anx-hero-side p{margin:0 0 24px;font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:#fff}
+.ka .pg-annonsering .anx-hero .btn.book{background:#FFC933;background-image:none;color:#132646;box-shadow:0 2px 4px rgba(40,6,18,.25),0 20px 40px -20px rgba(40,6,18,.7)}
+.ka .pg-annonsering .anx-hero .btn.book:hover{background:#fff}
 .ka .pg-annonsering .anx-promises{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(28px,3vw,40px) 0 0;padding:0;list-style:none}
 .ka .pg-annonsering .anx-promises li{padding:9px 16px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;font-size:16px;font-weight:600;color:#fff}
 
@@ -65,7 +67,7 @@
 .ka .pg-annonsering .anx-steps li:nth-child(1) .anx-step-art{background:#FFC933}
 .ka .pg-annonsering .anx-steps li:nth-child(2) .anx-step-art{background:#86C8F7}
 .ka .pg-annonsering .anx-steps li:nth-child(3) .anx-step-art{background:#3DBE78}
-.ka .pg-annonsering .anx-steps li:nth-child(4) .anx-step-art{background:#F6E8ED}
+.ka .pg-annonsering .anx-steps li:nth-child(4) .anx-step-art{background:#132646}
 .ka .pg-annonsering .anx-step-art > *{width:min(380px,100%);zoom:1.25}
 
 /* channels */
@@ -119,7 +121,7 @@
   .ka .pg-annonsering .as-field input{font-size:22px}
   .ka .pg-annonsering .as-try button{font-size:14px;padding:7px 12px}
   .ka .pg-annonsering .as-out{grid-template-columns:1fr;gap:14px}
-  .ka .pg-annonsering .as-lead{justify-self:end;margin-top:-14px;margin-right:-4px}
+  .ka .pg-annonsering .as-lead{justify-self:end;margin-top:0}
   .ka .pg-annonsering .as-ad{padding-bottom:40px}
   .ka .pg-annonsering .anx-step-text{padding-left:64px}
   .ka .pg-annonsering .anx-step-text::before{font-size:54px}

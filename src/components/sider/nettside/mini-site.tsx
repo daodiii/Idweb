@@ -20,6 +20,8 @@ export type Trade = {
   cta: string;
   second: string;
   info: string;
+  /** Opening hours as schema.org writes them, shown in the code layer. */
+  hours: string;
   /** what the visitor is told changed, in plain words */
   note: string;
   /** the trade's schema.org type, shown in the code layer */
@@ -42,6 +44,7 @@ export const TRADES: readonly Trade[] = [
     cta: "Se dagens bakst",
     second: "Bestill kake",
     info: "Åpent nå · til 17",
+    hours: "Mo-Sa 07:00-17:00",
     note: "Varm serif, ovnsrødt og safran, brødet i en bue.",
     schema: "Bakery",
     kind: "Bakeri",
@@ -64,6 +67,7 @@ export const TRADES: readonly Trade[] = [
     cta: "Book service",
     second: "Se priser",
     info: "Ledig i morgen 08:30",
+    hours: "Mo-Fr 08:30-17:00",
     note: "Kraftig grotesk, mørk grønn og lime, delt i to.",
     schema: "BicycleStore",
     kind: "Sykkelverksted",
@@ -86,6 +90,7 @@ export const TRADES: readonly Trade[] = [
     cta: "Bestill time",
     second: "Akutt-time",
     info: "Åpent til 20:00",
+    hours: "Mo-Fr 08:00-20:00",
     note: "Rolig og lys, havblått, byen over teksten.",
     schema: "Dentist",
     kind: "Tannlege",
@@ -108,6 +113,7 @@ export const TRADES: readonly Trade[] = [
     cta: "Finn ledig tid",
     second: "Prisliste",
     info: "Ledig i dag 18:15",
+    hours: "Tu-Sa 10:00-18:00, Th 10:00-21:00",
     note: "Svart og rosa, bare skrift, så stor den får plass.",
     schema: "HairSalon",
     kind: "Frisør",
