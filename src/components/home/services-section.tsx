@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Arrow } from "@/components/home/arrow";
 import { Marker } from "@/components/home/marker";
+import { ChatWindow } from "@/components/tjenester/chat-parts";
+import { QAS } from "@/components/tjenester/chatbot-content";
 import { BENTO } from "@/lib/home/services/bento";
 import { startServicesStage } from "@/lib/home/services-stage";
 
@@ -36,7 +38,12 @@ export function ServicesSection() {
               {t.example && (
                 <div className="bt-stage" aria-hidden="true" data-nosnippet data-ui>
                   <div className="bt-frame" data-bt={t.k}>
-                    <div className="bt-host" />
+                    {t.k === "chat" ? (
+                      // the chatbot page's own window and first question; services-stage.ts plays it in once
+                      <ChatWindow messages={[{ from: "me", text: QAS[0].q }, { from: "bot", text: QAS[0].a }]} typing />
+                    ) : (
+                      <div className="bt-host" />
+                    )}
                   </div>
                 </div>
               )}
