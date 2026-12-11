@@ -51,3 +51,8 @@ tools/node_modules/
 
 # built from src/lib/content/blog/nyheter/*.json by scripts/nyheter/bygg-indeks.mjs
 src/lib/content/blog/nyheter/generated.ts
+
+# the fjord painter (scripts/illustrations/fjord)
+.venv-fjord/
+.fjord-master/
+__pycache__/
