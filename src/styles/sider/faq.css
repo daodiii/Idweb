@@ -1,0 +1,139 @@
+/*
+ * /faq: «the questions people really ask before they buy». Scoped under .pg-faq (classes prefixed fq-), so nothing here
+ * reaches the shared A · Klar styles. Colour logic: a white page whose head sinks into the yellow index band
+ * (#FFC933, the homepage's SEO tile) at the middle of the headline's second line; the answers on white with the open
+ * one turning yellow; the short version on navy; the closing band yellow again, into the navy footer.
+ */
+.pg-faq{--fq-y:#FFC933;--fq-navy:#132646;--fq-tile:#F2F4F8;--fq-lift:0 1px 2px rgba(19,38,70,.10),0 24px 48px -24px rgba(19,38,70,.38)}
+
+/* ---------- head: white over yellow, the seam through «spørsmål» ---------- */
+.pg-faq .fq-head{position:relative;isolation:isolate;overflow:clip;background:#fff}
+.pg-faq .fq-head-top{padding-top:40px}
+.pg-faq .crumbs ol{margin-bottom:clamp(28px,4vw,56px)}
+.pg-faq .fq-head h1{position:relative;font-size:clamp(76px,15.4vw,212px);font-weight:500;letter-spacing:-.055em;line-height:.9;color:var(--fq-navy);text-wrap:nowrap}
+/* the water: starts in the middle of the second line's lowercase letters and runs under everything below */
+.pg-faq .fq-head h1::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:1.36em;height:100vh;background:var(--fq-y)}
+.pg-faq .fq-l{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.pg-faq .fq-l > span{display:inline-block}
+.pg-faq .fq-head-foot{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;align-items:end;padding-block:clamp(36px,4.4vw,64px) 0}
+.pg-faq .fq-say{max-width:18ch;font-size:clamp(26px,2.5vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.12;color:var(--fq-navy);text-wrap:balance}
+.pg-faq .fq-sub{max-width:44ch;font-size:18px;line-height:1.55;color:var(--fq-navy)}
+
+/* ---------- the index band: the live count and the search ---------- */
+.pg-faq .fq-band{background:var(--fq-y);color:var(--fq-navy);padding-block:clamp(48px,6vw,88px) clamp(64px,8vw,120px)}
+.pg-faq .fq-band-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 64px;align-items:end}
+.pg-faq .fq-count{display:flex;align-items:flex-end;gap:clamp(16px,2vw,28px)}
+.pg-faq .fq-num{display:block;font-size:clamp(150px,19vw,280px);font-weight:500;letter-spacing:-.07em;line-height:.76;font-variant-numeric:tabular-nums;animation:fq-pop 420ms var(--out) both}
+.pg-faq .fq-count-t{max-width:16ch;padding-bottom:.2em;font-size:clamp(20px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.pg-faq .fq-search{display:flex;flex-direction:column;gap:14px}
+.pg-faq .fq-search label{font-size:17px;font-weight:600}
+.pg-faq .fq-field{position:relative;display:flex;align-items:center;height:76px;padding:0 20px 0 26px;gap:14px;border-radius:24px;background:#fff;box-shadow:var(--fq-lift);transition:box-shadow 200ms var(--out)}
+.pg-faq .fq-field:focus-within{box-shadow:0 0 0 3px var(--fq-navy),var(--fq-lift)}
+.pg-faq .fq-field input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:500 22px/1 var(--font);letter-spacing:-.01em;color:var(--fq-navy)}
+.pg-faq .fq-field input::placeholder{color:#59647A;font-weight:400}
+.pg-faq .fq-field input::-webkit-search-cancel-button{display:none}
+.pg-faq .fq-clear{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--fq-tile);color:var(--fq-navy);cursor:pointer}
+.pg-faq .fq-short{display:flex;flex-wrap:wrap;gap:8px}
+.pg-faq .fq-short button{height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.62);font:500 16px/1 var(--font);color:var(--fq-navy);cursor:pointer;transition:background-color 160ms,color 160ms,transform 160ms var(--out)}
+.pg-faq .fq-short button[aria-pressed="true"]{background:var(--fq-navy);color:#fff}
+.pg-faq .fq-short button:active{transform:scale(.96)}
+.pg-faq .fq-short button:focus-visible,.pg-faq .fq-clear:focus-visible{outline:3px solid var(--fq-navy);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.pg-faq .fq-short button:hover{background:#fff}.pg-faq .fq-short button[aria-pressed="true"]:hover{background:#1D3765}}
+
+/* ---------- the answers: a sticky heading beside filled tiles ---------- */
+.pg-faq .fq-list{padding-block:clamp(72px,9vw,136px)}
+.pg-faq .fq-list-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(40px,5vw,80px);align-items:start}
+.pg-faq .fq-side{position:sticky;top:112px;display:flex;flex-direction:column;gap:16px}
+.pg-faq .fq-side h2{max-width:9ch;font-size:clamp(38px,3.8vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.02}
+.pg-faq .fq-side p{max-width:28ch;font-size:17px;color:var(--muted)}
+.pg-faq .fq-tiles{display:flex;flex-direction:column;gap:8px}
+.pg-faq .fq-tile{border-radius:22px;background:var(--fq-tile);transition:background-color 240ms var(--out),box-shadow 240ms var(--out)}
+.pg-faq .fq-tile[open]{background:var(--fq-y);box-shadow:var(--fq-lift)}
+.pg-faq .fq-tile summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;padding:20px 26px;list-style:none;cursor:pointer;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--fq-navy)}
+.pg-faq .fq-tile summary::-webkit-details-marker{display:none}
+.pg-faq .fq-tile summary:focus-visible{outline:3px solid var(--fq-navy);outline-offset:3px;border-radius:22px}
+.pg-faq .fq-tile i{position:relative;flex:none;width:18px;height:18px}
+.pg-faq .fq-tile i::before,.pg-faq .fq-tile i::after{content:"";position:absolute;left:0;top:7.5px;width:18px;height:3px;border-radius:2px;background:currentColor;transition:transform 260ms var(--out)}
+.pg-faq .fq-tile i::after{transform:rotate(90deg)}
+.pg-faq .fq-tile[open] i::after{transform:rotate(0deg)}
+.pg-faq .fq-tile p{max-width:58ch;padding:0 26px 28px;font-size:18px;line-height:1.6;color:var(--fq-navy);text-wrap:pretty}
+.pg-faq .fq-tile[open] p{animation:fq-in 360ms var(--out) both}
+.pg-faq mark{background:var(--fq-y);color:inherit;border-radius:3px;box-shadow:0 0 0 2px var(--fq-y)}
+.pg-faq .fq-tile[open] mark{background:#fff;box-shadow:0 0 0 2px #fff}
+.pg-faq .fq-none{padding:28px;border-radius:22px;background:var(--fq-tile);font-size:19px;color:var(--fq-navy)}
+.pg-faq .fq-none a,.pg-faq .fq-none button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pg-faq .fq-none :focus-visible{outline:2px solid var(--fq-navy);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.pg-faq .fq-tile:not([open]):hover{background:#E8ECF3}}
+
+/* ---------- the short version: a navy poster, giant words left, small facts right ---------- */
+.pg-faq .fq-poster{background:var(--fq-navy);color:#fff;padding-block:clamp(72px,8vw,120px)}
+.pg-faq .fq-poster h2{margin-bottom:clamp(28px,3.4vw,48px);font-size:clamp(20px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;color:var(--fq-y)}
+.pg-faq .fq-poster ul{margin:0;padding:0;list-style:none}
+.pg-faq .fq-poster li{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.pg-faq .fq-poster b{font-size:clamp(46px,8.2vw,124px);font-weight:500;letter-spacing:-.05em;line-height:1.02;white-space:nowrap;transition:color 200ms}
+.pg-faq .fq-poster span{max-width:24ch;font-size:clamp(19px,1.6vw,22px);line-height:1.35;text-align:right;color:rgba(255,255,255,.86)}
+@media (hover:hover) and (pointer:fine){.pg-faq .fq-poster li:hover b{color:var(--fq-y)}}
+
+/* ---------- the close: the whole yellow band is the button ---------- */
+.pg-faq .fq-end{padding-block:clamp(72px,8vw,120px) clamp(64px,7vw,104px)}
+.pg-faq .fq-end-band{display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:min(54svh,460px);padding:clamp(24px,3vw,40px) clamp(24px,3vw,44px) clamp(14px,1.6vw,26px);border-radius:32px;background:var(--fq-y);color:var(--fq-navy);box-shadow:var(--fq-lift);transition:background-color 200ms,color 200ms,transform 200ms var(--out)}
+.pg-faq .fq-end-top{display:flex;justify-content:space-between;gap:24px;font-size:20px;font-weight:500;line-height:1.35}
+.pg-faq .fq-end-top > span{max-width:34ch}
+.pg-faq .fq-end-top svg{flex:none;transition:transform 240ms var(--out)}
+.pg-faq .fq-end-word{display:block;font-size:clamp(66px,18vw,232px);font-weight:500;letter-spacing:-.06em;line-height:1.04;white-space:nowrap}
+.pg-faq .fq-end-band:focus-visible{outline:3px solid var(--fq-navy);outline-offset:4px}
+.pg-faq .fq-end-band:active{transform:scale(.995)}
+@media (hover:hover) and (pointer:fine){
+  .pg-faq .fq-end-band:hover{background:var(--fq-navy);color:var(--fq-y)}
+  .pg-faq .fq-end-band:hover svg{transform:translate(4px,-4px)}
+}
+.pg-faq .fq-end-reach{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;font-size:17px;color:var(--muted)}
+.pg-faq .fq-end-reach a{font-weight:600;color:var(--fq-navy)}
+.pg-faq .fq-end-reach a:focus-visible{outline:2px solid var(--fq-navy);outline-offset:3px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.pg-faq .fq-end-reach a:hover{text-decoration:underline;text-underline-offset:4px}}
+
+/* ---------- motion: the headline rises from behind its lines once; parts arrive as they scroll in ---------- */
+@keyframes fq-rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fq-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fq-pop{from{opacity:.2;transform:translateY(.08em)}to{opacity:1;transform:none}}
+@keyframes fq-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .pg-faq .fq-l > span{animation:fq-rise 900ms var(--out) both}
+  .pg-faq .fq-l + .fq-l > span{animation-delay:110ms}
+  .pg-faq .fq-head-foot > *{animation:fq-up 700ms var(--out) both;animation-delay:420ms}
+  .pg-faq .fq-head-foot > * + *{animation-delay:500ms}
+  @supports (animation-timeline:view()){
+    .pg-faq .fq-tile,.pg-faq .fq-poster li,.pg-faq .fq-side,.pg-faq .fq-end-band{animation:fq-up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+@media (prefers-reduced-motion:reduce){.pg-faq .fq-num,.pg-faq .fq-tile[open] p{animation:none}}
+
+/* ---------- tablet and phone ---------- */
+@media (max-width:900px){
+  .pg-faq .fq-head-foot,.pg-faq .fq-band-g,.pg-faq .fq-list-g{grid-template-columns:minmax(0,1fr)}
+  .pg-faq .fq-side{position:static}
+  .pg-faq .fq-side h2{max-width:none}
+}
+@media (max-width:600px){
+  .pg-faq .fq-head-top{padding-top:28px}
+  .pg-faq .fq-head h1{font-size:clamp(64px,21vw,100px);letter-spacing:-.05em}
+  .pg-faq .fq-head-foot{gap:18px}
+  .pg-faq .fq-say{font-size:24px}
+  .pg-faq .fq-sub{font-size:17px}
+  .pg-faq .fq-num{font-size:clamp(120px,40vw,170px)}
+  .pg-faq .fq-count-t{font-size:19px}
+  .pg-faq .fq-field{height:64px;padding:0 12px 0 18px;border-radius:20px}
+  .pg-faq .fq-field input{font-size:18px}
+  .pg-faq .fq-side h2{font-size:clamp(32px,9vw,40px)}
+  .pg-faq .fq-tiles{gap:6px}
+  .pg-faq .fq-tile{border-radius:18px}
+  .pg-faq .fq-tile summary{min-height:64px;padding:18px 20px;font-size:18px}
+  .pg-faq .fq-tile p{padding:0 20px 22px;font-size:16.5px}
+  .pg-faq .fq-poster li{flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:22px}
+  .pg-faq .fq-poster b{font-size:12.4vw}
+  .pg-faq .fq-poster span{text-align:left;font-size:16px}
+  .pg-faq .fq-end-band{min-height:46svh;gap:40px;border-radius:24px;padding:22px 20px 10px}
+  .pg-faq .fq-end-top{font-size:17px}
+  .pg-faq .fq-end-top svg{width:32px;height:32px}
+  .pg-faq .fq-end-word{font-size:clamp(60px,19.5vw,92px)}
+}
