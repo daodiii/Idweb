@@ -3,7 +3,6 @@
 import {
   useEffect,
   useRef,
-  useState,
   type CSSProperties,
   type ReactNode,
 } from "react";
@@ -12,13 +11,10 @@ import Link from "next/link";
 import { Arrow } from "@/components/home/arrow";
 import { MIDDLE_BAND, canHover, filmsOff, playOnly, stopFilm } from "@/components/home/film-focus";
 
-export type Trade = "tannlege" | "bil" | "organisasjon";
-
 export type WorkTile = {
   id: string;
   name: string;
   trade: string;
-  tag: Trade;
   /** The client's own colour; the tile is a field of it. */
   colour: string;
   /** Dark ink on light client colours (Ringebu). */
@@ -33,31 +29,16 @@ export type WorkTile = {
   film?: string;
 };
 
-const FILTERS: { tag: Trade | "alle"; label: string }[] = [
-  { tag: "alle", label: "Alle" },
-  { tag: "tannlege", label: "Tannlege" },
-  { tag: "bil", label: "Bil" },
-  { tag: "organisasjon", label: "Organisasjon" },
-];
-
 /**
  * The work grid: each client is a tile in their own colour, two columns of uneven heights with the right column
  * dropped. Hovering a tile (or, on a touch screen, scrolling it into the middle of the screen) sets the tile's
- * scene going: the site scrolls in its frame, the phones step up. The filter above narrows the grid by trade.
+ * scene going: the site scrolls in its frame, the phones step up.
  */
-export function WorkGrid({
-  tiles,
-  lede,
-}: {
-  tiles: WorkTile[];
-  lede?: ReactNode;
-}) {
-  const [tag, setTag] = useState<Trade | "alle">("alle");
+export function WorkGrid({ tiles }: { tiles: WorkTile[] }) {
   const gridRef = useRef<HTMLDivElement>(null);
-  const shown = tiles.filter((t) => tag === "alle" || t.tag === tag);
   const cols = [
-    shown.filter((_, i) => i % 2 === 0),
-    shown.filter((_, i) => i % 2 === 1),
+    tiles.filter((_, i) => i % 2 === 0),
+    tiles.filter((_, i) => i % 2 === 1),
   ];
 
   // Tiles below the first screen rise in as they reach it.
@@ -78,7 +59,7 @@ export function WorkGrid({
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [tag]);
+  }, []);
 
   // Touch screens have no hover: the tile in the middle of the screen plays instead.
   useEffect(() => {
@@ -94,7 +75,7 @@ export function WorkGrid({
     );
     grid.querySelectorAll(".rf-tile").forEach((t) => io.observe(t));
     return () => io.disconnect();
-  }, [tag]);
+  }, []);
 
   // A film plays only while the pointer (or keyboard focus) is on its tile, or on a touch screen while the tile is in
   // the middle of the screen, and only one at a time; when it stops, the still scene fades back. With reduced motion
@@ -142,38 +123,10 @@ export function WorkGrid({
         v.classList.remove("is-on");
       });
     };
-  }, [tag]);
+  }, []);
 
   return (
     <>
-      <div className="rf-bar">
-        <div className="rf-filter" role="group" aria-label="Vis kunder innen">
-          {FILTERS.map((f) => {
-            const n =
-              f.tag === "alle"
-                ? tiles.length
-                : tiles.filter((t) => t.tag === f.tag).length;
-            return (
-              <button
-                key={f.tag}
-                type="button"
-                aria-pressed={tag === f.tag}
-                onClick={() => setTag(f.tag)}
-              >
-                <span>{f.label}</span>
-                <sup>{n}</sup>
-              </button>
-            );
-          })}
-        </div>
-        {lede}
-      </div>
-      <p className="rf-live" aria-live="polite">
-        {tag === "alle"
-          ? ""
-          : `Viser ${shown.length} av ${tiles.length} kunder.`}
-      </p>
-
       <div className="rf-grid" ref={gridRef}>
         {cols.map((col, ci) => (
           <ul className="rf-col" key={ci}>

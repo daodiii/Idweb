@@ -5,23 +5,12 @@
 .ka.pg-ref{--lead:20px;--body:17px;--small:14px;--tile-shadow:0 1px 2px rgba(19,38,70,.10),0 26px 50px -24px rgba(19,38,70,.42)}
 
 /* ── head: the services page's calm hero (sp-hero, ovp-head); only the gap above the filter is ours ── */
-.ka.calm.pg-ref .rf-hero{padding-bottom:clamp(40px,5vw,72px)}
+.ka.calm.pg-ref .rf-hero{padding-bottom:clamp(56px,7vw,112px)}
 .ka.calm.pg-ref .ovp-head h1{font-size:clamp(38px,4.6vw,68px);max-width:18ch}
 .ka.calm.pg-ref .ovp-head .sp-lede{max-width:40ch}
-.ka.pg-ref .rf-bar{margin-bottom:clamp(56px,6vw,96px)}
-@media (prefers-reduced-motion:no-preference){.ka.pg-ref .rf-filter{animation:rf-fade 700ms var(--out) 240ms both}}
-@keyframes rf-fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ── filter: words with counts, no chips ─────────────────────────────────── */
 .ka.pg-ref .rf-work{padding-bottom:clamp(120px,12vw,200px)}
-.ka.pg-ref .rf-filter{display:flex;flex-wrap:wrap;gap:6px 28px}
-.ka.pg-ref .rf-filter button{display:inline-flex;align-items:flex-start;gap:3px;min-height:44px;align-items:center;font:600 var(--lead)/1 var(--font);color:#59647A;letter-spacing:-.01em;transition:color 200ms}
-.ka.pg-ref .rf-filter button sup{display:inline-block;font-size:13px;font-weight:600;align-self:flex-start;margin-top:8px}
-.ka.pg-ref .rf-filter button[aria-pressed="true"]{color:var(--heading)}
-.ka.pg-ref .rf-filter button[aria-pressed="true"] span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-@media (hover:hover) and (pointer:fine){.ka.pg-ref .rf-filter button:hover{color:var(--heading)}}
-.ka.pg-ref .rf-filter button:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:6px}
-.ka.pg-ref .rf-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ── the uneven grid ─────────────────────────────────────────────────────── */
 .ka.pg-ref .rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
@@ -99,9 +88,6 @@
 }
 
 @media (max-width:860px){
-    .ka.pg-ref .rf-bar{margin-bottom:48px}
-    .ka.pg-ref .rf-filter{gap:4px 14px}
-  .ka.pg-ref .rf-filter button{font-size:17px}
   .ka.pg-ref .rf-grid{grid-template-columns:minmax(0,1fr);gap:72px}
   .ka.pg-ref .rf-col{gap:72px}
   .ka.pg-ref .rf-col + .rf-col{padding-top:0}
