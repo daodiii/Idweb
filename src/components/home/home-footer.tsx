@@ -46,8 +46,6 @@ export function HomeFooter() {
             <span>
               <Link href="/personvern">Personvern</Link>
               <Link href="/vilkar">Vilkår</Link>
-              {/* the CC BY photographs on the homepage are credited on /vilkar#bilder */}
-              <Link href="/vilkar#bilder">Bilder</Link>
               <CookieSettingsButton className="cookie-btn" />
             </span>
           </div>

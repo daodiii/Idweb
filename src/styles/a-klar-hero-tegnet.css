@@ -1,0 +1,15 @@
+/* The painted hero (HeroTegnet): one fjord in three lights, each an <img> (inside a <picture>) stacked in .hfr-pics,
+   dissolving into the next. Builds on a-klar-hero.css (.hfr-pics, .hfr-scrim) and a-klar-hero-kompakt.css (.hk-d:
+   sticky hero, scroll sink). */
+/* the new light fades in on top of the one it covers; that one drops away only after the dissolve, beneath it */
+.ka.calm .htg .htg-lys{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;z-index:0;transition:opacity 0s 2.4s}
+/* on very wide screens the hero is a low strip: show a lower cut, so the ferry stays above the logos and the moon is not cut in half */
+@media (min-width:1700px){.ka.calm .htg .htg-lys{object-position:50% 64%}}
+.ka.calm .htg .htg-lys.forrige{opacity:1;z-index:1;transition:none}
+.ka.calm .htg .htg-lys.on{opacity:1;z-index:2;transition:opacity 2.4s cubic-bezier(.45,0,.25,1)}
+/* the painting keeps its own contrast, so it needs less of the photographs' scrim */
+.ka.calm .hk-d .htg .hfr-scrim{background:linear-gradient(180deg,rgba(8,12,10,.26) 0%,rgba(8,12,10,.1) 55%,rgba(8,12,10,.46) 100%)} /* taste-skill-ignore: neutral scrim under the words and the logos */
+/* the words lie over painted mountains and sky: a soft shadow holds them off the picture in every light */
+.ka.calm .hk-d:has(.htg) :is(h1,.hf-lede){text-shadow:0 1px 2px rgba(8,12,10,.28),0 2px 26px rgba(8,12,10,.42)}
+/* phones load their own upright crop (the -mobil files: the high peak, the village and the ferry), already framed */
+@media (prefers-reduced-motion:reduce){.ka.calm .htg .htg-lys{transition:none}}

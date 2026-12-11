@@ -1,21 +1,21 @@
 import Link from "next/link";
 import { Marker } from "@/components/home/marker";
-import { HeroRull } from "@/components/home/hero-rull";
+import { HeroTegnet } from "@/components/home/hero-tegnet";
 import { LogoTicker } from "@/components/home/logo-ticker";
 
 const LEDE = "Nettsider, systemer og markedsføring for norske bedrifter.";
 
 /**
- * Hero «Skyv»: the promise, one line naming what we build and two buttons, centred over Norwegian nature photographs
- * that change on their own (HeroRull), with the client logos sliding along the foot of the photographs. It is about
- * 80 % of a screen tall, so the next section shows before any scrolling; the hero stands still while the rest of the
- * page (.hk-over in page.tsx) slides up over it. Styles in a-klar-hero.css and a-klar-hero-kompakt.css. The CC BY
- * photographs are credited on /vilkar#bilder.
+ * Hero «Skyv»: the promise, one line naming what we build and two buttons, centred over one painted Norwegian fjord whose
+ * light changes on its own, day, northern lights, dawn (HeroTegnet), with the client logos sliding along the foot of
+ * the picture. It is about 80 % of a screen tall, so the next section shows before any scrolling; the hero stands still
+ * while the rest of the page (.hk-over in page.tsx) slides up over it. Styles in a-klar-hero.css,
+ * a-klar-hero-kompakt.css and a-klar-hero-tegnet.css.
  */
 export function Hero() {
   return (
     <section className="hero hf hf-over hk-d" aria-labelledby="hero-h">
-      <HeroRull />
+      <HeroTegnet />
       <div className="hk-dim" aria-hidden="true" />
       <div className="wrap hk-d-in">
         <h1 id="hero-h">
