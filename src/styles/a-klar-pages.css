@@ -128,7 +128,7 @@
 .ka .g-contact .intro p{color:#C3C8D2;font-size:17px}
 .ka .g-contact .reach{display:flex;flex-direction:column;gap:8px;font-size:16px;padding-top:8px}
 .ka .g-contact .reach span{color:#C3C8D2}
-@media (hover:hover) and (pointer:fine){.ka .g-contact .intro a:hover{color:#DCE7DE}}
+@media (hover:hover) and (pointer:fine){.ka .g-contact .intro a:hover{color:#E8EEF7}}
 .ka .g-contact .intro p.note{font-size:13px;color:#C3C8D2}
 .ka .g-contact .note a{text-decoration:underline;text-underline-offset:3px}
 .ka .cform{display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:20px;background:#fff;color:var(--ink)}
@@ -136,7 +136,7 @@
 .ka .cform .field{display:flex;flex-direction:column;gap:8px}
 .ka .cform .field label,.ka .cform legend{font-weight:600;font-size:14px}
 .ka .cform .field input,.ka .cform .field textarea{font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);transition:border-color 160ms,box-shadow 160ms}
-.ka .cform .field input:focus,.ka .cform .field textarea:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 3px rgba(11,82,50,.15)}
+.ka .cform .field input:focus,.ka .cform .field textarea:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 3px rgba(19,38,70,.15)}
 .ka .cform fieldset{border:0;margin:0;padding:0}
 .ka .cform legend{margin-bottom:10px}
 .ka .cform .chips{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}

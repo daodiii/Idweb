@@ -37,7 +37,7 @@
 /* ---------- header: see-through with blur; slides away on scroll down, back on scroll up (header-autohide.tsx) ---------- */
 :root:has(.ka.calm) .ka.hdr{transition:transform var(--dur-ui) var(--out)}
 :root:has(.ka.calm) .ka.hdr[data-hide]:not(:focus-within){transform:translateY(-100%)}
-:root:has(.ka.calm) .ka .top{background:rgba(250,250,249,.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+:root:has(.ka.calm) .ka .top{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 @media (prefers-reduced-motion:reduce){:root:has(.ka.calm) .ka.hdr{transition:none}}
 
 /* ---------- signature: one lime marker stroke behind a key word, drawn in once ---------- */
@@ -86,8 +86,8 @@
 .ka.calm .wk-card{position:relative;aspect-ratio:620/420;overflow:hidden;border-radius:var(--r-card);background:var(--surface)}
 .ka.calm .wk-card img{object-fit:cover;object-position:top}
 /* a page in a soft frame, and a phone with a dark bezel */
-.ka.calm .wk-desk{position:absolute;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(13,26,18,.08),0 30px 60px -30px rgba(13,26,18,.45)}
-.ka.calm .wk-phone{position:absolute;overflow:hidden;aspect-ratio:520/1125;border:5px solid #15171C;border-radius:26px;background:#15171C;box-shadow:0 30px 50px -24px rgba(13,26,18,.55)}
+.ka.calm .wk-desk{position:absolute;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(19,38,70,.08),0 30px 60px -30px rgba(19,38,70,.45)}
+.ka.calm .wk-phone{position:absolute;overflow:hidden;aspect-ratio:520/1125;border:5px solid #15171C;border-radius:26px;background:#15171C;box-shadow:0 30px 50px -24px rgba(19,38,70,.55)}
 .ka.calm .wk-phone img{border-radius:20px}
 /* MK Auto: desktop and phone side by side */
 .ka.calm .wk-mk .wk-desk{left:6%;top:17%;width:72%;aspect-ratio:2040/1275}
@@ -232,18 +232,18 @@
 }
 
 /* ---------- colour from the clients: each work card on a pastel field from that client's own palette ---------- */
-.ka.calm .wk-mk{background:#F4E1DF}
-.ka.calm .wk-trio{background:#DFECE3}
-.ka.calm .wk-kong{background:#DCE9F1}
-.ka.calm .wk-ringebu{background:#DCECE9}
+.ka.calm .wk-mk{background:#FFC933;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+.ka.calm .wk-trio{background:#3DBE78;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+.ka.calm .wk-kong{background:#86C8F7;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+.ka.calm .wk-ringebu{background:#86C8F7;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
 /* the testimonial card takes the chosen client's tint, as the logo below it takes the client's colours */
-.ka.calm .tm{--tint:#E2EEE3}
-.ka.calm .tm.tm-on-iqra{--tint:#F6F0CF}
-.ka.calm .tm.tm-on-brobekk{--tint:#E1E9F3}
-.ka.calm .tm.tm-on-ringebu{--tint:#DCEBEA}
+.ka.calm .tm{--tint:#EEF2F8}
+.ka.calm .tm.tm-on-iqra{--tint:#FFC933}
+.ka.calm .tm.tm-on-brobekk{--tint:#86C8F7}
+.ka.calm .tm.tm-on-ringebu{--tint:#86C8F7}
 .ka.calm .tm-stage{background:var(--tint);transition:background-color .6s var(--out)}
 /* one section on a full-width soft field, so the page changes world once in the middle */
-.ka.calm #prosess{background:#DCE7DE}
+.ka.calm #prosess{background:#E8EEF7}
 .ka.calm #prosess .stage{background:rgba(255,255,255,.62)}
 .ka.calm .band.warm + .band{border-top:0}
 @media (prefers-reduced-motion:reduce){.ka.calm .tm-stage{transition:none}}
@@ -251,7 +251,7 @@
 /* ---------- quote request: the page ends under the northern lights (quote-section.tsx) ----------
    A night sky with the moment's aurora drifting at the top lightens into the footer's Forest, so the page closes in one
    sweep. The promise and the three terms sit on the left in white; the wizard floats on the right as a bright card. */
-.ka.calm .qt{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(96px,10vw,160px) clamp(88px,9vw,136px);border-top:0;color:#fff;background:linear-gradient(180deg,#02150E 0%,#031F15 38%,#03311F 72%,#033E21 100%)}
+.ka.calm .qt{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(96px,10vw,160px) clamp(88px,9vw,136px);border-top:0;color:#fff;background:linear-gradient(180deg,#0B1730 0%,#0F1D38 38%,#132646 72%,#132646 100%)}
 /* a few stars, painted once */
 .ka.calm .qt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;background:
   radial-gradient(1.4px 1.4px at 8% 12%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 22% 30%,#fff 50%,transparent 60%),
@@ -267,7 +267,7 @@
 @media (min-width:901px){.ka.calm .qt-g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(48px,6vw,96px)}}
 /* the promise */
 .ka.calm .qt-side{position:static;gap:26px;padding-top:clamp(0px,2vw,24px)}
-.ka.calm .qt-side h2{max-width:14ch;font-size:clamp(38px,4.4vw,64px);line-height:1.06;color:#fff;text-wrap:balance;text-shadow:0 2px 24px rgba(2,21,14,.5)}
+.ka.calm .qt-side h2{max-width:14ch;font-size:clamp(38px,4.4vw,64px);line-height:1.06;color:#fff;text-wrap:balance;text-shadow:0 2px 24px rgba(10,20,40,.5)}
 .ka.calm .qt .mk path{stroke-opacity:.9}
 .ka.calm .qt-lede{max-width:40ch;color:rgba(255,255,255,.82)}
 .ka.calm .qt-terms{display:flex;flex-direction:column;gap:14px;margin:6px 0 4px;padding:0;list-style:none;font-size:18px;font-weight:500;color:#fff}
@@ -275,7 +275,7 @@
 .ka.calm .qt-terms li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.6 2.6L14 7.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .ka.calm .qt-reach{color:rgba(255,255,255,.75)}
 .ka.calm .qt-reach a{color:#fff}
-@media (hover:hover) and (pointer:fine){.ka.calm .qt-reach a:hover{color:#DCE7DE}}
+@media (hover:hover) and (pointer:fine){.ka.calm .qt-reach a:hover{color:#E8EEF7}}
 /* the request so far is read out to screen readers; sighted visitors see it in the card («Så langt», «Dette sender dere») */
 .ka.calm .qt-sum{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ka.calm .qt-strip,.ka.calm .qt-final{display:block;background:var(--card)}
@@ -295,7 +295,7 @@
 .ka.calm .qt-prog .done span::before{content:"\2713";box-shadow:inset 0 0 0 1px var(--cobalt);color:var(--cobalt)}
 .ka.calm .qt-prog .cur i::after{transform:scaleX(0)}
 /* the two big choices: white tiles, a Pine ring when chosen */
-.ka.calm .qt-mode{border:0;border-radius:var(--r-sm);background:var(--card);box-shadow:0 1px 2px rgba(13,26,18,.06);transition:box-shadow var(--dur-ui) var(--out),transform 160ms var(--out)}
+.ka.calm .qt-mode{border:0;border-radius:var(--r-sm);background:var(--card);box-shadow:0 1px 2px rgba(19,38,70,.06);transition:box-shadow var(--dur-ui) var(--out),transform 160ms var(--out)}
 .ka.calm .qt-mode b{font-weight:600}
 .ka.calm .qt-mode[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--cobalt)}
 /* the extras as a checklist on hairlines */
@@ -336,7 +336,7 @@
   :root:has(.ka.calm) .ka .hasmenu:is(:hover,:focus-within) > a::after{transform:translateY(3px) rotate(225deg)}
   /* the dropdown starts inside the header so the pointer never leaves it on the way down; its box (::before) starts below */
   :root:has(.ka.calm) .ka .dropdown{--edge:max(4vw,calc((100% - 1440px) / 2));left:var(--edge);right:var(--edge);top:calc(100% - 22px);min-width:0;transform:translateY(-6px);transition:opacity var(--dur-ui) var(--out),transform var(--dur-ui) var(--out),visibility 0s var(--dur-ui)}
-  :root:has(.ka.calm) .ka .dropdown::before{inset:30px 0 0;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;box-shadow:0 40px 80px -40px rgba(13,26,18,.35)}
+  :root:has(.ka.calm) .ka .dropdown::before{inset:30px 0 0;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;box-shadow:0 40px 80px -40px rgba(19,38,70,.35)}
   :root:has(.ka.calm) .ka .dropdown a{white-space:normal}
   :root:has(.ka.calm) .ka .dropdown .dd-d{display:block}
 }
@@ -348,13 +348,13 @@
 @media (min-width:821px){
   :root:has(.ka.calm) .ka .dropdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:52px 20px 20px}
   :root:has(.ka.calm) .ka .dropdown > a{display:flex;flex-direction:column;gap:6px;min-height:118px;padding:18px 20px;border-radius:var(--r-sm);background:var(--surface);transition:transform var(--dur-ui) var(--out),filter var(--dur-ui) var(--out)}
-  :root:has(.ka.calm) .ka .dropdown > a:nth-child(1){background:#DCE9F1}
-  :root:has(.ka.calm) .ka .dropdown > a:nth-child(2){background:#DFECE3}
-  :root:has(.ka.calm) .ka .dropdown > a:nth-child(3){background:#F4E1DF}
-  :root:has(.ka.calm) .ka .dropdown > a:nth-child(4){background:#ECEEF9}
-  :root:has(.ka.calm) .ka .dropdown > a:nth-child(5){background:#DCECE9}
-  :root:has(.ka.calm) .ka .dropdown > a:nth-child(6){background:#F6F0CF}
-  :root:has(.ka.calm) .ka .dropdown > a:nth-child(7){background:#F1E4D6}
+  :root:has(.ka.calm) .ka .dropdown > a:nth-child(1){background:#86C8F7;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+  :root:has(.ka.calm) .ka .dropdown > a:nth-child(2){background:#3DBE78;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+  :root:has(.ka.calm) .ka .dropdown > a:nth-child(3){background:#FFC933;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+  :root:has(.ka.calm) .ka .dropdown > a:nth-child(4){background:#86C8F7;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+  :root:has(.ka.calm) .ka .dropdown > a:nth-child(5){background:#86C8F7;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+  :root:has(.ka.calm) .ka .dropdown > a:nth-child(6){background:#FFC933;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+  :root:has(.ka.calm) .ka .dropdown > a:nth-child(7){background:#FFC933;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
   :root:has(.ka.calm) .ka .dropdown > a:nth-child(8){justify-content:flex-end;background:none;box-shadow:inset 0 0 0 1px var(--line-strong)}
   :root:has(.ka.calm) .ka .dropdown > a:nth-child(8) .dd-t{color:var(--cobalt)}
   :root:has(.ka.calm) .ka .dropdown > a:nth-child(8) .dd-t::after{content:" \2192"}
@@ -422,7 +422,7 @@
 /* the logo strip: every client as mark and name (Iqra's wordmark already holds its name) */
 .ka.calm .tk-name{display:inline}
 /* form fields: the focus ring takes the action colour */
-.ka.calm .qt-fld input:focus,.ka.calm .qt-fld textarea:focus{box-shadow:0 0 0 3px rgba(11,82,50,.18)}
+.ka.calm .qt-fld input:focus,.ka.calm .qt-fld textarea:focus{box-shadow:0 0 0 3px rgba(19,38,70,.18)}
 
 /* phone and tablet: the booking button leaves the header row and sits at the foot of the menu (mobile-menu.tsx) */
 @media (max-width:820px){:root:has(.ka.calm) .ka .top-end > .btn.book{display:none}}
