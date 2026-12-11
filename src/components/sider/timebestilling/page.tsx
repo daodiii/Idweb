@@ -11,8 +11,8 @@ import { TryBooking } from "@/components/sider/timebestilling/try-booking";
 import { JourneyBar } from "@/components/sider/timebestilling/journey-bar";
 import "@/styles/sider/timebestilling.css";
 
-/** Taken times in the example week (Ida, Jon, Sara on «Kommende timer»), so the customer's week leaves them out. */
-const TAKEN = new Set(["Tir 10:30", "Tir 13:30", "Ons 09:00"]);
+/** Taken times in the example week (Ida, Jon and Sara on «Kommende timer», Kari from the ribbon), so the customer's week leaves them out. */
+const TAKEN = new Set(["Tir 10:30", "Tir 13:30", "Ons 09:00", "Tor 12:00"]);
 
 /**
  * «Timebestilling», built on one idea: customers book while you sleep. A 24-hour ribbon opens the page, the yellow field lets the
@@ -112,7 +112,7 @@ export function TimebestillingSide() {
                     ))}
                   </div>
                 </div>
-                <figcaption id="tbs-week-cap">Slik ser kunden uken etter at fredagen er stengt. Timene til Ida, Jon og Sara er borte fra listen, fordi de er tatt.</figcaption>
+                <figcaption id="tbs-week-cap">Slik ser kunden uken etter at fredagen er stengt. Timene til Sara, Kari, Jon og Ida er borte fra listen, fordi de er tatt.</figcaption>
               </figure>
             </div>
           </div>
@@ -140,7 +140,9 @@ export function TimebestillingSide() {
                   <p>{f.answer}</p>
                 </details>
               ))}
-              <p className="tbs-faq-more">Finner du ikke svaret? Send oss en melding.</p>
+              <p className="tbs-faq-more">
+                Finner du ikke svaret? <a href="#kontakt">Send oss en melding.</a>
+              </p>
             </div>
           </div>
         </section>

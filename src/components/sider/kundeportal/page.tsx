@@ -113,7 +113,9 @@ export function KundeportalSide() {
           <div className="wrap kps-faq-grid">
             <div className="kps-faq-head">
               <h2 id="kp-faq">Spørsmål om kundeportalen</h2>
-              <p>Finner du ikke svaret? Send oss en melding.</p>
+              <p>
+                Finner du ikke svaret? <a href="#kontakt">Send oss en melding.</a>
+              </p>
             </div>
             <div className="kps-faq-list">
               {FAQS.map((f, i) => (

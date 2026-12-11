@@ -143,7 +143,9 @@ export function AiChatbotSide() {
                   </Typed>
                 </div>
               ))}
-              <p className="chs-more-q">Finner du ikke svaret? Send oss en melding.</p>
+              <p className="chs-more-q">
+                Finner du ikke svaret? <a href="#kontakt">Send oss en melding.</a>
+              </p>
             </div>
           </section>
         </div>

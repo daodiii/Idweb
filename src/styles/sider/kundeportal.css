@@ -52,7 +52,7 @@
 .ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scene figcaption b{flex:none}
 .ka.calm.sp .pg-kp .kps-zoom.is-live .kps-view{align-self:stretch;align-content:center}
 .ka.calm.sp .pg-kp .kps-scene.is-next{opacity:0;visibility:hidden;transform:scale(.84);pointer-events:none}
-.ka.calm.sp .pg-kp .kps-scene.is-on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scene.is-on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 .ka.calm.sp .pg-kp .kps-scene.is-past{opacity:0;visibility:hidden;transform:scale(1.22);pointer-events:none}
 .ka.calm.sp .pg-kp .kps-zoom.is-live .kps-note{position:absolute;right:0;bottom:24px;margin:0}
 
@@ -158,3 +158,5 @@
 @media (prefers-reduced-motion:reduce){
   .ka.calm.sp .pg-kp *{animation:none!important;transition:none!important}
 }
+.ka.calm.sp .pg-kp .kps-hero .mk path{stroke-opacity:.9}
+.ka.calm.sp .pg-kp .kps-faq-head a{color:inherit}

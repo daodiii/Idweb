@@ -23,8 +23,9 @@
 .ka.calm.sp .pg-ch .chs-hero h1{margin:0;font-size:var(--ch-display);font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:nowrap}
 .ka.calm.sp .pg-ch .chs-h1-l{display:block}
 .ka.calm.sp .pg-ch .chs-lede{margin:28px 0 0;max-width:42ch;font-size:var(--ch-lead);line-height:1.55}
-.ka.calm.sp .pg-ch .chs-promises{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 36px;padding:0;list-style:none}
-.ka.calm.sp .pg-ch .chs-promises li{padding:10px 16px;border-radius:18px 18px 18px 6px;background:#fff;font-size:15px;font-weight:600;color:var(--ch-night)}
+.ka.calm.sp .pg-ch .chs-promises{display:grid;gap:6px;margin:28px 0 36px;padding:0;list-style:none}
+.ka.calm.sp .pg-ch .chs-promises li{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--ch-night)}
+.ka.calm.sp .pg-ch .chs-promises li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--ch-night)}
 
 /* the live chat */
 .ka.calm.sp .pg-ch .chs-live{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:end}
@@ -141,3 +142,4 @@
 .ka.calm.sp .pg-ch .ch-fact{border:0;background:var(--ch-bubble)}
 .ka.calm.sp .pg-ch .ch-head{border-bottom:0}
 .ka.calm.sp .pg-ch .ch-pill{font-size:13px}
+.ka.calm.sp .pg-ch .chs-more-q a{color:inherit}

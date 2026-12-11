@@ -203,7 +203,7 @@
   .ka.calm.sp .pg-tb .tbs-bar{flex-direction:column;height:auto;gap:6px}
   .ka.calm.sp .pg-tb .tbs-seg{flex:none;min-height:calc(var(--g) * 40px + 56px);padding:16px 18px}
   .ka.calm.sp .pg-tb .tbs-seg:first-child{border-radius:18px}
-  .ka.calm.sp .pg-tb .tbs-seg[aria-pressed="true"]{transform:translateX(6px)}
+  .ka.calm.sp .pg-tb .tbs-seg[aria-pressed="true"]{transform:none}
   .ka.calm.sp .pg-tb .tbs-jb-detail{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px}
   .ka.calm.sp .pg-tb .tbs-portal-pair > *{max-width:none}
   .ka.calm.sp .pg-tb .tbs-rib figcaption{margin-top:52px}
@@ -225,3 +225,4 @@
 .ka.calm.sp .pg-tb .tb-portal-top span{font-size:14px}
 .ka.calm.sp .pg-tb .tb-portal li{border-top:0;margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--tb-grey)}
 .ka.calm.sp .pg-tb .tb-close dt{font-size:13px;text-transform:none;letter-spacing:0}
+.ka.calm.sp .pg-tb .tbs-faq-more a{color:inherit}
