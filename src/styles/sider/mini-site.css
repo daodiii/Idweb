@@ -31,7 +31,7 @@
 .ka .ms-bakeri .ms-pic{height:100%;border-radius:50cqi 50cqi 0 0}
 
 /* Kvist Sykkelverksted: heavy grotesk, dark green and lime, split in two halves */
-.ka .ms-sykkel{--ms-bg:#0F3D2E;--ms-ink:#E9F5D0;--ms-acc:#C8F25A;--ms-acc-ink:#0F3D2E;--ms-chip:#C8F25A;--ms-chip-ink:#0F3D2E;--ms-face:var(--font-bricolage),sans-serif;--ms-w:800;--ms-hs:7.4cqi;--ms-tr:-.035em;--ms-r:6px}
+.ka .ms-sykkel{--ms-bg:#0F3D2E;--ms-ink:#E9F5D0;--ms-acc:#C8F25A;--ms-acc-ink:#0F3D2E;--ms-chip:#C8F25A;--ms-chip-ink:#0F3D2E;--ms-face:var(--font-bricolage),sans-serif;--ms-w:800;--ms-hs:6.4cqi;--ms-tr:-.035em;--ms-r:6px}
 .ka .ms-sykkel .ms-hero{grid-template-columns:1fr 1fr}
 .ka .ms-sykkel .ms-txt{order:-1;justify-content:center;padding:10cqi 3cqi 4cqi 4.4cqi}
 .ka .ms-sykkel .ms-pic{margin:0;background:#155A43}
@@ -42,13 +42,13 @@
 .ka .ms-tannlege .ms-pic{order:2;margin:0 4.4cqi;border-radius:2cqi 2cqi 0 0}
 .ka .ms-tannlege .ms-pic img{object-position:50% 62%}
 .ka .ms-tannlege .ms-txt{padding:1cqi 4.4cqi 3.4cqi;display:grid;grid-template-columns:1fr 1fr;column-gap:4cqi;align-items:end}
-.ka .ms-tannlege .ms-info{grid-column:1 / -1}
+.ka .ms-tannlege .ms-info{grid-column:1 / -1;justify-self:start}
 .ka .ms-tannlege .ms-p{grid-column:2;grid-row:2 / 4;align-self:end}
 .ka .ms-tannlege .ms-btns{grid-column:1}
 
 /* Saga Frisør: black and pink, type only, as large as it fits */
 .ka .ms-frisor{--ms-bg:#0D0B10;--ms-ink:#FFE3EA;--ms-acc:#FF9EB8;--ms-acc-ink:#0D0B10;--ms-chip:#FF9EB8;--ms-chip-ink:#0D0B10;--ms-face:var(--font);--ms-w:800;--ms-hs:15cqi;--ms-tr:-.06em;--ms-r:0px}
-.ka .ms-frisor .ms-h{color:#FF9EB8;line-height:.86}
+.ka .ms-frisor .ms-h{color:#FF9EB8;line-height:.9;margin-bottom:2.4cqi}
 .ka .ms-frisor .ms-txt{justify-content:flex-end;padding:0 4.4cqi 4.4cqi}
 .ka .ms-frisor .ms-p{max-width:40ch}
 .ka .ms-frisor .ms-h{text-transform:none}
