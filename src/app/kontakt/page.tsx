@@ -115,7 +115,11 @@ export default function KontaktPage() {
       {/* ---------- the close: one word, the whole band is the call ---------- */}
       <a className="kt-call" href={PHONE.href} aria-label={`Ring oss på ${PHONE.value}`}>
         <span className="kt-wrap kt-call-top">
-          <span>Hverdager 08–17. Du snakker med den som bygger.</span>
+          <span>
+            <b>{PHONE.value}</b>
+            <br />
+            Hverdager 08–17. Du snakker med den som bygger.
+          </span>
           <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
             <path d="M12 36 36 12M16 12h20v20" />
           </svg>
