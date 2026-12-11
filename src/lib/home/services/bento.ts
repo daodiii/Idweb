@@ -1,7 +1,7 @@
 /**
- * The homepage services bento: all eight services as tiles of mixed sizes, each on its own field of strong colour. Six tiles carry the
- * service's animated example (the scenes and live demos in data.ts); the two without one (the website, the chatbot) are
- * set in type. Names and the one line per service are the menu's own (lib/home/nav-links.ts), so the homepage, the menu and
+ * The homepage services bento: all eight services as tiles of mixed sizes, each on its own field of strong colour. Seven
+ * tiles carry the service's animated example (the scenes and live demos in data.ts, and the chat window from the chatbot
+ * page); the website tile is set in type. Names and the one line per service are the menu's own (lib/home/nav-links.ts), so the homepage, the menu and
  * /tjenester say the same thing.
  *
  * Four clear colours (yellow, light blue, green, burgundy) are set so no two neighbours share one, at any width; the
@@ -45,7 +45,7 @@ export const BENTO: BentoTile[] = [
   tile("booking", "/tjenester/timebestilling", YELLOW),
   // the menu's line repeats «Skreddersydd» under the name, so this tile says it its own way
   tile("web", "/tjenester/nettside", WHITE, false, "Laget fra bunnen for dere, og rask på mobil."),
-  tile("chat", "/tjenester/ai-chatbot", GREEN, false),
+  tile("chat", "/tjenester/ai-chatbot", GREEN),
   tile("ads", "/tjenester/annonsering", BURGUNDY),
   tile("shop", "/tjenester/nettbutikk", BLUE),
   tile("seo", "/tjenester/seo", YELLOW),
