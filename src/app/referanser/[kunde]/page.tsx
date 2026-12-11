@@ -9,6 +9,7 @@ import { Walkthrough } from "@/components/sider/kundecase/walkthrough";
 import { Rise } from "@/components/sider/kundecase/rise";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Arrow } from "@/components/home/arrow";
+import "@/styles/a-klar-calm.css";
 import "@/styles/sider/kundecase.css";
 
 type Props = { params: Promise<{ kunde: string }> };
@@ -40,7 +41,7 @@ export default async function KundecasePage({ params }: Props) {
   const inside = c.steps.filter((s) => !s.home);
 
   return (
-    <div className="ka pg-kc" style={{ "--cc": c.colour } as CSSProperties}>
+    <div className="ka calm pg-kc" style={{ "--cc": c.colour } as CSSProperties}>
       <BreadcrumbJsonLd
         items={[
           { name: "Hjem", href: "/" },
@@ -79,7 +80,9 @@ export default async function KundecasePage({ params }: Props) {
               </dl>
             </div>
             <div className="kc-hero-main">
-              <h1 id="kc-h1">{c.headline}</h1>
+              <h1 id="kc-h1">
+                <span className="kc-h1-label">{c.name}.</span> {c.headline}
+              </h1>
               <p className="kc-lede">{c.lede}</p>
             </div>
           </div>

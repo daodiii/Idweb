@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { quoteSentence } from "@/lib/home/testimonials";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { Marker } from "@/components/home/marker";
 import { QuoteSection } from "@/components/home/quote-section";
 import { ServiceShell } from "@/components/tjenester/service-parts";
 import { Desk, Phone, WorkGrid, type WorkTile } from "@/components/sider/referanser/work-grid";
@@ -106,14 +105,9 @@ export default function KundecaserPage() {
 
       <section className="sp-hero rf-hero" aria-labelledby="rf-h1">
         <div className="wrap">
-          <nav className="crumbs sp-crumbs" aria-label="Brødsmuler">
-            <ol>
-              <li aria-current="page">Kundecaser</li>
-            </ol>
-          </nav>
           <div className="ovp-head">
             <h1 id="rf-h1">
-              Fire kunder, fire nettsider i hver sin <Marker>farge</Marker>.
+              <span className="rf-h1-label">Kundecaser.</span> Fire kunder, fire nettsider i hver sin farge.
             </h1>
             <p className="sp-lede">
               Fire av kundene våre. Les hvordan vi laget sidene til MK Auto og Kongsvinger Tannhelse.

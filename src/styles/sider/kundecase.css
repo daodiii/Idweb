@@ -23,7 +23,9 @@
 @media (hover:hover) and (pointer:fine){.ka.pg-kc .kc-facts a:hover{text-decoration-color:#fff}}
 .ka.pg-kc .kc-facts a:focus-visible,.ka.pg-kc .kc-crumbs a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .ka.pg-kc .kc-hero-main{display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
-.ka.pg-kc h1{font:700 var(--d)/.98 var(--font);letter-spacing:-.04em;max-width:11ch;text-wrap:balance}
+/* one sentence, as on /referanser: the client's name in a quieter tone runs into the claim */
+.ka.pg-kc h1{font:500 clamp(34px,3.9vw,56px)/1.08 var(--font);letter-spacing:-.03em;max-width:16ch;text-wrap:balance}
+.ka.pg-kc .kc-h1-label{color:rgba(255,255,255,.62)}
 .ka.pg-kc .kc-lede{font-size:var(--lead);line-height:1.5;color:rgba(255,255,255,.86);max-width:46ch;text-wrap:pretty}
 
 /* the headline rises once on load (masked by its own line box) */

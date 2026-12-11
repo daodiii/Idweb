@@ -4,12 +4,13 @@
 
 .ka.pg-ref{--lead:20px;--body:17px;--small:14px;--tile-shadow:0 1px 2px rgba(19,38,70,.10),0 26px 50px -24px rgba(19,38,70,.42)}
 
-/* ── head: the services page's calm hero (sp-hero, ovp-head); only the gap above the filter is ours ── */
-.ka.calm.pg-ref .rf-hero{padding-bottom:clamp(56px,7vw,112px)}
-.ka.calm.pg-ref .ovp-head h1{font-size:clamp(38px,4.6vw,68px);max-width:18ch}
-.ka.calm.pg-ref .ovp-head .sp-lede{max-width:40ch}
+/* ── head: the services page's calm hero (sp-hero), set as one sentence: a grey label running into the claim ── */
+.ka.calm.pg-ref .rf-hero{padding-block:clamp(64px,9vw,140px) clamp(56px,7vw,112px)}
+.ka.calm.pg-ref .ovp-head{display:block}
+.ka.calm.pg-ref .ovp-head h1{font-size:clamp(34px,3.9vw,56px);font-weight:500;letter-spacing:-.03em;line-height:1.08;max-width:21ch}
+.ka.calm.pg-ref .rf-h1-label{color:#7E8696}
+.ka.calm.pg-ref .ovp-head .sp-lede{margin-top:28px;max-width:44ch}
 
-/* ── filter: words with counts, no chips ─────────────────────────────────── */
 .ka.pg-ref .rf-work{padding-bottom:clamp(120px,12vw,200px)}
 
 /* ── the uneven grid ─────────────────────────────────────────────────────── */
