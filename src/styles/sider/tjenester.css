@@ -1,0 +1,103 @@
+/*
+ * /tjenester: the services index. White page and navy type; colour comes only from each service's own field on the stage, so
+ * the colour changes as the reader moves down the list. Scoped under .pg-tjenester (inside .ka.calm.sp).
+ */
+.ka .pg-tjenester{--ink:#132646;--tx-sh:0 1px 2px rgba(19,38,70,.10),0 30px 60px -30px rgba(19,38,70,.45)}
+
+/* hero: the headline is the picture. Line one runs left, line two sits at the right edge. */
+.ka .pg-tjenester .tx-hero{padding:clamp(28px,4vw,56px) 0 clamp(72px,9vw,140px)}
+.ka .pg-tjenester .tx-crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none;font-size:16px;color:var(--soft)}
+.ka .pg-tjenester .tx-hero h1{margin:clamp(40px,6vw,96px) 0 0;font-size:clamp(34px,8.3vw,124px);font-weight:600;letter-spacing:-.045em;line-height:1.02;color:var(--ink);white-space:nowrap}
+.ka .pg-tjenester .tx-hero h1 span{display:block;text-align:right}
+.ka .pg-tjenester .tx-hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(36px,5vw,72px)}
+.ka .pg-tjenester .tx-hero-foot p{max-width:30ch;margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--ink)}
+
+/* section head */
+.ka .pg-tjenester .tx-sec{padding-bottom:clamp(96px,11vw,180px)}
+.ka .pg-tjenester .tx-sh{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.ka .pg-tjenester .tx-sh h2{margin:0;font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.04;color:var(--ink)}
+.ka .pg-tjenester .tx-sh p{margin:0;max-width:40ch;font-size:18px;line-height:1.5;color:var(--ink)}
+
+/* need picker: each tick wears its service's colour */
+.ka .pg-tjenester .tx-need{margin:0 0 clamp(40px,5vw,72px);padding:0;border:0;min-width:0}
+.ka .pg-tjenester .tx-need legend{padding:0;margin-bottom:16px;font-size:20px;font-weight:600;color:var(--ink)}
+.ka .pg-tjenester .tx-need-row{display:flex;flex-wrap:wrap;gap:10px}
+.ka .pg-tjenester .tx-need label{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;background:#F2F4F8;color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background-color 200ms var(--out),transform 160ms var(--out)}
+.ka .pg-tjenester .tx-need label:hover{background:#E8EEF7}
+.ka .pg-tjenester .tx-need label:active{transform:scale(.97)}
+.ka .pg-tjenester .tx-need input{appearance:none;flex:none;width:20px;height:20px;margin:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,38,70,.35);transition:background-color 160ms,box-shadow 160ms;cursor:pointer}
+.ka .pg-tjenester .tx-need input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ka .pg-tjenester .tx-need label.on{background:var(--ink);color:#fff}
+.ka .pg-tjenester .tx-need label.on input{background:var(--f);box-shadow:inset 0 0 0 2px var(--f)}
+.ka .pg-tjenester .tx-need-sum{margin:18px 0 0;font-size:17px;line-height:1.5;color:var(--ink)}
+.ka .pg-tjenester .tx-need-act{margin-top:16px}
+
+/* the index: names on the left, the stage pinned on the right */
+.ka .pg-tjenester .tx-ix-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,80px);align-items:start}
+.ka .pg-tjenester .tx-list{margin:0;padding:0;list-style:none}
+.ka .pg-tjenester .tx-row-a{display:block;padding:clamp(12px,1.4vw,20px) 0;color:var(--ink);text-decoration:none;outline-offset:6px;border-radius:8px}
+.ka .pg-tjenester .tx-row-name{position:relative;display:inline-block;font-size:clamp(32px,3.9vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1.04;color:rgba(19,38,70,.48);transition:color 260ms var(--out)}
+.ka .pg-tjenester .tx-row-name::before{content:"";position:absolute;left:-.62em;top:.36em;width:.3em;height:.3em;border-radius:50%;background:var(--f);transform:scale(0);transition:transform 320ms var(--out)}
+.ka .pg-tjenester .tx-row-go{display:inline-flex;vertical-align:middle;margin-left:.2em;opacity:0;transform:translateX(-10px);transition:opacity 240ms var(--out),transform 240ms var(--out)}
+.ka .pg-tjenester .tx-row-line{display:block;margin-top:8px;font-size:18px;line-height:1.45;color:var(--ink);opacity:.0;transition:opacity 260ms var(--out)}
+.ka .pg-tjenester .tx-row.on .tx-row-name{color:var(--ink)}
+.ka .pg-tjenester .tx-row.on .tx-row-name::before{transform:scale(1)}
+.ka .pg-tjenester .tx-row.on .tx-row-go{opacity:1;transform:none}
+.ka .pg-tjenester .tx-row.on .tx-row-line{opacity:1}
+/* picking: the ticked services stay lit, the rest step back */
+.ka .pg-tjenester .picking .tx-row.lit .tx-row-name{color:var(--ink)}
+.ka .pg-tjenester .picking .tx-row.lit .tx-row-name::before{transform:scale(1)}
+.ka .pg-tjenester .picking .tx-row.dim .tx-row-name{color:rgba(19,38,70,.16)}
+.ka .pg-tjenester .picking .tx-row.dim .tx-row-line{opacity:0}
+.ka .pg-tjenester .tx-row-art{display:none}
+
+.ka .pg-tjenester .tx-stage-col{position:sticky;top:clamp(96px,12vh,140px);align-self:start}
+.ka .pg-tjenester .tx-stage{position:relative;height:min(620px,calc(100vh - 180px));min-height:460px;border-radius:32px;box-shadow:var(--tx-sh);overflow:hidden;transition:background-color 420ms var(--out),color 420ms var(--out)}
+.ka .pg-tjenester .tx-slide{position:absolute;inset:0 0 84px;display:grid;place-items:center;padding:32px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);transition:opacity 360ms var(--out),transform 480ms var(--out),visibility 0s linear 360ms;pointer-events:none}
+.ka .pg-tjenester .tx-slide.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ka .pg-tjenester .tx-stage-cap{position:absolute;left:32px;right:32px;bottom:24px;display:flex;flex-direction:column;gap:2px;margin:0;font-size:15px}
+.ka .pg-tjenester .tx-stage-cap b{font-size:20px;font-weight:600}
+.ka .pg-tjenester .tx-stage-cap span{opacity:.85}
+
+/* the art on a field: a white interface lifted on a shadow */
+.ka .pg-tjenester .tx-art{width:min(440px,100%);filter:drop-shadow(0 24px 32px rgba(0,0,0,.22))}
+.ka .pg-tjenester .tx-art-nettside{width:min(560px,100%)}
+.ka .pg-tjenester .tx-art > *{margin:0 auto}
+.ka .pg-tjenester .tx-entries{display:grid;gap:10px}
+
+/* the promise: one statement on a yellow field, then the three parts as big names */
+.ka .pg-tjenester .tx-promise{padding-bottom:clamp(96px,11vw,180px)}
+.ka .pg-tjenester .tx-promise .wrap > *{position:relative}
+.ka .pg-tjenester .tx-promise .wrap{display:block}
+.ka .pg-tjenester .tx-promise-big,.ka .pg-tjenester .tx-phases{background:#FFC933;color:var(--ink)}
+.ka .pg-tjenester .tx-promise-big{margin:0;padding:clamp(40px,6vw,88px) clamp(24px,5vw,80px) clamp(24px,3vw,40px);border-radius:32px 32px 0 0;font-size:clamp(24px,2.6vw,36px);font-weight:500;letter-spacing:-.02em;line-height:1.25;max-width:none}
+.ka .pg-tjenester .tx-phases{display:grid;margin:0;padding:clamp(16px,2vw,24px) clamp(24px,5vw,80px) clamp(40px,6vw,88px);list-style:none;border-radius:0 0 32px 32px;box-shadow:var(--tx-sh)}
+.ka .pg-tjenester .tx-phases li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:baseline;padding:clamp(14px,1.6vw,22px) 0}
+.ka .pg-tjenester .tx-phases b{font-size:clamp(32px,4.4vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.ka .pg-tjenester .tx-phases span{font-size:18px;line-height:1.45}
+
+@media (max-width:900px){
+  .ka .pg-tjenester .tx-sh{grid-template-columns:1fr;gap:16px}
+  .ka .pg-tjenester .tx-ix-body{display:block}
+  .ka .pg-tjenester .tx-stage-col{display:none}
+  .ka .pg-tjenester .tx-row{margin-bottom:40px}
+  .ka .pg-tjenester .tx-row-name{font-size:clamp(30px,8.4vw,48px);color:var(--ink)}
+  .ka .pg-tjenester .tx-row-name::before{display:none}
+  .ka .pg-tjenester .tx-row-go{opacity:1;transform:none}
+  .ka .pg-tjenester .tx-row-line{opacity:1;font-size:17px}
+  .ka .pg-tjenester .tx-row-art{display:grid;place-items:center;padding:28px 16px;border-radius:24px;box-shadow:var(--tx-sh)}
+  .ka .pg-tjenester .picking .tx-row.dim{opacity:.3}
+  .ka .pg-tjenester .picking .tx-row.dim .tx-row-name{color:var(--ink)}
+  .ka .pg-tjenester .tx-phases li{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:600px){
+  .ka .pg-tjenester .tx-hero-foot{flex-direction:column;align-items:flex-start}
+  .ka .pg-tjenester .tx-hero h1{font-size:clamp(28px,8.9vw,40px)}
+  .ka .pg-tjenester .tx-promise .wrap{padding-inline:0}
+  .ka .pg-tjenester .tx-promise-big{border-radius:24px 24px 0 0}
+  .ka .pg-tjenester .tx-phases{border-radius:0 0 24px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ka .pg-tjenester .tx-slide,.ka .pg-tjenester .tx-row-name,.ka .pg-tjenester .tx-row-name::before,.ka .pg-tjenester .tx-row-go,.ka .pg-tjenester .tx-row-line,.ka .pg-tjenester .tx-stage{transition:none}
+  .ka .pg-tjenester .tx-slide{transform:none}
+}
