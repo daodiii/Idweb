@@ -1,48 +1,72 @@
 /*
- * The services section (components/home/services-section.tsx, lib/home/services-stage.ts): a row of tabs, then one
- * example at a time in a calm frame, with the chosen service described beside it. Section chrome uses the sv- prefix;
- * the scenes inside the frame are styled under .cv and .sc-* further down. Everything is scoped under .ka.
+ * The services section (components/home/services-section.tsx, lib/home/services-stage.ts): a bento grid of the eight
+ * services, tiles of mixed sizes on light fields of their own (lib/home/services/bento.ts sets each tint). Six tiles carry
+ * the service's animated example; the website and the chatbot are set in type, the website as the one dark field.
+ * Tile chrome uses the bt- prefix with no descendant rules on bare tags, so nothing reaches into the examples; the scenes
+ * are styled under .cv and .sc-* further down, the live demos under .dx .dmo. Everything is scoped under .ka.
  */
 .ka .sv-head h2{max-width:18ch}
-.ka .sv-tbar{display:flex;gap:8px;margin-top:36px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.ka .sv-tbar::-webkit-scrollbar{display:none}
-.ka .sv-tb{all:unset;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;height:42px;padding:0 20px;border:1px solid var(--line-strong);border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;cursor:pointer;transition:background-color .45s var(--out),color .45s var(--out),border-color .45s var(--out),transform 160ms var(--out)}
-.ka .sv-tb:active{transform:scale(.97)}
-.ka .sv-tb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.ka .sv-tb:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
-@media (hover:hover) and (pointer:fine){.ka .sv-tb:not([aria-pressed=true]):hover{background:var(--surface)}}
 
-/* one example, alone: a grey card holding the 640×440 frame, the same look as the work section's cards. Text left,
-   example right, the mirror of the work section above (as on the reference, no two layouts in a row repeat). */
-.ka .sv-body{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:64px;align-items:center;margin-top:24px}
-.ka .sv-stage{order:1;overflow:hidden;padding:clamp(12px,3vw,44px);border-radius:20px;background:var(--surface)}
-.ka .sv-frame{position:relative;aspect-ratio:640/440}
-/* not clipped here, so the scenes' soft shadows fall onto the card; the card clips at its rounded edge */
-.ka .sv-host{position:absolute;inset:0}
+.ka .bt-grid{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+/* the tiles float a little off the white page: a tight contact shadow and a soft navy drop, lifting on hover */
+.ka .bt-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:20px;min-width:0;padding:clamp(16px,2vw,28px);border-radius:24px;background-color:var(--bt-tint);color:#132646;box-shadow:0 1px 2px rgba(19,38,70,.10),0 22px 44px -22px rgba(19,38,70,.38);transition:transform .45s var(--out),box-shadow .45s var(--out)}
+/* three rows: wide example, phone, type / type, wide example, phone / two wide examples */
+.ka .bt-portal,.ka .bt-ads,.ka .bt-seo,.ka .bt-ops{grid-column:span 6}
+.ka .bt-booking,.ka .bt-shop,.ka .bt-web,.ka .bt-chat{grid-column:span 3}
 
-/* the chosen service, described beside the frame */
-.ka .sv-panel{display:flex;flex-direction:column}
-.ka .sv-card{display:flex;flex-direction:column;gap:16px}
-.ka .sv-card[hidden]{display:none}
-.ka .sv-card h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:500}
-.ka .sv-card p{margin:0;color:var(--muted);font-size:17px;line-height:1.7;text-wrap:pretty}
-.ka .sv-card .link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:8px;border-bottom:0;color:var(--cobalt)}
-.ka .sv-client{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft)}
-.ka .sv-client i{width:8px;height:8px;border-radius:50%;background:var(--c,#999)}
-.ka .sv-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.ka .sv-ticks li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45}
-.ka .sv-ticks li svg{flex:none;margin-top:2px;color:var(--cobalt)}
+/* the example fills the tile's width and sits in the middle of whatever height the row gives it; not clipped here, so
+   the examples' soft shadows fall onto the field and the tile clips at its rounded edge */
+.ka .bt-stage{flex:1;display:flex;align-items:center}
+.ka .bt-frame{position:relative;width:100%;aspect-ratio:640/440}
+.ka .bt-host{position:absolute;inset:0}
+/* the live demos show the customer's phone alone, never scaled above its own size */
+.ka .bt-booking .bt-frame,.ka .bt-shop .bt-frame{max-width:330px;margin-inline:auto}
+.ka .dx .dmo.solo{border:0;border-radius:0;background:none;box-shadow:none}
+.ka .dx .dmo.solo .split{display:block}
+.ka .dx .dmo.solo .front{padding:6px 20px 26px;background:none}
+.ka .dx .dmo.solo .back,.ka .dx .dmo.solo .pane-l{display:none}
 
-@media (max-width:900px){
-  .ka .sv-tbar{margin-top:28px;margin-inline:-2px}
-  .ka .sv-body{grid-template-columns:minmax(0,1fr);gap:32px}
-  .ka .sv-stage{order:0}
+/* name, one line; the name's link covers the whole tile */
+.ka .bt-txt{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.ka .bt-name{margin:0;font-size:clamp(22px,1.9vw,28px);line-height:1.15;letter-spacing:-.03em;font-weight:500}
+.ka .bt-a{color:inherit;text-decoration:none;border-bottom:0}
+.ka .bt-end{white-space:nowrap}
+.ka .bt-a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.ka .bt-end>svg{display:inline-block;margin-left:10px;vertical-align:-.08em;transition:transform .3s var(--out)}
+.ka .bt-a:focus-visible{outline:none}
+.ka .bt-tile:has(.bt-a:focus-visible){outline:2px solid var(--cobalt);outline-offset:3px}
+.ka .bt-line{margin:0;max-width:40ch;font-size:16.5px;line-height:1.5;text-wrap:pretty}
+
+/* the two tiles set in type: the name larger, at the foot of the field */
+.ka .bt-web .bt-name,.ka .bt-chat .bt-name{font-size:clamp(26px,2.4vw,34px)}
+.ka .bt-tile .bt-name{color:inherit}
+.ka .bt-dark{color:#fff}
+
+.ka .bt-note{margin:20px 0 0;font-size:14px;color:var(--soft)}
+
+@media (hover:hover) and (pointer:fine){
+  .ka .bt-tile:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(19,38,70,.10),0 34px 60px -26px rgba(19,38,70,.45)}
+  .ka .bt-tile:hover .bt-end>svg{transform:translateX(4px)}
+}
+.ka .bt-tile:active{transform:translateY(-1px) scale(.995)}
+
+@media (max-width:1100px){
+  .ka .bt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ka .bt-tile{grid-column:span 1}
+  /* two columns: like beside like, so no row is stretched by a tall phone; only at this width the tiles' visual order
+     (scenes, phones, type, scenes) differs from the reading order */
+  .ka .bt-ads{order:1}
+  .ka .bt-booking,.ka .bt-shop{order:2}
+  .ka .bt-web,.ka .bt-chat{order:3}
+  .ka .bt-seo,.ka .bt-ops{order:4}
+  .ka .bt-booking .bt-frame,.ka .bt-shop .bt-frame{max-width:260px}
 }
 @media (max-width:600px){
-  .ka .sv-tb{height:38px;padding:0 16px;font-size:14.5px}
-  .ka .sv-stage{border-radius:16px}
+  .ka .bt-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}
+  .ka .bt-tile{border-radius:16px}
+  .ka .bt-tile{order:0}
 }
-@media (prefers-reduced-motion:reduce){.ka .sv-tb{transition:none}}
+@media (prefers-reduced-motion:reduce){.ka .bt-tile,.ka .bt-end>svg{transition:none}.ka .bt-tile:active{transform:none}}
 
 /* scene canvas */
 .ka .cv{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);position:absolute;left:0;top:0;width:640px;height:440px;transform-origin:0 0;font:400 12px/1.4 var(--font);color:#14161B;text-align:left;letter-spacing:0}
@@ -214,7 +238,7 @@
 .ka .sc-ops .chh small{margin-left:auto;font-size:10.5px;font-weight:500;color:#5A606C}
 .ka .sc-ops .msgs{display:flex;flex-direction:column;gap:4px;margin-top:10px}
 .ka .sc-ops .bl{position:relative;max-width:205px;padding:8px 11px;border-radius:14px 14px 14px 4px;background:#F1F2F5;font-size:11.5px;line-height:1.35}
-.ka .sc-ops .tm{font-size:9.5px;color:#5A606C;margin-bottom:4px}
+.ka .sc-ops .ops-tm{font-size:9.5px;color:#5A606C;margin-bottom:4px}
 .ka .sc-ops .slot{display:grid;justify-items:end}
 .ka .sc-ops .slot>*{grid-area:1/1}
 .ka .sc-ops .br{background:var(--pine);color:#fff;border-radius:14px 14px 4px 14px}
@@ -222,7 +246,7 @@
 .ka .sc-ops .dots i{width:5px;height:5px;border-radius:50%;background:#fff;animation:sv-bob 1s ease-in-out infinite}
 .ka .sc-ops .dots i:nth-child(2){animation-delay:.15s}.sc-ops .dots i:nth-child(3){animation-delay:.3s}
 @keyframes sv-bob{0%,60%,100%{transform:none;opacity:.6}30%{transform:translateY(-3px);opacity:1}}
-.ka .sc-ops .tm.r{align-self:flex-end}
+.ka .sc-ops .ops-tm.r{align-self:flex-end}
 .ka .sc-ops .rct{position:absolute;right:-7px;bottom:-8px;width:20px;height:20px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(20,22,27,.25)}
 .ka .sc-ops .s3{flex:1;display:flex;flex-direction:column;background:#FFF8EC}
 .ka .sc-ops .ban{flex:none;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--brn);color:#FFE9C2;font-size:10.5px;font-weight:600;transition:height .5s var(--eo)}
@@ -257,3 +281,5 @@
 .ka .dx .dmo .back{border-left:1px solid var(--line);border-top:0}
 .ka .dx .dmo.narrow .split{grid-template-columns:minmax(0,1fr)}
 .ka .dx .dmo.narrow .back{border-left:0;border-top:1px solid var(--line)}
+/* the time slots share the class .tm with the testimonials section, whose section padding (a-klar-calm.css) would win */
+.ka .dx .dmo .tm{padding-block:9px}

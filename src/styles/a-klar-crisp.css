@@ -1,0 +1,83 @@
+/*
+ * «Crisp»: the homepage in the Ilyas Solutions colours. A white page instead of warm paper, text and headings in the brand's
+ * navy (Marin #132646, from the brand kit) instead of forest green, and navy where the green accents were (buttons, links,
+ * the footer field). Loaded last on the homepage only, so it can be judged, kept or dropped as one layer; the other .ka
+ * pages are untouched. The services bento sets its own strong fields and shadows (a-klar-tjenester.css).
+ */
+:root:has(.ka.calm) .ka{
+  --bg:#FFFFFF;
+  --ink:#132646;
+  --heading:#132646;
+  --muted:#46536B;
+  --soft:#4E5A71;
+  --faint:#59647A;
+  --line:#E3E7EE;
+  --line-strong:#CBD3DF;
+  --surface:#F2F4F8;
+  --tint:var(--surface);
+  --orange-tint:#EEF2F8;
+  --forest:#132646;
+  --pine:#1D3765;
+  --accent-soft:rgba(19,38,70,.12);
+  --pass-soft:rgba(19,38,70,.1);
+}
+:root:has(.ka.calm) body{background:#FFFFFF}
+:root:has(.ka.calm) .ka .top{background:rgba(255,255,255,.82)}
+
+/* ---------- the work: each site on its own client's colour, as alternating rows ----------
+   The fields are taken from the sites themselves (Iqra's deep green, Kongsvinger's teal, MK Auto's near-black,
+   Ringebu's warm sand), so the cases read as four different clients and never repeat the services'
+   colours below. The heading opens the section across the page; each site sits beside its name, set large. */
+.ka.calm .wk-card{border-radius:24px;box-shadow:0 1px 2px rgba(19,38,70,.10),0 22px 44px -22px rgba(19,38,70,.38)}
+.ka.calm .wk-trio{background:#174234}
+/* Kongsvinger: the site's hero on PC is the big picture; the phone shows the fortress drawing further down the page */
+.ka.calm .wk-kong{background:#1F3D45}
+.ka.calm .wk-kong .wk-desk{left:5%;top:12%;width:80%}
+.ka.calm .wk-kong-p{right:4%;top:24%;width:18%}
+.ka.calm .wk-mk{background:#151010}
+.ka.calm .wk-ringebu{background:#F1E3D5}
+.ka.calm .wk-grid{grid-template-columns:minmax(0,1fr);gap:clamp(48px,6vw,88px)}
+.ka.calm .wk-text{grid-column:1;grid-row:auto;position:static;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(40px,6vw,96px);row-gap:18px;align-items:end}
+.ka.calm .wk-text h2{grid-row:1 / span 2;margin:0;max-width:20ch}
+.ka.calm .wk-text p{margin:0}
+.ka.calm .wk-stack{grid-column:1;grid-row:auto;gap:clamp(56px,7vw,104px)}
+.ka.calm .wk-stack figure{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,4.5vw,72px);align-items:center}
+.ka.calm .wk-stack li:nth-child(even) figure{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.ka.calm .wk-stack li:nth-child(even) .wk-card{order:2}
+.ka.calm .wk-stack figcaption{display:flex;flex-direction:column;gap:12px;margin:0;font-size:17px;line-height:1.5;color:var(--muted)}
+.ka.calm .wk-name{font-size:clamp(28px,2.9vw,42px);font-weight:500;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+@media (max-width:900px){
+  .ka.calm .wk-text{display:flex}
+  .ka.calm .wk-stack figure,.ka.calm .wk-stack li:nth-child(even) figure{display:block}
+  .ka.calm .wk-stack figcaption{margin-top:16px;gap:4px;font-size:15.5px}
+  .ka.calm .wk-name{font-size:24px}
+}
+
+/* ---------- the services: the whole grid in one deep navy box ---------- */
+.ka.calm .sv-box{padding:clamp(40px,5.5vw,80px) clamp(16px,4vw,64px) clamp(32px,4.5vw,64px);border-radius:32px;background:#132646;color:#fff}
+.ka.calm .sv-box .sv-head h2{color:#fff}
+.ka.calm .sv-box .bt-grid{margin-top:clamp(32px,4vw,56px)}
+.ka.calm .sv-box .bt-tile{box-shadow:0 1px 2px rgba(0,0,0,.25),0 24px 48px -24px rgba(0,0,0,.6)}
+.ka.calm .sv-box .bt-note{color:rgba(255,255,255,.72)}
+@media (hover:hover) and (pointer:fine){
+  .ka.calm .sv-box .bt-tile:hover{box-shadow:0 2px 4px rgba(0,0,0,.25),0 36px 64px -28px rgba(0,0,0,.7)}
+}
+@media (max-width:600px){.ka.calm .sv-box{padding:32px 12px 24px;border-radius:24px}.ka.calm .sv-box .sv-head h2{padding-inline:6px;font-size:clamp(26px,7.6vw,32px)}}
+
+/* the clients' words on a white card that floats off the page; the guillemets keep each client's colour */
+.ka.calm .tm,.ka.calm .tm.tm-on-iqra,.ka.calm .tm.tm-on-brobekk,.ka.calm .tm.tm-on-ringebu{--tint:#FFFFFF}
+.ka.calm .tm-stage{border-radius:24px;box-shadow:0 1px 2px rgba(19,38,70,.08),0 30px 60px -30px rgba(19,38,70,.32),0 0 0 1px rgba(19,38,70,.06)}
+
+/* «Slik jobber vi»: the one full-width field of colour in the middle of the page, the demo on a white card */
+.ka.calm #prosess{background:#86C8F7;--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+.ka.calm #prosess .stage{background:#FFFFFF;box-shadow:0 1px 2px rgba(19,38,70,.10),0 30px 60px -30px rgba(19,38,70,.40)}
+.ka.calm .band + #prosess,.ka.calm #prosess + .band{border-top:0}
+
+/* the quote request: flat navy under the same northern lights, into the navy footer */
+.ka.calm .qt{background:#132646}
+.ka.calm .qt-side h2{text-shadow:none}
+@media (hover:hover) and (pointer:fine){.ka.calm .qt-reach a:hover{color:#86C8F7}}
+
+/* the filled buttons («Neste», «Våre tjenester») take navy instead of the green cone */
+:root:has(.ka.calm) .ka,.ka.calm .hk-d .btn.hk-sek{--cone-light:#2A4A80;--cone:#1D3765;--cone-deep:#132646;--signal-green:#1D3765}
+.ka.calm .qt-fld input:focus,.ka.calm .qt-fld textarea:focus{box-shadow:0 0 0 3px rgba(19,38,70,.18)}

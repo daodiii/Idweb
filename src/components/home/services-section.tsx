@@ -4,19 +4,13 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Arrow } from "@/components/home/arrow";
 import { Marker } from "@/components/home/marker";
-import { SERVICES } from "@/lib/home/services/data";
+import { BENTO } from "@/lib/home/services/bento";
 import { startServicesStage } from "@/lib/home/services-stage";
 
-const Tick = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3.5 8.4l3 3 6-6.4" />
-  </svg>
-);
-
 /**
- * Services: a row of tabs, then the chosen service described on the left and its example alone in a calm frame on the right.
- * The frame is decorative (aria-hidden); the services, their contents and links are in the server-rendered panel, one
- * article per service, so they read and work without the animation.
+ * Services: a bento grid of all eight services, each tile on its own light field. Six tiles carry the service's animated
+ * example (decorative, aria-hidden); the name, one line and link are server-rendered, so the grid reads and works without
+ * script. The whole tile is the link (the name's link is stretched over it).
  */
 export function ServicesSection() {
   const ref = useRef<HTMLElement>(null);
@@ -29,52 +23,44 @@ export function ServicesSection() {
   return (
     <section className="services sv" id="tjenester" aria-labelledby="tjenester-h" ref={ref}>
       <div className="wrap">
+        {/* the whole service range sits in one deep navy box, so the page has a single bold block between the work and the demo */}
+        <div className="sv-box">
         <div className="sec-h sv-head">
           <h2 id="tjenester-h">
             Alt bedriften trenger på nett, fra én <Marker>leverandør</Marker>
           </h2>
         </div>
-        <div className="sv-tbar" role="group" aria-label="Velg tjeneste">
-          {SERVICES.map((s, i) => (
-            <button key={s.k} type="button" className="sv-tb" aria-pressed={i === 0} aria-controls={`sv-card-${s.k}`}>
-              {s.tab}
-            </button>
+        <ul className="bt-grid">
+          {BENTO.map((t) => (
+            <li key={t.k} className={`bt-tile bt-${t.k}${t.dark ? " bt-dark" : ""}`} style={{ ["--bt-tint" as string]: t.tint }}>
+              {t.example && (
+                <div className="bt-stage" aria-hidden="true" data-nosnippet data-ui>
+                  <div className="bt-frame" data-bt={t.k}>
+                    <div className="bt-host" />
+                  </div>
+                </div>
+              )}
+              <div className="bt-txt">
+                <h3 className="bt-name">
+                  <Link className="bt-a" href={t.href}>
+                    {t.name.slice(0, t.name.lastIndexOf(" ") + 1)}
+                    {/* the arrow stays with the last word when the name wraps */}
+                    <span className="bt-end">
+                      {t.name.slice(t.name.lastIndexOf(" ") + 1)}
+                      <Arrow size={18} />
+                    </span>
+                  </Link>
+                </h3>
+                <p className="bt-line">{t.line}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <div className="sv-body">
-          <div className="sv-stage" aria-hidden="true" data-nosnippet>
-            <div className="sv-frame">
-              <div className="sv-host" />
-            </div>
-          </div>
-          <div className="sv-panel">
-            {SERVICES.map((s, i) => (
-              <article key={s.k} className="sv-card" id={`sv-card-${s.k}`} hidden={i !== 0}>
-                <span className="sv-client" style={{ ["--c" as string]: s.color }}>
-                  <i aria-hidden="true" />
-                  Eksempelkunde: {s.client}
-                </span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <ul className="sv-ticks">
-                  {s.items.map((t) => (
-                    <li key={t}>
-                      <Tick />
-                      <span>{t}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link className="link" href={s.href}>
-                  {s.more}
-                  <Arrow size={14} />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
+        </ul>
+        <p className="bt-note">Bedriftene i eksemplene er oppdiktet.</p>
         <noscript>
-          <style>{".ka .sv-stage,.ka .sv-tbar{display:none}.ka .sv-panel{display:grid;gap:40px}.ka .sv-card[hidden]{display:flex}"}</style>
+          <style>{".ka .bt-stage{display:none}"}</style>
         </noscript>
+        </div>
       </div>
     </section>
   );

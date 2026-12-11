@@ -378,6 +378,8 @@
 
 @media (max-width:900px){
   .ka .g-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* the wordmark is wider than half a phone, so the brand takes its own row above the link columns */
+  .ka .g-foot > div:first-child{grid-column:1 / -1}
   .ka .services,.ka .band{padding-block:80px}
   .ka .qt{padding-block:80px}
 }
