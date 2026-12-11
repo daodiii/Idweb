@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/home/brand-logo";
+import { BLOG_POSTS } from "@/lib/content/blog";
 import { CookieSettingsButton } from "@/components/ui/cookie-settings-button";
 
 export function HomeFooter() {
@@ -30,7 +31,7 @@ export function HomeFooter() {
               <b>Ilyas Solutions</b>
               <Link href="/om-oss">Om oss</Link>
               <Link href="/referanser">Kundecaser</Link>
-              <Link href="/blogg">Artikler</Link>
+              {BLOG_POSTS.length > 0 && <Link href="/blogg">Artikler</Link>}
               <Link href="/faq">Spørsmål og svar</Link>
               <Link href="/kontakt">Kontakt</Link>
             </div>

@@ -1,0 +1,39 @@
+/*
+ * /vilkar and /personvern: a typographic pass, scoped under .pg-legal. White page, the homepage's weight-500 headings,
+ * the clauses in a reading measure (about 66 characters) beside a sticky table of contents that marks the clause being
+ * read. Clauses are separated by space and a tone step on the clause number, not by rules. Wording is untouched.
+ */
+.pg-legal .phead{border-bottom:0;padding-bottom:clamp(40px,5vw,72px)}
+.pg-legal .phead h1{max-width:18ch;font-size:clamp(40px,5.2vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1.02}
+.pg-legal .phead .lede{font-size:clamp(18px,1.5vw,20px);color:var(--ink)}
+
+.pg-legal .lg-grid{display:grid;grid-template-columns:minmax(220px,3fr) minmax(0,9fr);gap:clamp(32px,6vw,96px);align-items:start;padding-bottom:clamp(80px,9vw,136px)}
+
+/* the contents */
+.pg-legal .lg-toc{position:sticky;top:112px;max-height:calc(100vh - 140px);overflow:auto;padding:24px 22px;border-radius:24px;background:#F2F4F8}
+.pg-legal .lg-toc p{margin-bottom:12px;font-size:16px;font-weight:600;color:var(--ink)}
+.pg-legal .lg-toc ol{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.pg-legal .lg-toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;padding:7px 10px 7px 8px;border-radius:10px;font-size:15px;line-height:1.35;color:var(--muted);transition:background-color 160ms,color 160ms}
+.pg-legal .lg-toc a span{font-size:14px;font-variant-numeric:tabular-nums;color:#59647A}
+.pg-legal .lg-toc a[aria-current]{background:#fff;color:var(--ink);font-weight:600}
+.pg-legal .lg-toc a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+@media (hover:hover) and (pointer:fine){.pg-legal .lg-toc a:hover{color:var(--ink)}}
+
+/* the clauses */
+.pg-legal .lg-body{max-width:68ch;margin:0;padding:0;font-size:18px;line-height:1.72;color:#1E2A40}
+.pg-legal .lg-body > section{padding-top:0;border-top:0;scroll-margin-top:100px}
+.pg-legal .lg-body > section + section{margin-top:clamp(48px,5vw,64px)}
+.pg-legal .lg-body h2{flex-direction:row;align-items:baseline;gap:.5em;margin:0 0 16px;font-size:clamp(24px,2.2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.pg-legal .lg-body h2 .n{flex:none;font-size:inherit;font-weight:500;color:#7A8499;font-variant-numeric:tabular-nums}
+.pg-legal .lg-body p + p{margin-top:16px}
+.pg-legal .lg-body a{color:var(--ink);text-decoration-thickness:2px;text-decoration-color:#86C8F7}
+
+@media (max-width:900px){
+  .pg-legal .lg-grid{grid-template-columns:minmax(0,1fr)}
+  .pg-legal .lg-toc{position:static;max-height:none}
+}
+@media (max-width:600px){
+  .pg-legal .lg-body{font-size:17px}
+  .pg-legal .lg-body h2{font-size:23px}
+  .pg-legal .lg-toc{padding:18px 14px}
+}

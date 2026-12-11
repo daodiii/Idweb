@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...STATIC_PATHS.map((path) => ({ url: `${BASE_URL}${path}` })),
-    { url: `${BASE_URL}/blogg`, ...(newest && { lastModified: newest }) },
+    ...(newest ? [{ url: `${BASE_URL}/blogg`, lastModified: newest }] : []),
     ...posts.map((p) => ({ url: `${BASE_URL}/blogg/${p.slug}`, lastModified: p.publishedDate })),
   ];
 }

@@ -1,0 +1,55 @@
+/*
+ * /faq: plain reading in the blog's family. Scoped under .pg-faq, classes prefixed fq-. White page, navy type, each
+ * group marked with one colour dot (yellow price, blue process, green after launch), every answer open, the group name
+ * beside its questions on wide screens. The closing band is the journal's (.jr-cta, styled in blogg.css).
+ */
+.pg-faq{--fq-navy:#132646}
+
+/* ---------- head ---------- */
+.pg-faq .fq-head{padding-block:40px clamp(48px,6vw,88px)}
+.pg-faq .crumbs ol{margin-bottom:clamp(28px,4vw,56px)}
+.pg-faq .fq-head h1{font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--fq-navy)}
+.pg-faq .fq-lede{max-width:52ch;margin-top:clamp(20px,2.4vw,32px);font-size:19px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.pg-faq .fq-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,3vw,40px)}
+.pg-faq .fq-jump a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:999px;background:#F2F4F8;font-size:16px;font-weight:500;color:var(--fq-navy);transition:background-color 160ms,transform 160ms var(--out)}
+.pg-faq .fq-jump a:active{transform:scale(.96)}
+.pg-faq .fq-jump a:focus-visible{outline:3px solid var(--fq-navy);outline-offset:2px}
+.pg-faq .fq-n{font-size:14px;font-variant-numeric:tabular-nums;color:#59647A}
+@media (hover:hover) and (pointer:fine){.pg-faq .fq-jump a:hover{background:#E6EAF1}}
+.pg-faq .fq-dot{flex:none;display:inline-block;width:14px;height:14px;border-radius:50%}
+
+/* ---------- the groups ---------- */
+.pg-faq .fq-group{scroll-margin-top:96px;padding-block:clamp(40px,5vw,72px)}
+.pg-faq .fq-group:last-of-type{padding-bottom:clamp(80px,9vw,136px)}
+.pg-faq .fq-group-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(40px,6vw,96px);align-items:start}
+.pg-faq .fq-group h2{position:sticky;top:112px;display:flex;align-items:center;gap:14px;font-size:clamp(24px,2.2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:var(--fq-navy)}
+.pg-faq .fq-list{display:flex;flex-direction:column;gap:clamp(36px,4vw,52px);margin:0}
+.pg-faq .fq-item dt{max-width:30ch;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.2;color:var(--fq-navy);text-wrap:balance}
+.pg-faq .fq-item dd{max-width:60ch;margin:14px 0 0;font-size:18px;line-height:1.65;color:#3B4760;text-wrap:pretty}
+
+/* ---------- motion: the same calm rise as the blog ---------- */
+@keyframes fq-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .pg-faq .fq-head h1{animation:fq-up 800ms var(--out) both}
+  .pg-faq .fq-lede{animation:fq-up 800ms var(--out) 90ms both}
+  .pg-faq .fq-jump{animation:fq-up 800ms var(--out) 160ms both}
+  @supports (animation-timeline:view()){
+    .pg-faq .fq-item,.pg-faq .jr-cta-g > *{animation:fq-up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  }
+}
+
+/* ---------- tablet and phone ---------- */
+@media (max-width:900px){
+  .pg-faq .fq-group-g{grid-template-columns:minmax(0,1fr)}
+  .pg-faq .fq-group h2{position:static}
+}
+@media (max-width:600px){
+  .pg-faq .fq-head{padding-top:28px}
+  .pg-faq .fq-head h1{font-size:42px}
+  .pg-faq .fq-lede{font-size:17px}
+  .pg-faq .fq-jump{gap:6px}
+  .pg-faq .fq-jump a{height:42px;padding:0 14px;font-size:15px}
+  .pg-faq .fq-group h2{font-size:30px;margin-bottom:4px}
+  .pg-faq .fq-item dt{font-size:21px}
+  .pg-faq .fq-item dd{font-size:17px}
+}
