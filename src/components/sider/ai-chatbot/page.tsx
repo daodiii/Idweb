@@ -43,9 +43,11 @@ export function AiChatbotSide() {
       />
       <div className="pg-ch">
         <section className="chs-hero" aria-labelledby="sp-h1">
+          <div className="wrap">
+            <Crumbs current="AI-chatbot" />
+          </div>
           <div className="wrap chs-hero-in">
             <div className="chs-hero-text">
-              <Crumbs current="AI-chatbot" />
               <h1 id="sp-h1">
                 <span className="chs-h1-l">En AI-chatbot som</span> <span className="chs-h1-l">kjenner bedriften.</span>
               </h1>

@@ -9,8 +9,8 @@
   --ch-night:#132646;
   --ch-bubble:#EEF1F6;
   --ch-lift:0 1px 2px rgba(19,38,70,.08),0 30px 60px -34px rgba(19,38,70,.45);
-  --ch-display:clamp(40px,4.7vw,68px);
-  --ch-ask:clamp(28px,3.4vw,52px);
+  --ch-display:clamp(34px,3.5vw,52px);
+  --ch-ask:clamp(26px,2.6vw,40px);
   --ch-lead:clamp(18px,1.45vw,21px);
   color:var(--ink);
 }
@@ -19,7 +19,7 @@
 /* ---------- hero: green field, a chat you can use ---------- */
 .ka.calm.sp .pg-ch .chs-hero{background:var(--ch-green);color:var(--ch-night);padding:clamp(28px,3vw,44px) 0 clamp(80px,8vw,128px);--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
 .ka.calm.sp .pg-ch .chs-hero .crumbs [aria-current],.ka.calm.sp .pg-ch .chs-hero .crumbs a{color:var(--ch-night)}
-.ka.calm.sp .pg-ch .chs-hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(40px,5vw,88px);align-items:center}
+.ka.calm.sp .pg-ch .chs-hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,5vw,88px);align-items:center}
 .ka.calm.sp .pg-ch .chs-hero h1{margin:0;font-size:var(--ch-display);font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:nowrap}
 .ka.calm.sp .pg-ch .chs-h1-l{display:block}
 .ka.calm.sp .pg-ch .chs-lede{margin:28px 0 0;max-width:42ch;font-size:var(--ch-lead);line-height:1.55}
@@ -68,7 +68,7 @@
 .ka.calm.sp .pg-ch .chs-bot p{margin:0}
 .ka.calm.sp .pg-ch .chs-bot-s{margin-top:0;max-width:min(52ch,92%);padding:18px 24px;border-radius:24px 24px 24px 8px;font-size:18px;line-height:1.5;letter-spacing:0}
 .ka.calm.sp .pg-ch .chs-bot-s b{font-weight:600}
-.ka.calm.sp .pg-ch .chs-bot-xl{max-width:min(30ch,92%);background:var(--ch-green);color:var(--ch-night);font-size:clamp(32px,4vw,60px);font-weight:500;letter-spacing:-.035em;line-height:1.02;border-radius:46px 46px 46px 12px;padding:clamp(28px,3vw,48px) clamp(30px,3.4vw,56px)}
+.ka.calm.sp .pg-ch .chs-bot-xl{max-width:min(30ch,92%);background:var(--ch-green);color:var(--ch-night);font-size:clamp(28px,2.9vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.02;border-radius:46px 46px 46px 12px;padding:clamp(28px,3vw,48px) clamp(30px,3.4vw,56px)}
 .ka.calm.sp .pg-ch .chs-bot-xl .chs-sub{margin-top:22px;max-width:44ch;font-size:var(--ch-lead);font-weight:400;letter-spacing:0;line-height:1.5}
 
 /* the typing: text is in the page; only when script holds it back does it wait, dot, then write */
@@ -143,3 +143,6 @@
 .ka.calm.sp .pg-ch .ch-head{border-bottom:0}
 .ka.calm.sp .pg-ch .ch-pill{font-size:13px}
 .ka.calm.sp .pg-ch .chs-more-q a{color:inherit}
+.ka.calm.sp .pg-ch .chs-hero-text{order:2}
+@media (max-width:1000px){.ka.calm.sp .pg-ch .chs-hero-text{order:0}}
+.ka.calm.sp .pg-ch .chs-hero-in{margin-top:clamp(24px,2.6vw,40px)}

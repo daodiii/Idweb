@@ -38,14 +38,14 @@ export function VedlikeholdSide() {
         <section className="vhs-hero" aria-labelledby="sp-h1">
           <div className="wrap">
             <Crumbs current="Drift og vedlikehold" />
+            <div className="vhs-hero-grid">
+              <div>
             <h1 id="sp-h1">
                   <span className="vhs-h1-line">
                     Vi <Marker>passer</Marker> på nettsiden
                   </span>{" "}
                   <span className="vhs-h1-line">etter lansering.</span>
             </h1>
-            <div className="vhs-hero-grid">
-              <div>
                 <p className="vhs-lede">Sikkerhetskopier, oppdateringer og sjekker går av seg selv hver natt. Trenger dere en endring, sender dere bare en melding.</p>
                 <ul className="vhs-promises">
                   {PROMISES.map((p) => (

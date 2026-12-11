@@ -36,6 +36,7 @@ export function TimebestillingSide() {
         <section className="tbs-hero" aria-labelledby="sp-h1">
           <div className="wrap">
             <Crumbs current="Timebestilling" />
+            <div className="tbs-hero-row">
             <h1 id="sp-h1" className="tbs-h1">
               <span className="tbs-line">
                 <span>Timebestilling,</span>
@@ -51,6 +52,7 @@ export function TimebestillingSide() {
                 Vi legger timebestillingen inn på nettsiden deres. Kunden velger behandling, dag og klokkeslett og får bekreftelse med kalenderinvitasjon.
               </p>
               <BookButton />
+            </div>
             </div>
           </div>
           <div className="wrap tbs-rib-wrap">

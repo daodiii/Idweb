@@ -11,8 +11,8 @@
   --vh-grey:#EEF1F6;
   --vh-ink-soft:rgba(255,255,255,.74);
   --vh-lift:0 2px 4px rgba(0,0,0,.18),0 50px 90px -40px rgba(0,0,0,.7);
-  --vh-display:clamp(44px,5.6vw,92px);
-  --vh-h2:clamp(34px,4.4vw,68px);
+  --vh-display:clamp(32px,3.3vw,48px);
+  --vh-h2:clamp(28px,2.9vw,44px);
   --vh-lead:clamp(18px,1.45vw,21px);
   background:var(--vh-navy);
   color:#fff;
@@ -25,8 +25,8 @@
 
 /* ---------- hero with the status board ---------- */
 .ka.calm.sp .pg-vh .vhs-hero{padding:clamp(28px,3vw,44px) 0 clamp(96px,10vw,160px)}
-.ka.calm.sp .pg-vh .vhs-hero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start;margin-top:clamp(40px,4.4vw,72px)}
-.ka.calm.sp .pg-vh .vhs-hero h1{margin:0;font-size:var(--vh-display);font-weight:500;letter-spacing:-.045em;line-height:.98;color:#fff;margin-top:clamp(28px,3vw,48px)}
+.ka.calm.sp .pg-vh .vhs-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center;margin-top:clamp(28px,3vw,48px)}
+.ka.calm.sp .pg-vh .vhs-hero h1{margin:0;font-size:var(--vh-display);font-weight:500;letter-spacing:-.045em;line-height:1.02;color:#fff;margin:0 0 24px}
 .ka.calm.sp .pg-vh .vhs-h1-line{display:block;white-space:nowrap}
 .ka.calm.sp .pg-vh .vhs-hero .mk path{stroke-opacity:.9}
 .ka.calm.sp .pg-vh .vhs-lede{margin:0;max-width:40ch;font-size:var(--vh-lead);line-height:1.55;color:var(--vh-ink-soft)}
@@ -100,7 +100,7 @@
 
 /* ---------- the honest line ---------- */
 .ka.calm.sp .pg-vh .vhs-honest{padding:clamp(80px,8vw,128px) 0;background:var(--vh-green);color:var(--vh-navy)}
-.ka.calm.sp .pg-vh .vhs-honest h2{color:var(--vh-navy);max-width:16ch;font-size:clamp(40px,5.4vw,84px)}
+.ka.calm.sp .pg-vh .vhs-honest h2{color:var(--vh-navy);max-width:16ch;font-size:clamp(32px,3.6vw,56px)}
 .ka.calm.sp .pg-vh .vhs-honest p{margin:clamp(24px,3vw,40px) 0 0;max-width:40ch;font-size:clamp(19px,1.7vw,24px);line-height:1.5}
 
 /* ---------- questions ---------- */
