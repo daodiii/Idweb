@@ -12,9 +12,9 @@ import "@/styles/a-klar-calm.css";
 import "@/styles/tjenester-calm.css";
 
 /** The calm system's page root, as the homepage wears it (.ka.calm), plus .sp for the service pages' own styles. */
-export function ServiceShell({ children }: { children: ReactNode }) {
+export function ServiceShell({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className="ka calm sp">
+    <div className={className ? `ka calm sp ${className}` : "ka calm sp"}>
       <MarkerReveal />
       <ButtonGlow />
       {children}

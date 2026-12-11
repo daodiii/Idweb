@@ -1,0 +1,112 @@
+/* /referanser: every client is its own world. Scoped under .ka.calm.sp.pg-ref: the page wears the services pages'
+   calm system (header, hero, quote section) and adds the work grid, where each tile is a field of the client's own
+   colour. */
+
+.ka.pg-ref{--lead:20px;--body:17px;--small:14px;--tile-shadow:0 1px 2px rgba(19,38,70,.10),0 26px 50px -24px rgba(19,38,70,.42)}
+
+/* ── head: the services page's calm hero (sp-hero), set as one sentence: a grey label running into the claim ── */
+.ka.calm.pg-ref .rf-hero{padding-block:clamp(64px,9vw,140px) clamp(56px,7vw,112px)}
+.ka.calm.pg-ref .ovp-head{display:block}
+.ka.calm.pg-ref .ovp-head h1{font-size:clamp(34px,3.9vw,56px);font-weight:500;letter-spacing:-.03em;line-height:1.08;max-width:21ch}
+.ka.calm.pg-ref .rf-h1-label{color:#7E8696}
+.ka.calm.pg-ref .ovp-head .sp-lede{margin-top:28px;max-width:44ch}
+
+.ka.pg-ref .rf-work{padding-bottom:clamp(120px,12vw,200px)}
+
+/* ── the uneven grid ─────────────────────────────────────────────────────── */
+.ka.pg-ref .rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
+.ka.pg-ref .rf-col{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(88px,9vw,144px)}
+.ka.pg-ref .rf-col + .rf-col{padding-top:clamp(120px,14vw,220px)}
+.ka.pg-ref .rf-item{display:block;margin:0;color:inherit}
+/* taste-skill-ignore: the brand lifts its case tiles on a navy-tinted shadow (owner's request, SYSTEM.md §1) */
+.ka.pg-ref .rf-tile{position:relative;overflow:hidden;border-radius:22px;background:var(--tc);box-shadow:var(--tile-shadow);transition:transform 500ms var(--out),box-shadow 500ms var(--out)} /* taste-skill-ignore */
+@media (hover:hover) and (pointer:fine){
+  /* taste-skill-ignore: brand shadow, deepened on hover */
+  .ka.pg-ref .rf-link:hover .rf-tile{transform:translateY(-6px);box-shadow:0 1px 2px rgba(19,38,70,.10),0 36px 64px -26px rgba(19,38,70,.5)} /* taste-skill-ignore */
+}
+.ka.pg-ref .rf-link:focus-visible{outline:none}
+.ka.pg-ref .rf-link:focus-visible .rf-tile{outline:3px solid var(--cobalt);outline-offset:4px}
+
+.ka.pg-ref .rf-cap{display:flex;flex-direction:column;gap:6px;margin-top:24px}
+.ka.pg-ref .rf-cap b{font:500 clamp(26px,2.4vw,34px)/1.12 var(--font);letter-spacing:-.03em;color:var(--heading)}
+.ka.pg-ref .rf-cap > span{font-size:var(--body);color:var(--ink)}
+.ka.pg-ref .rf-more{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:var(--body);border-bottom:2px solid currentColor;padding-bottom:2px}
+.ka.pg-ref .rf-more svg{transition:transform 260ms var(--out)}
+@media (hover:hover) and (pointer:fine){.ka.pg-ref .rf-link:hover .rf-more svg{transform:translateX(5px)}}
+.ka.pg-ref .rf-cap blockquote{margin:14px 0 0;font-size:var(--lead);line-height:1.45;color:var(--heading);max-width:30ch;text-wrap:pretty}
+.ka.pg-ref .rf-cap cite{display:block;margin-top:8px;font-style:normal;font-size:var(--small);color:var(--soft)}
+.ka.pg-ref figcaption{display:contents}
+.ka.pg-ref .rf-armed > *{opacity:0;transform:translateY(32px)}
+.ka.pg-ref .rf-armed.rf-in > *{opacity:1;transform:none;transition:opacity 700ms var(--out),transform 900ms var(--out)}
+.ka.pg-ref .rf-armed.rf-in > :nth-child(2){transition-delay:90ms}
+
+/* devices inside the tiles */
+/* taste-skill-ignore: device frames lift off the client colour (brand shadow) */
+.ka.pg-ref .rf-desk{position:absolute;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:10px;box-shadow:0 24px 48px -20px rgba(0,0,0,.55)} /* taste-skill-ignore */
+.ka.pg-ref .rf-desk-bar{flex:none;height:20px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#F2F4F8}
+.ka.pg-ref .rf-desk-bar i{width:6px;height:6px;border-radius:50%;background:#CBD3DF}
+.ka.pg-ref .rf-desk-view{flex:1;min-height:0;overflow:hidden}
+.ka.pg-ref .rf-desk-view img{display:block;width:100%;height:auto}
+/* taste-skill-ignore: device frames lift off the client colour (brand shadow) */
+.ka.pg-ref .rf-phone{position:absolute;aspect-ratio:390/844;border:7px solid #0B0D12;border-radius:28px;overflow:hidden;background:#0B0D12;box-shadow:0 24px 44px -18px rgba(0,0,0,.6)} /* taste-skill-ignore */
+.ka.pg-ref .rf-phone-view{position:absolute;inset:0;overflow:hidden;border-radius:21px}
+.ka.pg-ref .rf-phone-view img{display:block;width:100%;height:auto}
+.ka.pg-ref .rf-bg{object-fit:cover;object-position:center 70%}
+
+/* tile scenes. A tile "plays" on hover (mouse) or in the middle of the screen (touch, .play set by script). */
+.ka.pg-ref .rf-kong-p{left:50%;bottom:-14%;width:42%;translate:-50% 0}
+.ka.pg-ref .rf-mk-d{left:7%;top:18.5%;width:76%;aspect-ratio:16/10.6}
+.ka.pg-ref .rf-mk-p{right:6%;top:28%;width:21%}
+.ka.pg-ref .rf-iq-1{left:9%;top:17%;width:25%}
+.ka.pg-ref .rf-iq-2{left:37.5%;top:9%;width:25%}
+.ka.pg-ref .rf-iq-3{left:66%;top:17%;width:25%}
+.ka.pg-ref .rf-rb-d{left:7%;top:23%;width:80%;aspect-ratio:16/10.6}
+.ka.pg-ref .rf-rb-p{right:6%;top:33%;width:24%}
+
+.ka.pg-ref .rf-desk-view img,.ka.pg-ref .rf-kong-p img{transition:transform 1400ms var(--io)}
+.ka.pg-ref .rf-phone,.ka.pg-ref .rf-desk{transition:transform 700ms var(--out)}
+@media (prefers-reduced-motion:no-preference){
+  .ka.pg-ref .rf-tile.play .rf-mk-d img{transform:translateY(-52%);transition:transform 9s cubic-bezier(.45,0,.55,1)}
+  .ka.pg-ref .rf-tile.play .rf-kong-p img{transform:translateY(-62%);transition:transform 10s cubic-bezier(.45,0,.55,1)}
+  .ka.pg-ref .rf-tile.play .rf-kong-p{transform:translateY(-6%)}
+  .ka.pg-ref .rf-tile.play .rf-mk-p{transform:translateY(-8%)}
+  .ka.pg-ref .rf-tile.play .rf-iq-1{transform:translateY(-6%)}
+  .ka.pg-ref .rf-tile.play .rf-iq-2{transform:translateY(-6%);transition-delay:90ms}
+  .ka.pg-ref .rf-tile.play .rf-iq-3{transform:translateY(-6%);transition-delay:180ms}
+  .ka.pg-ref .rf-tile.play .rf-rb-d{transform:translateY(-4%)}
+  .ka.pg-ref .rf-tile.play .rf-rb-p{transform:translateY(-10%)}
+  @media (hover:hover) and (pointer:fine){
+    .ka.pg-ref .rf-item:hover .rf-mk-d img{transform:translateY(-52%);transition:transform 9s cubic-bezier(.45,0,.55,1)}
+    .ka.pg-ref .rf-item:hover .rf-kong-p img{transform:translateY(-62%);transition:transform 10s cubic-bezier(.45,0,.55,1)}
+    .ka.pg-ref .rf-item:hover .rf-kong-p{transform:translateY(-6%)}
+    .ka.pg-ref .rf-item:hover .rf-mk-p{transform:translateY(-8%)}
+    .ka.pg-ref .rf-item:hover .rf-iq-1{transform:translateY(-6%)}
+    .ka.pg-ref .rf-item:hover .rf-iq-2{transform:translateY(-6%);transition-delay:90ms}
+    .ka.pg-ref .rf-item:hover .rf-iq-3{transform:translateY(-6%);transition-delay:180ms}
+    .ka.pg-ref .rf-item:hover .rf-rb-d{transform:translateY(-4%)}
+    .ka.pg-ref .rf-item:hover .rf-rb-p{transform:translateY(-10%)}
+  }
+}
+
+@media (max-width:860px){
+  .ka.pg-ref .rf-grid{grid-template-columns:minmax(0,1fr);gap:72px}
+  .ka.pg-ref .rf-col{gap:72px}
+  .ka.pg-ref .rf-col + .rf-col{padding-top:0}
+  .ka.pg-ref .rf-tile{border-radius:18px}
+  .ka.pg-ref .rf-phone{border-width:5px;border-radius:20px}
+  .ka.pg-ref .rf-phone-view{border-radius:15px}
+  .ka.pg-ref .rf-desk-bar{height:14px;padding:0 7px;gap:4px}
+  .ka.pg-ref .rf-desk-bar i{width:4px;height:4px}
+}
+
+/* ── the close is the site's shared quote section (QuoteSection), as on /tjenester ── */
+
+@media (prefers-reduced-motion:reduce){
+  .ka.pg-ref .rf-tile,.ka.pg-ref .rf-phone,.ka.pg-ref .rf-desk,.ka.pg-ref .rf-desk-view img,.ka.pg-ref .rf-kong-p img{transition:none}
+}
+
+/* Optional films: the site film fades in over the still scene while the tile is on screen. The film's own backdrop
+   matches the tile colour, so it sits whole inside the tile. Reduced motion keeps the still scene. */
+.ka.pg-ref .rf-film{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;background:var(--tc);opacity:0;pointer-events:none;transition:opacity 700ms var(--out)}
+.ka.pg-ref .rf-film.is-on{opacity:1}
+@media (prefers-reduced-motion:reduce){.ka.pg-ref .rf-film{display:none}}

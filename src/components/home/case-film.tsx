@@ -1,37 +1,51 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MIDDLE_BAND, canHover, filmsOff, playOnly, stopFilm } from "@/components/home/film-focus";
 
 /**
- * A short silent case film that loops in its card. It loads nothing until the card comes near the screen, plays only
- * while the card is in view, and stays on its still poster for visitors with reduced motion or data saving turned on.
- * The button pauses and resumes it (films over five seconds must be stoppable).
+ * A short silent case film that loops in its card. With a mouse it plays only while the pointer is on the card; on a
+ * touch screen it plays while the card is in the middle of the screen. Only one film plays at a time, and it loads
+ * nothing until it first plays. Visitors with reduced motion or data saving turned on keep the still poster.
+ * On touch screens, where the film starts by itself, a button pauses and resumes it (films over five seconds must be
+ * stoppable).
  */
 export function CaseFilm({ src, poster, label }: { src: string; poster: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [still, setStill] = useState(true); // until the script knows motion is welcome, show the poster
+  const [touch, setTouch] = useState(false); // shows the pause button once the film may start by itself
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
 
   useEffect(() => {
     const v = ref.current;
-    if (!v || !("IntersectionObserver" in window)) return;
-    const quiet =
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (quiet) return;
+    const card = v?.parentElement;
+    if (!v || !card || filmsOff()) return;
+
+    if (canHover()) {
+      const enter = () => playOnly(v);
+      const leave = () => stopFilm(v);
+      card.addEventListener("pointerenter", enter);
+      card.addEventListener("pointerleave", leave);
+      return () => {
+        card.removeEventListener("pointerenter", enter);
+        card.removeEventListener("pointerleave", leave);
+        stopFilm(v);
+      };
+    }
+
+    if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        setStill(false); // the observer's first call says motion is welcome here: show the pause button
-        if (e.isIntersecting && !pausedRef.current) v.play().catch(() => {});
-        else v.pause();
+        setTouch(true);
+        if (e.isIntersecting && !pausedRef.current) playOnly(v);
+        else stopFilm(v);
       },
-      { threshold: 0.25 },
+      { rootMargin: MIDDLE_BAND },
     );
-    io.observe(v);
+    io.observe(card);
     return () => {
       io.disconnect();
-      v.pause();
+      stopFilm(v);
     };
   }, []);
 
@@ -41,8 +55,8 @@ export function CaseFilm({ src, poster, label }: { src: string; poster: string; 
     const next = !pausedRef.current;
     pausedRef.current = next;
     setPaused(next);
-    if (next) v.pause();
-    else v.play().catch(() => {});
+    if (next) stopFilm(v);
+    else playOnly(v);
   };
 
   return (
@@ -58,7 +72,7 @@ export function CaseFilm({ src, poster, label }: { src: string; poster: string; 
         preload="none"
         aria-label={label}
       />
-      {!still && (
+      {touch && (
         <button type="button" className="wk-film-pp" onClick={toggle} aria-pressed={paused}>
           {paused ? "Spill av" : "Pause"}
         </button>
