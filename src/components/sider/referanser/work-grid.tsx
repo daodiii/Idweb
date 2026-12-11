@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/home/arrow";
+import { MIDDLE_BAND, canHover, filmsOff, playOnly, stopFilm } from "@/components/home/film-focus";
 
 export type Trade = "tannlege" | "bil" | "organisasjon";
 
@@ -28,7 +29,7 @@ export type WorkTile = {
   /** Tile shape, width / height. */
   ratio: string;
   scene: ReactNode;
-  /** Optional muted film of the site that fades in over the still scene while the tile is in view. */
+  /** Optional muted film of the site that fades in over the still scene while the tile is pointed at. */
   film?: string;
 };
 
@@ -95,26 +96,51 @@ export function WorkGrid({
     return () => io.disconnect();
   }, [tag]);
 
-  // Films play only while their tile is on screen; with reduced motion they never load and the still scene stays.
+  // A film plays only while the pointer (or keyboard focus) is on its tile, or on a touch screen while the tile is in
+  // the middle of the screen, and only one at a time; when it stops, the still scene fades back. With reduced motion
+  // or data saving the films never load.
   useEffect(() => {
     const grid = gridRef.current;
-    if (!grid || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!grid || filmsOff()) return;
     const films = [...grid.querySelectorAll<HTMLVideoElement>(".rf-film")];
     const on = (e: Event) => (e.target as HTMLElement).classList.add("is-on");
-    films.forEach((v) => v.addEventListener("playing", on));
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting) v.play().catch(() => {});
-          else v.pause();
-        }),
-      { threshold: 0.4 },
-    );
-    films.forEach((v) => io.observe(v));
+    const off = (e: Event) => (e.target as HTMLElement).classList.remove("is-on");
+    films.forEach((v) => {
+      v.addEventListener("playing", on);
+      v.addEventListener("pause", off);
+    });
+    const undo: (() => void)[] = [];
+    if (canHover()) {
+      films.forEach((v) => {
+        const item = v.closest(".rf-item");
+        if (!item) return;
+        const enter = () => playOnly(v);
+        const leave = () => stopFilm(v);
+        const evs = [["pointerenter", enter], ["pointerleave", leave], ["focusin", enter], ["focusout", leave]] as const;
+        evs.forEach(([n, f]) => item.addEventListener(n, f));
+        undo.push(() => evs.forEach(([n, f]) => item.removeEventListener(n, f)));
+      });
+    } else {
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) playOnly(v);
+            else stopFilm(v);
+          }),
+        { rootMargin: MIDDLE_BAND },
+      );
+      films.forEach((v) => io.observe(v));
+      undo.push(() => io.disconnect());
+    }
     return () => {
-      io.disconnect();
-      films.forEach((v) => v.removeEventListener("playing", on));
+      undo.forEach((f) => f());
+      films.forEach((v) => {
+        stopFilm(v);
+        v.removeEventListener("playing", on);
+        v.removeEventListener("pause", off);
+        v.classList.remove("is-on");
+      });
     };
   }, [tag]);
 
