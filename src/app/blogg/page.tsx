@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { SEO } from "@/lib/content/seo";
 import { BLOG_POSTS } from "@/lib/content/blog";
@@ -19,6 +20,8 @@ const CRUMBS = [
 
 /** /blogg: an editorial journal. One headline sentence, the topic row, the newest article as a spread, then the rest as a typographic list. */
 export default function BloggPage() {
+  // The blog is hidden while it has no posts; it comes back by itself when the first one is published.
+  if (BLOG_POSTS.length === 0) redirect("/");
   const entries: JournalEntry[] = BLOG_POSTS.map((p, i) => {
     const c = coverColour(p);
     return {

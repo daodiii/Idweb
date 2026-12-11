@@ -97,9 +97,6 @@ export default function WebbyraOsloPage() {
               nettbutikk eller koblinger mot andre systemer. Hos oss får du en fast pris etter en gratis samtale, før
               noe arbeid starter.
             </p>
-            <Link href={PRICE_GUIDE.guideHref} className="more">
-              Les hele prisguiden <Arrow />
-            </Link>
           </div>
           <div className="box">
             <h3>Typiske markedspriser</h3>
