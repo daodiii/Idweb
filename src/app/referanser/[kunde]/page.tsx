@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { CASES, getCase, nextCase } from "@/lib/content/kundecase";
-import { Scene } from "@/components/kundecase/scene";
+import { Walkthrough } from "@/components/sider/kundecase/walkthrough";
+import { Rise } from "@/components/sider/kundecase/rise";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import "@/styles/a-klar.css";
-import "@/styles/kundecase.css";
+import { Arrow } from "@/components/home/arrow";
+import "@/styles/sider/kundecase.css";
 
 type Props = { params: Promise<{ kunde: string }> };
 
@@ -23,31 +25,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: c.metaTitle, description: c.metaDescription, path: `/referanser/${c.slug}` });
 }
 
-const ARROW = (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path d="M3 8h9M8.5 4 12.5 8l-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const TICK = (
-  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-    <circle cx="11" cy="11" r="10" fill="var(--forest)" />
-    <path d="M6.8 11.3l2.8 2.8 5.6-5.8" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
 /**
- * A client case («Setningen»): the sentence on top, the site's first screen on a big screen and on a phone,
- * «Det vi bygde» as a scene, what nobody sees, the call to action, and the next client.
- * Styles live in kundecase.css under .ka .kc, on top of the homepage's a-klar.css.
+ * A client case: the client's own colour carries the top of the page, where their real front page scrolls by in a
+ * large frame with the parts that matter pinned beside it (PC or mobil). Then the pages inside the site as a band of
+ * unequal panels, what nobody sees, the next client on that client's colour, and the call to action.
+ * Every heading and text block hangs from one axis at 40 % of the content width. Styles: sider/kundecase.css (.pg-kc).
  */
 export default async function KundecasePage({ params }: Props) {
   const c = getCase((await params).kunde);
   if (!c) notFound();
   const next = nextCase(c.slug);
   const img = (slug: string, name: string) => `/images/kunder/${slug}/${name}.webp`;
+  const onHome = c.steps.filter((s) => s.home);
+  const inside = c.steps.filter((s) => !s.home);
 
   return (
-    <div className="ka kc">
+    <div className="ka pg-kc" style={{ "--cc": c.colour } as CSSProperties}>
       <BreadcrumbJsonLd
         items={[
           { name: "Hjem", href: "/" },
@@ -56,88 +49,110 @@ export default async function KundecasePage({ params }: Props) {
         ]}
       />
 
-      <section className="kc-hero" aria-labelledby="kc-h1">
-        <div className="wrap">
-          <nav className="kc-crumbs" aria-label="Brødsmuler">
-            <Link href="/referanser">Referanser</Link>
-            <span aria-hidden="true">/</span>
-            <span>{c.name}</span>
-          </nav>
-          <h1 id="kc-h1">{c.headline}</h1>
-          <p className="kc-lede kc-under">{c.lede}</p>
-        </div>
-        <div className="kc-stage">
-          <div className="kc-pair">
-            <figure className="kc-sf kc-desk">
-              <div className="kc-bar" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <span>{c.host}</span>
-              </div>
-              <div className="kc-sf-shot">
-                <Image src={img(c.slug, "hero-desktop")} alt={`Toppen av forsiden til ${c.name} på en stor skjerm`} width={2400} height={1500} sizes="(max-width: 860px) 100vw, 1100px" priority />
-              </div>
-            </figure>
-            <figure className="kc-sf kc-ph">
-              <div className="kc-sf-shot">
-                <Image src={img(c.slug, "hero-mobil")} alt={`Toppen av forsiden til ${c.name} på mobil`} width={1170} height={2532} sizes="(max-width: 860px) 70vw, 320px" priority />
-              </div>
-            </figure>
+      <div className="kc-field">
+        <section className="kc-hero" aria-labelledby="kc-h1">
+          <div className="wrap kc-g">
+            <div className="kc-hero-side">
+              <nav className="kc-crumbs" aria-label="Brødsmuler">
+                <Link href="/referanser">Kundecaser</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{c.name}</span>
+              </nav>
+              <dl className="kc-facts">
+                <div>
+                  <dt>Kunde</dt>
+                  <dd>{c.name}</dd>
+                </div>
+                <div>
+                  <dt>Hva og hvor</dt>
+                  <dd>{c.trade}</dd>
+                </div>
+                <div>
+                  <dt>Nettsiden</dt>
+                  <dd>
+                    <a href={c.url} target="_blank" rel="noopener">
+                      {c.host}
+                      <span className="kc-sr"> (åpnes i ny fane)</span>
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div className="kc-hero-main">
+              <h1 id="kc-h1">{c.headline}</h1>
+              <p className="kc-lede">{c.lede}</p>
+            </div>
           </div>
-        </div>
-        <div className="wrap">
-          <p className="kc-cap kc-hero-cap">Toppen av forsiden på stor skjerm og på mobil, slik den ser ut på {c.host}.</p>
-        </div>
-      </section>
+        </section>
 
-      <section className="kc-sec kc-band" aria-labelledby="kc-built">
-        <div className="wrap">
-          <h2 className="kc-h2" id="kc-built">
-            Det vi bygde
-          </h2>
-          <Scene slug={c.slug} host={c.host} steps={c.steps} />
-        </div>
-      </section>
+        <Walkthrough slug={c.slug} name={c.name} host={c.host} notes={onHome} homeHeight={c.homeHeight} />
+      </div>
 
-      <section className="kc-sec" aria-labelledby="kc-behind">
-        <div className="wrap kc-behind">
-          <div>
-            <h2 className="kc-h2" id="kc-behind">
-              Det ingen ser, men alle merker
-            </h2>
-            <p className="kc-lede">Det som gjør at siden blir funnet og fungerer, også når ingen tenker over det.</p>
+      {inside.length > 0 && (
+        <section className="kc-inside" aria-labelledby="kc-inside-h">
+          <div className="wrap kc-g">
+            <div />
+            <Rise className="kc-inside-head">
+              <h2 id="kc-inside-h">Inne på siden</h2>
+              <p>Sidene bak forsiden, slik de så ut på {c.host} i oktober 2026.</p>
+            </Rise>
           </div>
-          <ul>
-            {c.behind.map((b) => (
-              <li key={b}>
-                {TICK}
-                {b}
+          <ul className="kc-panels">
+            {inside.map((s, i) => (
+              <li key={s.img} tabIndex={0} style={{ "--g": [5, 3, 4, 3][i % 4] } as CSSProperties}>
+                <div className="kc-panel-img">
+                  <Image src={img(c.slug, s.img)} alt={`${s.title} på ${c.host}`} width={1600} height={1000} sizes="(max-width: 760px) 100vw, 50vw" />
+                </div>
+                <div className="kc-panel-t">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      <section className="kc-behind" aria-labelledby="kc-behind-h">
+        <div className="wrap kc-g">
+          <Rise className="kc-behind-head">
+            <h2 id="kc-behind-h">Det ingen ser, men alle merker</h2>
+            <p>Det som gjør at siden blir funnet og fungerer, også når ingen tenker over det.</p>
+          </Rise>
+          <Rise as="ul" className="kc-behind-list">
+            {c.behind.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </Rise>
         </div>
       </section>
 
-      <section className="wrap kc-end">
-        <div className="kc-cta">
-          <div>
-            <h2>Skal vi lage deres?</h2>
+      <Link className="kc-next" href={`/referanser/${next.slug}`} style={{ "--nc": next.colour } as CSSProperties}>
+        <span className="wrap kc-g">
+          <span className="kc-next-side">Neste kunde</span>
+          <span className="kc-next-main">
+            <span className="kc-next-name">
+              {next.name} <Arrow size={32} />
+            </span>
+            <span className="kc-next-what">{next.trade}</span>
+            <span className="kc-next-img">
+              <Image src={img(next.slug, "hero-desktop")} alt="" width={2400} height={1500} sizes="(max-width: 760px) 100vw, 60vw" />
+            </span>
+          </span>
+        </span>
+      </Link>
+
+      <section className="kc-end" aria-labelledby="kc-end-h">
+        <div className="wrap kc-g">
+          <div />
+          <Rise className="kc-end-main">
+            <h2 id="kc-end-h">Skal vi lage deres?</h2>
             <p>Fortell hva bedriften trenger, så viser vi hvordan siden deres kan bli.</p>
-          </div>
-          <Link className="btn" href="/#kontakt">
-            Book en gratis prat {ARROW}
-          </Link>
+            <Link className="btn" href="/#kontakt">
+              Book en gratis prat <Arrow />
+            </Link>
+          </Rise>
         </div>
-        <Link className="kc-next" href={`/referanser/${next.slug}`}>
-          <div>
-            <b>Neste: {next.name}</b>
-            <span className="link">Se hvordan vi laget den</span>
-          </div>
-          <div className="kc-next-img">
-            <Image src={img(next.slug, "hero-desktop")} alt="" width={2400} height={1500} sizes="(max-width: 600px) 100vw, 560px" />
-          </div>
-        </Link>
       </section>
     </div>
   );

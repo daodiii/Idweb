@@ -1,0 +1,184 @@
+/* Client case pages (/referanser/<kunde>), on top of a-klar.css. Everything is scoped under .ka.pg-kc.
+   --cc is the client's own colour (set on the page root), --nc the next client's.
+   One axis: .kc-g splits the wrap 4:6, and every heading and text block starts in one of those two columns.
+   Five type sizes: display (h1, h2 in the close), heading (h2), lead 20px, body 17px, small 14px. */
+
+.ka.pg-kc{--sticky-h:76px;--d:clamp(46px,6.2vw,92px);--h2:clamp(30px,3.2vw,46px);--lead:20px;--body:17px;--small:14px}
+.ka.pg-kc .kc-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);column-gap:clamp(32px,4vw,64px)}
+.ka.pg-kc .kc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ka.pg-kc h2{font:700 var(--h2)/1.04 var(--font);letter-spacing:-.03em;text-wrap:balance}
+
+/* ── the client's colour: hero and walkthrough ───────────────────────────── */
+.ka.pg-kc .kc-field{background:var(--cc);color:#fff}
+.ka.pg-kc .kc-field :is(h1,h2,h3){color:#fff}
+.ka.pg-kc .kc-hero{padding-block:36px clamp(56px,6vw,96px)}
+.ka.pg-kc .kc-hero .kc-g{min-height:clamp(420px,58svh,620px)}
+.ka.pg-kc .kc-hero-side{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.ka.pg-kc .kc-crumbs{display:flex;gap:8px;font-size:var(--small);color:rgba(255,255,255,.72)}
+.ka.pg-kc .kc-crumbs a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+.ka.pg-kc .kc-facts{margin:0;display:flex;flex-direction:column;gap:20px}
+.ka.pg-kc .kc-facts dt{font-size:var(--small);color:rgba(255,255,255,.68)}
+.ka.pg-kc .kc-facts dd{margin:4px 0 0;font-size:var(--lead);font-weight:600;color:#fff}
+.ka.pg-kc .kc-facts a{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5);transition:text-decoration-color 200ms}
+@media (hover:hover) and (pointer:fine){.ka.pg-kc .kc-facts a:hover{text-decoration-color:#fff}}
+.ka.pg-kc .kc-facts a:focus-visible,.ka.pg-kc .kc-crumbs a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.ka.pg-kc .kc-hero-main{display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
+.ka.pg-kc h1{font:700 var(--d)/.98 var(--font);letter-spacing:-.04em;max-width:11ch;text-wrap:balance}
+.ka.pg-kc .kc-lede{font-size:var(--lead);line-height:1.5;color:rgba(255,255,255,.86);max-width:46ch;text-wrap:pretty}
+
+/* the headline rises once on load (masked by its own line box) */
+@media (prefers-reduced-motion:no-preference){
+  .ka.pg-kc h1{animation:kc-up 900ms var(--out) both}
+  .ka.pg-kc .kc-lede,.ka.pg-kc .kc-facts{animation:kc-fade 700ms var(--out) 260ms both}
+}
+@keyframes kc-up{from{transform:translateY(.5em);opacity:0}to{transform:none;opacity:1}}
+@keyframes kc-fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* the walkthrough: a plain scroll box until script makes it .kw-live */
+.ka.pg-kc .kw{padding-bottom:clamp(64px,7vw,112px)}
+.ka.pg-kc .kw-g{align-items:center}
+.ka.pg-kc .kw-side{display:flex;flex-direction:column;gap:28px;align-self:center}
+.ka.pg-kc .kw-side h2{font-size:clamp(26px,2.4vw,34px);max-width:14ch}
+.ka.pg-kc .kw-switch{display:inline-flex;align-self:flex-start;padding:4px;border-radius:999px;background:rgba(255,255,255,.12)}
+.ka.pg-kc .kw-switch button{height:40px;padding:0 20px;border-radius:999px;font:600 15px/1 var(--font);color:rgba(255,255,255,.82);transition:background-color 200ms,color 200ms,transform 160ms var(--out)}
+.ka.pg-kc .kw-switch button[aria-pressed="true"]{background:#fff;color:var(--cc)}
+.ka.pg-kc .kw-switch button:active{transform:scale(.96)}
+.ka.pg-kc .kw-switch button:focus-visible,.ka.pg-kc .kw-notes button:focus-visible,.ka.pg-kc .kw-view:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ka.pg-kc .kw-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ka.pg-kc .kw-notes button{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;padding:10px 0;color:rgba(255,255,255,.5);border-radius:6px;transition:color 300ms var(--out)}
+.ka.pg-kc .kw-notes b{font:700 clamp(19px,1.6vw,22px)/1.15 var(--font);letter-spacing:-.015em}
+.ka.pg-kc .kw-notes span{font-size:var(--body);line-height:1.5;max-width:38ch;color:rgba(255,255,255,.88)}
+.ka.pg-kc .kw-notes li.past button{color:rgba(255,255,255,.66)}
+.ka.pg-kc .kw-notes li.on button{color:#fff}
+@media (hover:hover) and (pointer:fine){.ka.pg-kc .kw-notes button:hover{color:#fff}}
+/* with script, only the lit note shows its text */
+.ka.pg-kc .kw-live .kw-notes li:not(.on) span{display:none}
+
+.ka.pg-kc .kw-fig{margin:0;display:flex;flex-direction:column;gap:14px}
+.ka.pg-kc .kw-fig figcaption{font-size:var(--small);color:rgba(255,255,255,.7)}
+.ka.pg-kc .kw-frame{display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:14px}
+.ka.pg-kc .kw-bar{flex:none;height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#F2F4F8}
+.ka.pg-kc .kw-bar i{width:9px;height:9px;border-radius:50%;background:#CBD3DF}
+.ka.pg-kc .kw-bar span{margin-inline:auto;font-size:13px;color:#46536B;transform:translateX(-16px)}
+.ka.pg-kc .kw-view{position:relative;height:min(72svh,760px);overflow-y:auto;overscroll-behavior:contain}
+.ka.pg-kc .kw-pic img{display:block;width:100%;height:auto}
+/* PC: the frame runs from the axis to 32px from the viewport's right edge */
+.ka.pg-kc .kw-pc .kw-fig{margin-right:min(0px,calc((1200px - 100vw)/2))}
+/* Mobil: a phone, as tall as the PC frame */
+.ka.pg-kc .kw-mobil .kw-frame{align-self:flex-start;width:calc(min(72svh,760px)*.462 + 20px);border:10px solid #0B0D12;border-radius:46px;box-shadow:0 0 0 1.5px rgb(255 255 255 / .22)} /* taste-skill-ignore: phone bezel edge */
+
+.ka.pg-kc .kw-live .kw-track{height:calc(100svh - var(--sticky-h) + var(--kw-len,0px))}
+.ka.pg-kc .kw-live .kw-stage{position:sticky;top:var(--sticky-h);height:calc(100svh - var(--sticky-h));display:flex;align-items:center}
+.ka.pg-kc .kw-live .kw-stage > .wrap{width:100%}
+.ka.pg-kc .kw-live .kw-view{overflow:hidden;height:calc(100svh - var(--sticky-h) - 120px);max-height:820px}
+.ka.pg-kc .kw-live.kw-mobil .kw-frame{width:calc(min(100svh - var(--sticky-h) - 120px,820px)*.462 + 20px)}
+.ka.pg-kc .kw-live .kw-pic{will-change:transform}
+
+@media (max-width:860px){
+  .ka.pg-kc .kc-g{grid-template-columns:minmax(0,1fr)}
+  .ka.pg-kc .kc-hero .kc-g{min-height:0;row-gap:56px}
+  .ka.pg-kc .kc-hero-side{display:contents}
+  .ka.pg-kc .kc-crumbs{order:-2}
+  .ka.pg-kc .kc-hero-main{order:-1;padding-top:clamp(56px,14svh,120px)}
+  .ka.pg-kc .kc-facts{flex-direction:row;flex-wrap:wrap;gap:16px 32px}
+  .ka.pg-kc .kw-g{row-gap:20px}
+  .ka.pg-kc .kw-side{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+  .ka.pg-kc .kw-side h2{font-size:24px}
+  .ka.pg-kc .kw-switch{align-self:center}
+  .ka.pg-kc .kw-notes{grid-column:1/-1;grid-row:3}
+  .ka.pg-kc .kw-fig{grid-row:2}
+  .ka.pg-kc .kw-pc .kw-fig{margin-right:0}
+  /* on a phone the stage holds: title and switch, the frame, then the lit note under it */
+  .ka.pg-kc .kw-live .kw-g{display:flex;flex-direction:column;align-items:stretch}
+  .ka.pg-kc .kw-live .kw-side{display:contents}
+  .ka.pg-kc .kw-live .kw-side h2{order:1}
+  .ka.pg-kc .kw-live .kw-switch{order:2;align-self:flex-start}
+  .ka.pg-kc .kw-live .kw-fig{order:3}
+  .ka.pg-kc .kw-live .kw-notes{order:4;min-height:7.5em}
+  .ka.pg-kc .kw-live .kw-notes li:not(.on){display:none}
+  .ka.pg-kc .kw-live .kw-notes:not(:has(.on)) li:first-child{display:block;opacity:.6}
+  .ka.pg-kc .kw-live .kw-notes:not(:has(.on)) li:first-child span{display:block}
+  .ka.pg-kc .kw-live .kw-notes button{padding:0;gap:6px}
+  .ka.pg-kc .kw-live .kw-notes span{font-size:16px}
+  .ka.pg-kc .kw-live .kw-stage{align-items:flex-start;padding-top:16px}
+  .ka.pg-kc .kw-live .kw-g{gap:14px}
+  .ka.pg-kc .kw-live .kw-view{height:calc(100svh - var(--sticky-h) - 290px)}
+  .ka.pg-kc .kw-live.kw-mobil .kw-frame{width:calc((100svh - var(--sticky-h) - 290px)*.462 + 20px);align-self:center}
+  .ka.pg-kc .kw-live .kw-fig figcaption{display:none}
+  .ka.pg-kc .kw-mobil .kw-frame{align-self:center}
+}
+
+/* ── the pages inside: a band of unequal panels ──────────────────────────── */
+.ka.pg-kc .kc-inside{padding-block:clamp(96px,10vw,160px) 0}
+.ka.pg-kc .kc-inside-head{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(40px,4vw,64px)}
+.ka.pg-kc .kc-inside-head p{font-size:var(--lead);color:var(--ink);max-width:44ch}
+/* the pictures stand in a band of the client's colour; the words hang under it on white */
+.ka.pg-kc .kc-panels{--ph:clamp(320px,50svh,540px);position:relative;isolation:isolate;list-style:none;margin:0;padding:28px 28px 0;display:flex;gap:12px}
+.ka.pg-kc .kc-panels::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(var(--ph) + 56px);background:var(--cc)}
+.ka.pg-kc .kc-panels li{flex:var(--g,3) 1 0;min-width:0;display:flex;flex-direction:column;outline:none;transition:flex-grow 520ms var(--io)}
+@media (hover:hover) and (pointer:fine){.ka.pg-kc .kc-panels li:hover{flex-grow:7}}
+.ka.pg-kc .kc-panels li:focus-visible{flex-grow:7}
+.ka.pg-kc .kc-panels li:focus-visible .kc-panel-img{outline:3px solid var(--cc);outline-offset:3px}
+.ka.pg-kc .kc-panel-img{height:var(--ph);overflow:hidden;background:#fff;border-radius:8px}
+.ka.pg-kc .kc-panel-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.ka.pg-kc .kc-panel-t{display:flex;flex-direction:column;gap:10px;padding:52px 20px 0 0}
+.ka.pg-kc .kc-panel-t h3{font:700 clamp(20px,1.7vw,24px)/1.15 var(--font);letter-spacing:-.02em}
+.ka.pg-kc .kc-panel-t p{font-size:16px;line-height:1.5;max-width:36ch}
+@media (max-width:860px){
+  .ka.pg-kc .kc-panels{flex-direction:column;gap:48px;padding:0 16px}
+  .ka.pg-kc .kc-panels::before{display:none}
+  .ka.pg-kc .kc-panel-img{height:auto;aspect-ratio:16/10;border-radius:10px;border:8px solid var(--cc)}
+  .ka.pg-kc .kc-panel-t{padding:20px 0 0}
+}
+
+/* ── what nobody sees: a text page on the axis ───────────────────────────── */
+.ka.pg-kc .kc-behind{padding-block:clamp(112px,11vw,176px)}
+.ka.pg-kc .kc-behind-head{display:flex;flex-direction:column;gap:18px;align-self:start}
+.ka.pg-kc .kc-behind-head p{font-size:var(--body);line-height:1.55;max-width:34ch}
+.ka.pg-kc .kc-behind-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
+.ka.pg-kc .kc-behind-list li{font:600 clamp(20px,1.8vw,24px)/1.35 var(--font);letter-spacing:-.01em;color:var(--heading);display:flex;flex-direction:column;gap:18px}
+.ka.pg-kc .kc-behind-list li::before{content:"";width:28px;height:28px;border-radius:6px;background:var(--cc)}
+@media (max-width:860px){
+  .ka.pg-kc .kc-behind .kc-g{row-gap:48px}
+  .ka.pg-kc .kc-behind-list{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+
+/* ── the next client, on their colour ────────────────────────────────────── */
+.ka.pg-kc .kc-next{display:block;background:var(--nc);color:#fff;padding-block:clamp(72px,7vw,112px) 0;overflow:hidden}
+.ka.pg-kc .kc-next-side{font-size:var(--lead);font-weight:600;padding-top:14px}
+.ka.pg-kc .kc-next-what{margin-top:-12px;font-size:var(--lead);color:rgba(255,255,255,.8)}
+.ka.pg-kc .kc-next-main{display:flex;flex-direction:column;gap:clamp(28px,3vw,40px)}
+.ka.pg-kc .kc-next-img{margin-top:12px}
+.ka.pg-kc .kc-next-name{display:inline-flex;align-items:center;gap:20px;font:700 var(--d)/.98 var(--font);letter-spacing:-.04em}
+.ka.pg-kc .kc-next-name svg{flex:none;transition:transform 300ms var(--out)}
+.ka.pg-kc .kc-next-img{display:block;margin-right:min(0px,calc((1200px - 100vw)/2));aspect-ratio:16/8;overflow:hidden;border-radius:14px 0 0 0;transition:transform 500ms var(--out)}
+.ka.pg-kc .kc-next-img img{display:block;width:100%;height:auto}
+@media (hover:hover) and (pointer:fine){
+  .ka.pg-kc .kc-next:hover .kc-next-img{transform:translateY(-10px)}
+  .ka.pg-kc .kc-next:hover .kc-next-name svg{transform:translateX(8px)}
+}
+.ka.pg-kc .kc-next:focus-visible{outline:3px solid var(--cobalt);outline-offset:-6px}
+@media (max-width:860px){
+  .ka.pg-kc .kc-next .kc-g{row-gap:20px}
+  .ka.pg-kc .kc-next-name{font-size:clamp(40px,11vw,64px)}
+  .ka.pg-kc .kc-next-name svg{width:26px;height:26px}
+  .ka.pg-kc .kc-next-img{margin-right:-16px;aspect-ratio:16/10}
+}
+
+/* ── the close ───────────────────────────────────────────────────────────── */
+.ka.pg-kc .kc-end{padding-block:clamp(112px,11vw,176px)}
+.ka.pg-kc .kc-end-main{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.ka.pg-kc .kc-end-main h2{font-size:var(--d);line-height:.98;letter-spacing:-.04em}
+.ka.pg-kc .kc-end-main p{font-size:var(--lead);line-height:1.5;max-width:40ch}
+.ka.pg-kc .kc-end-main .btn{margin-top:12px}
+
+/* ── entrances ───────────────────────────────────────────────────────────── */
+.ka.pg-kc .rs-armed > *{opacity:0;transform:translateY(24px)}
+.ka.pg-kc .rs-armed.rs-in > *{opacity:1;transform:none;transition:opacity 700ms var(--out),transform 900ms var(--out)}
+.ka.pg-kc .rs-armed.rs-in > :nth-child(2){transition-delay:80ms}
+.ka.pg-kc .rs-armed.rs-in > :nth-child(3){transition-delay:160ms}
+.ka.pg-kc .rs-armed.rs-in > :nth-child(4){transition-delay:240ms}
+
+@media (prefers-reduced-motion:reduce){
+  .ka.pg-kc .kc-panels li,.ka.pg-kc .kc-next-img,.ka.pg-kc .kc-next-name svg,.ka.pg-kc .kw-notes button{transition:none}
+}
