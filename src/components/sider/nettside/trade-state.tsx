@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { MiniSite, TRADES, type Trade } from "@/components/sider/nettside/mini-site";
+import { TRADES, type Trade } from "@/components/sider/nettside/trades";
 
 /**
  * The trade the visitor picked in the hero, shared down the page: the offer sheet, the search result and the code below all
@@ -51,11 +51,6 @@ export function OfferPaper() {
       </div>
     </div>
   );
-}
-
-/** What customers see: the picked site itself. */
-export function LayerSite() {
-  return <MiniSite trade={TRADES[useTrade().cur]} />;
 }
 
 /** What Google gets: the picked site's title, address and description as a search result. */
