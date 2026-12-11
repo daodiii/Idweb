@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { QuoteSection } from "@/components/home/quote-section";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { HEAD, SECTION } from "@/components/tjenester/oversikt-content";
-import { BookButton, ServiceShell } from "@/components/tjenester/service-parts";
-import { ServicesIndex } from "@/components/sider/tjenester/services-index";
+import { ServiceShell } from "@/components/tjenester/service-parts";
+import { NeedStage } from "@/components/sider/tjenester/need-stage";
+import { ServiceBento } from "@/components/sider/tjenester/service-bento";
 import { SEO } from "@/lib/content/seo";
 import { pageMetadata } from "@/lib/metadata";
 import { bricolage, figtree, youngSerif } from "@/lib/home/fonts";
@@ -18,9 +19,8 @@ const CRUMBS = [
 ];
 
 /**
- * The eight services as one toolbox: a very large headline, then the services index (the names set large, each service's own
- * working interface on its own field beside them, and the need picker that lights the ones you tick), the promise set as one
- * statement on a yellow field, and the homepage's quote request.
+ * The services overview, short: a navy hero where the reader ticks what the business needs and a sheet fills with the services
+ * that do it, then all eight on their own colour fields with their own working interfaces, then the quote request.
  */
 export default function TjenesterPage() {
   return (
@@ -34,43 +34,21 @@ export default function TjenesterPage() {
                 <li aria-current="page">Tjenester</li>
               </ol>
             </nav>
-            <h1 id="sp-h1">
-              Alt bedriften trenger <span>på nett.</span>
-            </h1>
-            <div className="tx-hero-foot">
+            <div className="tx-hero-head">
+              <h1 id="sp-h1">Alt bedriften trenger på nett.</h1>
               <p>Fra én leverandør. {HEAD.lede}</p>
-              <BookButton>Få et uforpliktende tilbud</BookButton>
             </div>
+            <NeedStage />
           </div>
         </section>
 
-        <section className="tx-sec" aria-labelledby="ov-h">
+        <section className="tx-all" aria-labelledby="tx-all-h">
           <div className="wrap">
-            <div className="tx-sh">
-              <h2 id="ov-h">{SECTION.title}</h2>
-              <p>Ta det dere trenger nå, og legg til resten senere. Alt bygges av de samme folkene, så delene henger sammen.</p>
+            <div className="tx-all-head">
+              <h2 id="tx-all-h">{SECTION.title}</h2>
+              <p>{SECTION.lede}</p>
             </div>
-            <ServicesIndex />
-          </div>
-        </section>
-
-        <section className="tx-promise" aria-label="Slik jobber vi">
-          <div className="wrap">
-            <p className="tx-promise-big">{SECTION.lede}</p>
-            <ul className="tx-phases">
-              <li>
-                <b>Nettsiden</b>
-                <span>Skreddersydd fra bunnen og rask på mobil.</span>
-              </li>
-              <li>
-                <b>Systemene bak</b>
-                <span>Timebestilling, butikk, chat og portal, bygget inn i siden.</span>
-              </li>
-              <li>
-                <b>Driften etterpå</b>
-                <span>Vi holder siden oppe, oppdatert og trygg.</span>
-              </li>
-            </ul>
+            <ServiceBento />
           </div>
         </section>
 
