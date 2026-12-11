@@ -5,6 +5,10 @@ Round 3: the picture is painted, not drawn. Output is raster (AVIF + WebP), beca
 whole picture and the hero scales while it scrolls: an SVG is redrawn from its shapes at every size, a raster image is
 only stretched (measured: about 22x less raster work in the hero, see tegnet-hero/RESEARCH-runde3.md).
 
+The canvas helpers, the clouds, the water mirror, the stroke engine, the grain and the export live in ../painter.py,
+which the Bjørvika painter (../bjorvika/build.py) uses too. A change there changes both pictures: repaint both and
+compare before committing.
+
 Needs numpy, Pillow (with AVIF) and opencv-python-headless. Usage, from the repo root:
     python scripts/illustrations/fjord/build.py public/images/hero/tegnet [--lights dag,natt,morgen] [--scale 2]
         [--master <dir for lossless PNG masters>] [--no-export]
@@ -27,6 +31,7 @@ them, or in the band y 611-750.
 import argparse
 import math
 import random
+import sys
 from pathlib import Path
 
 import cv2
@@ -47,134 +52,14 @@ ap.add_argument("--no-strokes", action="store_true")
 ap.add_argument("--phone", action="store_true", help="paint the upright phone picture: no clouds behind its headline, phone crop only")
 ARGS = ap.parse_args()
 S = ARGS.scale
-WP, HP = round(W * S), round(H * S)
-XU = ((np.arange(WP, dtype=np.float32) + .5) / S)[None, :]  # pixel centres, in units
-YU = ((np.arange(HP, dtype=np.float32) + .5) / S)[:, None]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import painter  # noqa: E402
 
-
-# ---------- small helpers ----------
-def rgb(h):
-    h = h.lstrip("#")
-    return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.float32)
-
-
-def lerp(a, b, t):
-    return a + (b - a) * t
-
-
-def sstep(a, b, x):
-    t = np.clip((x - a) / (b - a + 1e-9), 0, 1)
-    return t * t * (3 - 2 * t)
-
-
-def blur(img, sigma):
-    """Gaussian blur, sigma in units."""
-    s = sigma * S
-    return cv2.GaussianBlur(img, (0, 0), s) if s > .3 else img
-
-
-def noise(seed, fx, fy=None, octaves=4, gain=.5):
-    """Value noise summed over octaves; fx, fy: size of the largest features in units. Returned with mean 0, std 1."""
-    fy = fy or fx
-    rng = np.random.default_rng(seed)
-    out = np.zeros((HP, WP), np.float32)
-    amp = 1.0
-    for o in range(octaves):
-        gw = min(WP, max(2, int(W / fx * 2 ** o) + 3))
-        gh = min(HP, max(2, int(H / fy * 2 ** o) + 3))
-        out += amp * cv2.resize(rng.random((gh, gw), dtype=np.float32), (WP, HP), interpolation=cv2.INTER_CUBIC)
-        amp *= gain
-    return (out - out.mean()) / (out.std() + 1e-9)
-
-
-def noise_dir(seed, along, across, angle, octaves=3):
-    """Streaky noise: features `along` units long and `across` wide, the long axis turned `angle` degrees (0 = level,
-    90 = upright; positive turns it clockwise on screen, so 60 leans like a slope falling to the right)."""
-    d = int(math.hypot(WP, HP)) + 4
-    rng = np.random.default_rng(seed)
-    out = np.zeros((d, d), np.float32)
-    amp = 1.0
-    for o in range(octaves):
-        gw = min(d, max(2, int(d / (along * S) * 2 ** o) + 3))
-        gh = min(d, max(2, int(d / (across * S) * 2 ** o) + 3))
-        out += amp * cv2.resize(rng.random((gh, gw), dtype=np.float32), (d, d), interpolation=cv2.INTER_CUBIC)
-        amp *= .55
-    m = cv2.getRotationMatrix2D((d / 2, d / 2), -angle, 1)
-    out = cv2.warpAffine(out, m, (d, d), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    y0, x0 = (d - HP) // 2, (d - WP) // 2
-    out = out[y0:y0 + HP, x0:x0 + WP]
-    return (out - out.mean()) / (out.std() + 1e-9)
-
-
-_GX, _GY = np.meshgrid(np.arange(WP, dtype=np.float32), np.arange(HP, dtype=np.float32))
-
-
-def warp(img, dx, dy):
-    """Move the picture by (dx, dy) units per pixel (arrays): a hand that does not draw ruler-straight."""
-    return cv2.remap(img, _GX + dx * S, _GY + dy * S, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-
-
-def pmask(*polys, soft=0.0):
-    """Polygons (lists of points in units) as one float mask 0..1."""
-    m = np.zeros((HP, WP), np.uint8)
-    for pts in polys:
-        cv2.fillPoly(m, [np.round(np.asarray(pts, np.float64) * S * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
-    out = m.astype(np.float32) / 255
-    return blur(out, soft) if soft else out
-
-
-def fill(img, pts, col):
-    """Paint a crisp polygon straight on an image (uint8 or float, any channel count)."""
-    cv2.fillPoly(img, [np.round(np.asarray(pts, np.float64) * S * 16).astype(np.int32)], col, cv2.LINE_AA, 4)
-
-
-def tones(t, cols, ths, soft=.02):
-    """Cut a light value into flat tones, as gouache is laid: cols[0] below ths[0], cols[1] above it, and so on.
-    soft is the width of the blend between two tones (a number, an array, or one per threshold)."""
-    softs = soft if isinstance(soft, (list, tuple)) else [soft] * len(ths)
-    out = np.empty(t.shape + (3,), np.float32)
-    out[:] = cols[0]
-    for c, th, s in zip(cols[1:], ths, softs):
-        w = sstep(th - s, th + s, t)[..., None]
-        out = out * (1 - w) + c * w
-    return out
-
-
-def over(canvas, col, alpha):
-    a = alpha[..., None] if alpha.ndim == 2 else alpha
-    canvas *= (1 - a)
-    canvas += col * a
-
-
-def frac(a, b, rng, rough=.1, depth=4):
-    """A fractal line from a to b: midpoint displacement, each level moving the midpoint sideways by up to rough x length."""
-    pts = [a, b]
-    for _ in range(depth):
-        out = [pts[0]]
-        for p, q in zip(pts, pts[1:]):
-            length = math.hypot(q[0] - p[0], q[1] - p[1]) or 1
-            nx, ny = -(q[1] - p[1]) / length, (q[0] - p[0]) / length
-            d = rng.uniform(-rough, rough) * length
-            out.append(((p[0] + q[0]) / 2 + nx * d, (p[1] + q[1]) / 2 + ny * d))
-            out.append(q)
-        pts = out
-    return pts
-
-
-def chain(ctrl, rng, rough, depth):
-    out = [ctrl[0][:2]]
-    for a, b in zip(ctrl, ctrl[1:]):
-        out += frac(a[:2], b[:2], rng, rough, depth)[1:]
-    return out
-
-
-def ytop(sil, x, default=9999):
-    """The y of the outline at x (the highest crossing)."""
-    best = default
-    for (x0, y0), (x1, y1) in zip(sil, sil[1:]):
-        if (x0 <= x <= x1 or x1 <= x <= x0) and x0 != x1:
-            best = min(best, y0 + (y1 - y0) * (x - x0) / (x1 - x0))
-    return best
+painter.init(W, H, S)  # before the names below are imported: the canvas arrays only exist after init
+from painter import (HP, WP, XU, YU, apply_brush, blob_pts, blur, box, chain, cloud_relief, fill, frac, lay_strokes,  # noqa: E402
+                     lerp, noise, noise_dir, over, paint_clouds, paint_water, paper_grain, pmask, put, rgb, save, shape, sstep,
+                     tall_spruce, tones, warp, ytop)
+from painter import ferry as draw_ferry  # noqa: E402
 
 
 class Scene:
@@ -248,87 +133,6 @@ CLOUDS_BACK = [
     (1300, 120, 230, 90, 6, .45),
     (830, 70, 200, 60, 7, .6),
 ]
-
-
-def cloud_relief(clouds, sc, seed0=0):
-    """Clouds as a relief of domes: returns (dome height, cone depth, top-ness 0..1), all in units.
-    The dome field gives the form its light; the cone field (distance inside the outline) gives the edge."""
-    hemi = np.zeros((HP, WP), np.float32)
-    cone = np.zeros((HP, WP), np.float32)
-    top = np.zeros((HP, WP), np.float32)
-    for cx, cy, w, hh, seed, _soft in clouds:
-        rng = random.Random(seed0 * 100 + seed)
-        heaps = max(2, round(w / (hh * .62)))
-        puffs = []
-        for j in range(heaps):
-            u = (j + .5) / heaps
-            hx = cx - w / 2 + w * u + rng.uniform(-.14, .14) * w / heaps
-            big = hh * (.32 + .68 * math.sin(math.pi * u) ** 1.2) * rng.uniform(.8, 1.08) * .5
-            puffs.append((hx, cy - big * .7, big, 0))
-            for _ in range(9):  # heaps bulging out of the big one's face, so the light has forms to fall on
-                a, d = rng.uniform(0, math.tau), big * rng.uniform(.1, .72)
-                r2 = big * rng.uniform(.26, .46)
-                puffs.append((hx + math.cos(a) * d, cy - big * .7 + math.sin(a) * d * .8 - big * .1, r2, math.sqrt(max(0, big * big - d * d)) - r2 * .5))
-            for _ in range(7):  # smaller heaps riding on the big one's upper outline
-                a = rng.uniform(math.pi * 1.02, math.pi * 1.98)
-                d = big * rng.uniform(.55, 1.0)
-                r2 = big * rng.uniform(.3, .56)
-                px, py = hx + math.cos(a) * d * 1.25, cy - big * .7 + math.sin(a) * d * .9
-                puffs.append((px, py, r2, 0))
-                for _ in range(3):
-                    a2 = rng.uniform(math.pi * 1.0, math.pi * 2.0)
-                    puffs.append((px + math.cos(a2) * r2 * .9, py + math.sin(a2) * r2 * .8, r2 * rng.uniform(.34, .56), 0))
-            for _ in range(3):  # and a few along the foot, so the base is not a ruler line
-                puffs.append((hx + rng.uniform(-.75, .75) * big, cy - big * rng.uniform(.2, .34), big * rng.uniform(.36, .5), 0))
-        for px, py, pr, pz in puffs:
-            x0, x1 = max(0, int((px - pr) * S) - 1), min(WP, int((px + pr) * S) + 2)
-            y0, y1 = max(0, int((py - pr) * S) - 1), min(HP, int((py + pr) * S) + 2)
-            if x0 >= x1 or y0 >= y1:
-                continue
-            d2 = (XU[:, x0:x1] - px) ** 2 + (YU[y0:y1] - py) ** 2
-            hemi[y0:y1, x0:x1] = np.maximum(hemi[y0:y1, x0:x1], np.where(d2 < pr * pr, pz + np.sqrt(np.maximum(0, pr * pr - d2)), 0))
-            cone[y0:y1, x0:x1] = np.maximum(cone[y0:y1, x0:x1], pr - np.sqrt(d2))
-        band = (XU > cx - w) & (XU < cx + w) & (YU > cy - hh * 2.2) & (YU < cy + hh)
-        base = sstep(cy + 5 + 5 * sc.n_mid, cy - 7 + 5 * sc.n_mid, YU)  # a soft, level underside
-        hemi = np.where(band, hemi * base, hemi)
-        cone = np.where(band, np.minimum(cone, (cy + 4 * sc.n_mid - YU) * 1.0), cone)
-        top = np.where(band & (cone > 0), np.clip((cy - YU) / hh, 0, 1.4), top)
-    cone = np.maximum(cone, 0)
-    k = int(9 * S) | 1  # no stray threads or specks: a cloud is a heap
-    keep = cv2.morphologyEx((cone > 0).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(np.float32)
-    hemi, cone = hemi * keep, cone * keep
-    hemi, cone = hemi * (1 + .05 * sc.n_mid), cone * (1 + .14 * sc.n_mid) + .7 * sc.n_fine * (cone > 0)
-    dx, dy = 5 * sc.wx + 1.2 * sc.n_fine, 3.5 * sc.wy
-    return warp(hemi, dx, dy), warp(cone, dx, dy), warp(top, dx, dy)
-
-
-def paint_clouds(cv, sc, m, relief, clouds, pid, strength=1.0, key="cloud"):
-    hemi, cone, top = relief
-    soft = np.zeros((HP, WP), np.float32)
-    for cx, cy, w, hh, _seed, sf in clouds:
-        soft = np.where((XU > cx - w) & (XU < cx + w) & (YU > cy - hh * 2.2) & (YU < cy + 20), sf, soft)
-    edge = 1.2 + (2 + 9 * soft) * sstep(-.6, 1.2, sc.n_mid)  # crisp here, wispy there
-    alpha = sstep(0, edge, cone) * strength
-    g = blur(hemi, 2.4)
-    gx = cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3) / 8  # height per pixel; height is in units, so x S below
-    gy = cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3) / 8
-    nx, ny = -gx * S, -gy * S
-    nz = 1 / np.sqrt(nx * nx + ny * ny + 1)
-    nx, ny = nx * nz, ny * nz
-    c = m[key]
-    if c["light"] == "sun":  # lit from the low sun: every cloud is lit from the side that faces it
-        lx, ly = SUN[0] - XU, SUN[1] + 60 - YU
-        ln = np.sqrt(lx * lx + ly * ly) + 1e-6
-        lx, ly, lz = lx / ln * .93, ly / ln * .93, .36
-    else:
-        lx, ly, lz = c["light"]
-    shade = nx * lx + ny * ly + nz * lz
-    depth = np.clip(g / (blur(g, 14) + 3), 0, 2)  # hollows between heaps are darker
-    t = .45 + .42 * shade + c["top"] * (top - .45) + .12 * (depth - 1) + .04 * sc.n_mid
-    t = np.where(cone < 2.2, t + c.get("rim", 0), t)  # the thin edge lets light through
-    col = tones(t, [rgb(x) for x in c["cols"]], c["ths"], [.07, .05, .025, .02][:len(c["ths"])])
-    over(cv, col, alpha)
-    sc.claim(alpha, pid)
 
 
 # ---------- snow massifs ----------
@@ -448,10 +252,6 @@ def spruce_pts(x, y, h, rng, tiers):
         left += [(x - ww, yy + h * .02), (x - ww * (.5 if i < tiers else .3), yy)]
         right += [(x + ww, yy + h * .02), (x + ww * (.5 if i < tiers else .3), yy)]
     return left + right[::-1], left + [(x, y)], right + [(x, y)]
-
-
-def blob_pts(x, y, r, rng, n=9):
-    return [(x + math.cos(k / n * math.tau) * r * rng.uniform(.78, 1.12), y + math.sin(k / n * math.tau) * r * rng.uniform(.7, 1.0)) for k in range(n)]
 
 
 class Slope:
@@ -615,25 +415,6 @@ def paint_mist(cv, sc, m, bands, wisp):
     sc.claim(a, 6)
 
 
-def shape(cv, pts, col, op=1.0, sc=None, pid=None):
-    """A crisp antialiased polygon painted straight on the picture; with pid it also claims its pixels for that plane."""
-    p = np.asarray(pts, np.float64) * S
-    x0, y0 = max(0, int(p[:, 0].min()) - 1), max(0, int(p[:, 1].min()) - 1)
-    x1, y1 = min(WP, int(p[:, 0].max()) + 3), min(HP, int(p[:, 1].max()) + 3)
-    if x0 >= x1 or y0 >= y1:
-        return
-    patch = np.zeros((y1 - y0, x1 - x0), np.uint8)
-    cv2.fillPoly(patch, [np.round((p - (x0, y0)) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
-    a = (patch.astype(np.float32) / 255 * op)[..., None]
-    cv[y0:y1, x0:x1] = cv[y0:y1, x0:x1] * (1 - a) + np.asarray(col, np.float32) * a
-    if pid is not None:
-        sc.ids[y0:y1, x0:x1][patch > 127] = pid
-
-
-def box(x, y, w, h):
-    return [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
-
-
 DETAIL = 200  # the id of everything people built: the brush leaves it alone
 
 
@@ -705,22 +486,7 @@ class Details:
 
     def ferry(self):
         """The fjord ferry heading in toward the village. Kept above y 740: the logo strip starts at y 752 on wide screens."""
-        m = self.m
-        x, y, k = 884, WL + 15, .86
-        q = lambda pts: [(x + px * k, y + py * k) for px, py in pts]
-        self.put(q([(0, -4), (86, -4), (97, -10), (90, 5), (5, 5)]), m["ferry_dark"])
-        self.put(q([(0, -10), (97, -10), (95, -3.5), (1, -3.5)]), m["ferry"])
-        self.put(q(box(10, -19, 64, 9)), m["ferry"])
-        self.put(q(box(52, -19, 22, 9)), rgb(m["ferry"]) * m["built_shade"])
-        self.put(q(box(20, -26, 40, 7)), m["ferry"])
-        self.put(q(box(34, -35, 10, 9)), m["barn"])
-        self.put(q(box(34, -35, 10, 2.8)), m["ferry_dark"])
-        for i in range(10):
-            self.put(q(box(13 + i * 6, -16.5, 3.4, 3.2)), m["window"] if m.get("glow") else m["ferry_dark"])
-            if m.get("glow"):
-                self.glow.append((x + (14.7 + i * 6) * k, y - 15 * k, .9))
-        for i in range(6):
-            self.put(q(box(23 + i * 6, -24.3, 3.4, 2.8)), m["window"] if m.get("glow") else m["ferry_dark"])
+        draw_ferry(self.put, self.glow, self.m, 884, WL + 15, .86)
 
     def lamps(self):
         """After dark: lamps along the shore road under the right wall and a few cabins up on the walls."""
@@ -759,38 +525,6 @@ def paint_falls(cv, sc, m, streak):
     over(cv, cols[2], np.clip(mist * (.75 + .2 * sc.n_mid), 0, .85))
 
 
-# ---------- water ----------
-def paint_water(cv, sc, m, shared):
-    y0 = round(WL * S)
-    n = HP - y0
-    d = np.clip((YU[y0:] - WL) / (H - WL), 0, 1)  # 0 at the far shore, 1 at our feet
-    land = np.ascontiguousarray(cv[y0 - n:y0][::-1])
-    rip = shared["ripple"][y0:]
-    refl = cv2.remap(land, _GX[:n] + rip * S * (1.2 + 11 * d), _GY[:n] + shared["ripple2"][y0:] * S * (.6 + 4 * d), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    wide = cv2.blur(refl, (int(36 * S) | 1, 1))
-    refl = lerp(refl, wide, (sstep(.2, 1, d) * .6)[..., None])
-    stops = m["water"]
-    col = np.empty((n, WP, 3), np.float32)
-    col[:] = rgb(stops[0][1])
-    for (o0, c0), (o1, c1) in zip(stops, stops[1:]):
-        col = lerp(col, rgb(c1), sstep(o0, o1, d + .03 * sc.n_big[y0:])[..., None])
-    k = (m["refl"] * (1 - .45 * d ** 1.4))[..., None]
-    out = col * (1 - k) + (refl * rgb(m["refl_tint"])) * k
-    lanes = sstep(1.0, 1.7, shared["lanes"][y0:]) * sstep(.02, .3, d) * (1 - .5 * d)  # wind lanes wipe the mirror in level bands
-    out = lerp(out, rgb(m["lane"]), (lanes * m["lane_op"])[..., None])
-    glint = sstep(1.5, 2.2, shared["glint"][y0:]) * (1 - d * .6)
-    out = lerp(out, rgb(m["shine"]), (glint * m["glint_op"])[..., None])
-    if "sun" in m:  # the sun's path on the water
-        path = np.exp(-((XU - SUN[0]) / (16 + 150 * d)) ** 2) * sstep(.2, 1.6, shared["glint"][y0:] + .6) * (1 - d * .5)
-        out = lerp(out, rgb(m["glitter"]), np.clip(path * 1.1, 0, .95)[..., None])
-    if m.get("aurora"):  # the northern lights lie on the water as a broken green sheen
-        out = lerp(out, rgb("#3FCB9A"), (.2 * sstep(-.6, 1.4, shared["lanes"][y0:] + shared["ripple"][y0:] * .5) * np.exp(-((d - .3) / .34) ** 2))[..., None].astype(np.float32))
-    shore = np.exp(-((YU[y0:] - WL) / 1.6) ** 2) * .5
-    out = lerp(out, rgb(m["shine"]), shore[..., None].astype(np.float32))
-    cv[y0:] = out
-    sc.ids[y0:] = 13
-
-
 def paint_wake(cv, sc, m):
     """The ferry's wake: two spreading lines and the churned water between them."""
     x, y = 884, WL + 15
@@ -809,38 +543,11 @@ class Knoll:
         self.key, self.seed, self.spruces, self.corner = key, seed, spruces, corner
         self.sil = chain(top, random.Random(seed), .04, 3)
 
-    def spruce(self, cv, sc, m, x, base, h, r, lit):
-        """A tall spruce, bough by bough from the ground up: each bough a dark drooping mass, light lying on its upper side."""
-        ink = [rgb(c) for c in m["ink"]]
-        n = max(9, int(h / 12))
-        wmax, top, step = h * .2, base - h, h * .93 / max(9, int(h / 12))
-        tw = 1.6 + h * .012
-        shape(cv, [(x - tw, base), (x - tw * .5, top + h * .2), (x + tw * .5, top + h * .2), (x + tw, base)], ink[0], 1, sc, 14)
-        for i in range(n, 0, -1):
-            t = i / n
-            yy = top + step * i
-            for s in (-1, 1):
-                half = wmax * (t ** .75) * r.uniform(.66, 1.16) + 2
-                droop = half * r.uniform(.2, .34)
-                tip = (x + s * half, yy + droop)
-                upper = [(x, yy - step * 1.15), (x + s * half * .42, yy - step * .62 + droop * .12), (x + s * half * .8, yy - step * .12 + droop * .6), tip]
-                k = 4 + int(half / 9)
-                lower = []
-                for j in range(1, k):
-                    u = 1 - j / k
-                    lower.append((x + s * half * u, yy + droop * u + step * (.42 if j % 2 else .1) * r.uniform(.7, 1.2)))
-                shape(cv, upper + lower + [(x, yy + step * .3)], ink[0] if r.random() < .82 else ink[1], 1, sc, 14)
-                if i > 1 and (s == (-1 if lit == "L" else 1) or r.random() < .22):
-                    th = step * r.uniform(.2, .34)
-                    lite = [upper[1], upper[2], tip, (tip[0] - s * half * .16, tip[1] + th * .5), (upper[2][0], upper[2][1] + th), (upper[1][0], upper[1][1] + th * .8)]
-                    shape(cv, lite, ink[2] if r.random() < .55 else ink[3], m["ink_op"])
-        shape(cv, [(x - 1.2, top + 6), (x, top - h * .035), (x + 1.2, top + 6)], ink[0], 1, sc, 14)
-
     def paint(self, cv, sc, m, lit):
         r = random.Random(self.seed)
         ink = [rgb(c) for c in m["ink"]]
         for x, h in sorted(self.spruces, key=lambda t: t[1]):
-            self.spruce(cv, sc, m, x, ytop(self.sil, x, 850) + 8, h, r, lit)
+            tall_spruce(cv, sc, m, x, ytop(self.sil, x, 850) + 8, h, r, lit)
         shape(cv, self.sil + [self.corner], ink[0], 1, sc, 14)
         for (xa, ya), (xb, yb) in zip(self.sil, self.sil[1:]):  # grass along the crest, some blades catching light
             for _ in range(5):
@@ -895,66 +602,20 @@ BRUSH = {
 
 
 def brushwork(sc, shared):
-    """Lay the strokes once, for all three lights. Returns (mapx, mapy, tone, strength): each pixel covered by a stroke
-    takes the underpainting's colour at that stroke's centre (mapx, mapy), shifted by the stroke's own tone."""
-    rng = np.random.default_rng(77)
-    ids, sub = sc.ids, sc.sub
-    loose = sc.n_mid + .6 * sc.n_fine > .55  # where the hand was loose a stroke runs over into the next tone area
-    mapx, mapy = _GX.copy(), _GY.copy()
-    tone = np.zeros((HP, WP), np.float32)
-    strength = np.zeros((HP, WP), np.float32)
+    """Lay the strokes once, for all three lights (see painter.lay_strokes)."""
     hem = blur(shared["clouds_back"][0], 3)
     cgx, cgy = cv2.Sobel(hem, cv2.CV_32F, 1, 0, ksize=5), cv2.Sobel(hem, cv2.CV_32F, 0, 1, ksize=5)
     face = np.zeros((HP, WP), np.float32)
     for g in (FAR, ML, MR):
         face = np.where(g.mask > .5, g.face, face)
-    total = 0
-    for pid, (dens, (l0, l1), (w0, w1), ang, k, jit, drag) in BRUSH.items():
-        own = ids == pid
-        area = own.sum() / S / S
-        if area < 50:
-            continue
-        allowed = own
-        if drag:  # a nearer plane may drag paint a little way over the plane behind it, where the hand was loose
-            ksz = int(drag * S) * 2 + 1
-            grown = cv2.dilate(own.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ksz, ksz))) > 0
-            allowed = own | (grown & (ids < pid) & (sc.n_mid > .15))
-        ys, xs = np.nonzero(own)
-        for size, share in ((1.0, 1.0), (.55, 1.3)):  # big strokes first, then smaller ones over them
-            n = int(area / 1000 * dens * share)
-            pick = rng.integers(0, len(xs), n)
-            total += n
-            for cx, cy in zip(xs[pick], ys[pick]):
-                ln, wd = rng.uniform(l0, l1) * size * S, rng.uniform(w0, w1) * size * S
-                if ang == "face":
-                    a = (66 if face[cy, cx] > 0 else 114) + rng.normal(0, 5)
-                elif ang == "cloud":
-                    a = math.degrees(math.atan2(cgy[cy, cx], cgx[cy, cx])) + 90 + rng.normal(0, 14)
-                else:
-                    a = ang + rng.normal(0, 3 if ang == 0 else 9)
-                ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-                rad = int(math.hypot(ln, wd) / 2) + 2
-                x0, x1, y0, y1 = max(0, cx - rad), min(WP, cx + rad + 1), max(0, cy - rad), min(HP, cy + rad + 1)
-                dx = np.arange(x0 - cx, x1 - cx, dtype=np.float32)[None, :]
-                dy = np.arange(y0 - cy, y1 - cy, dtype=np.float32)[:, None]
-                u, v = dx * ca + dy * sa, -dx * sa + dy * ca
-                nb = max(3, int(wd / (1.1 * S)))  # bristles: each ends at its own place and carries its own tone
-                lane = np.clip(((v / wd + .5) * nb).astype(np.int32), 0, nb - 1)
-                e0, e1 = rng.uniform(0, .3, nb).astype(np.float32) * ln, rng.uniform(0, .3, nb).astype(np.float32) * ln
-                bt = rng.normal(0, jit * .6, nb).astype(np.float32)
-                inside = (np.abs(v) < wd / 2) & (u > -ln / 2 + e0[lane]) & (u < ln / 2 - e1[lane]) & allowed[y0:y1, x0:x1] & ((sub[y0:y1, x0:x1] == sub[cy, cx]) | loose[y0:y1, x0:x1])
-                mapx[y0:y1, x0:x1][inside] = cx
-                mapy[y0:y1, x0:x1][inside] = cy
-                tone[y0:y1, x0:x1][inside] = (rng.normal(0, jit) + bt[lane])[inside]
-                strength[y0:y1, x0:x1][inside] = k
-    print("strokes", total)
-    return mapx, mapy, tone, strength
 
+    def angle_of(name, cx, cy, rng):
+        if name == "face":  # down the fall line of the facet
+            return (66 if face[cy, cx] > 0 else 114) + rng.normal(0, 5)
+        return math.degrees(math.atan2(cgy[cy, cx], cgx[cy, cx])) + 90 + rng.normal(0, 14)  # "cloud": along the heaps
 
-def apply_brush(cv, strokes):
-    mapx, mapy, tone, strength = strokes
-    p = cv2.remap(cv, mapx, mapy, cv2.INTER_LINEAR) * (1 + tone[..., None])
-    return cv + (p - cv) * strength[..., None]
+    loose = sc.n_mid + .6 * sc.n_fine > .55  # where the hand was loose a stroke runs over into the next tone area
+    return lay_strokes(sc.ids, sc.sub, loose, sc.n_mid > .15, BRUSH, angle_of)
 
 
 def CALM():
@@ -998,8 +659,7 @@ def finish(cv, sc, m, glow, shared):
             cv2.circle(g, (int(x * S), int(y * S)), max(1, int(r * S * 1.6)), 1.0, -1, cv2.LINE_AA)
         g = np.clip(blur(g, 2.2) * 2.2 + blur(g, 7) * 2.5, 0, 1)
         cv = cv + rgb(m["window"]) * g[..., None] * .7
-    grain = .01 * noise(99, 2.4, 2.4, 2) + .008 * sc.n_fine + .006 * sc.n_mid  # coarse: paper and dried paint, not film grain
-    return np.clip(cv * (1 + grain[..., None]), 0, 1)
+    return paper_grain(cv, sc)
 
 
 # ---------- the three lights ----------
@@ -1077,7 +737,7 @@ def paint(name, m, sc, shared):
     cv = np.zeros((HP, WP, 3), np.float32)
     lit, key = m["lit"], m["key"]
     paint_sky(cv, sc, m)
-    paint_clouds(cv, sc, m, shared["clouds_back"], CLOUDS_BACK, 2)
+    paint_clouds(cv, sc, m, shared["clouds_back"], CLOUDS_BACK, 2, sun=SUN)
     FAR.paint(cv, sc, m, .62, lit["far"], 3)
     paint_mist(cv, sc, m, MIST_BACK, shared["wisp"])
     ML.paint(cv, sc, m, .3, lit["ml"], 4)
@@ -1098,21 +758,12 @@ def paint(name, m, sc, shared):
     WLEFT.paint(cv, sc, m, .08, lit["wl"], key["wl"], 12)
     paint_falls(cv, sc, m, shared["streak"])
     det.lamps()
-    paint_water(cv, sc, m, shared)
+    paint_water(cv, sc, m, shared, WL, SUN)
     paint_wake(cv, sc, m)
     det.ferry()
     KLEFT.paint(cv, sc, m, lit["kl"])
     KRIGHT.paint(cv, sc, m, lit["kr"])
     return cv, det.glow
-
-
-def save(cv, path):
-    img = Image.fromarray((np.clip(cv, 0, 1) * 255 + .5).astype(np.uint8), "RGB")
-    path = Path(path)
-    tmp = path.with_name(path.stem + ".tmp" + path.suffix)
-    img.save(tmp)
-    tmp.replace(path)
-    return img
 
 
 DESKTOP = [1280, 1920, 2560]   # widths of the desktop picture
@@ -1122,21 +773,14 @@ AVIF_Q, WEBP_Q = 62, 80
 
 def export(img, name, out):
     """Write the files the hero loads: AVIF in every size, WebP as the fallback."""
-    def put(im, stem):
-        for ext, kw in (("avif", dict(quality=AVIF_Q, speed=4)), ("webp", dict(quality=WEBP_Q, method=6))):
-            path = out / f"{stem}.{ext}"
-            tmp = out / f"{stem}.tmp.{ext}"
-            im.save(tmp, **kw)
-            tmp.replace(path)
-            print(" ", path.name, path.stat().st_size // 1024, "KB")
     if ARGS.phone:
         x0, x1, w = PHONE
         k = img.width / W
         crop = img.crop((round(x0 * k), 0, round(x1 * k), img.height))
-        put(crop.resize((w, round(w * crop.height / crop.width)), Image.LANCZOS), f"fjord-{name}-mobil")
+        put(crop.resize((w, round(w * crop.height / crop.width)), Image.LANCZOS), out, f"fjord-{name}-mobil", AVIF_Q, WEBP_Q)
     else:
         for w in DESKTOP:
-            put(img.resize((w, round(w * H / W)), Image.LANCZOS), f"fjord-{name}-{w}")
+            put(img.resize((w, round(w * H / W)), Image.LANCZOS), out, f"fjord-{name}-{w}", AVIF_Q, WEBP_Q)
 
 
 def main():
