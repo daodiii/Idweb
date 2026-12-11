@@ -1,0 +1,281 @@
+/*
+ * /om-oss, «Du snakker med den som bygger»: a long read in chapters. Everything is scoped under .ka.pg-om-oss.
+ * Five type sizes do the work: display (the hero sentence, the spread quote, the close), heading, statement, body and
+ * small. Colour logic: white editorial ground and navy ink; the painted winter fjord; then each client chapter on that
+ * client's own field (Center Rahma's green, Iqra's yellow, Ringebu's dark teal, Brobekk's blue), and a navy close.
+ * Shadows are on purpose (the user asked for lifted cards on a navy-tinted shadow): the stage, the browser frame, the
+ * agreement paper. Motion: entrances are scroll-driven CSS where supported; content is always visible without it.
+ */
+
+.ka.pg-om-oss{
+  --oo-ink:#132646;
+  --oo-soft:#3A4A66;
+  --oo-rahma:#2F5C37;
+  --oo-iqra:#FFC933;
+  --oo-ringebu:#0B2328;
+  --oo-brobekk:#163A5F;
+  --oo-surface:#F2F4F8;
+  --oo-lift:0 1px 2px rgba(19,38,70,.10),0 30px 60px -30px rgba(19,38,70,.42);
+  --oo-display:clamp(46px,8.2vw,132px);
+  --oo-h2:clamp(32px,3.7vw,56px);
+  --oo-statement:clamp(22px,2.3vw,34px);
+  --oo-body:18px;
+  --oo-small:15px;
+  color:var(--oo-ink);
+  background:#fff;
+}
+.ka.pg-om-oss .oo-wrap{max-width:1264px;margin-inline:auto;padding-inline:32px}
+.ka.pg-om-oss .oo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ka.pg-om-oss h2{font-size:var(--oo-h2);font-weight:600;letter-spacing:-.035em;line-height:1.02;color:inherit;text-wrap:balance}
+.ka.pg-om-oss p{font-size:var(--oo-body);line-height:1.55}
+.ka.pg-om-oss blockquote{margin:0}
+.ka.pg-om-oss figure{margin:0}
+.ka.pg-om-oss .oo-btn{height:56px;padding:0 28px;background:var(--oo-ink);color:#fff;font-size:17px;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){
+  .ka.pg-om-oss .oo-btn:hover{background:#1D3765}
+  .ka.pg-om-oss .oo-btn:hover svg{transform:translateX(3px)}
+}
+.ka.pg-om-oss .oo-btn svg{transition:transform 200ms var(--out)}
+
+/* ---------- hero: the sentence, with the painted strip where a word would be ---------- */
+.ka.pg-om-oss .oo-hero{min-height:calc(100svh - 76px);display:flex;padding:40px 0 56px}
+.ka.pg-om-oss .oo-hero > .oo-wrap{display:flex;flex-direction:column;width:100%}
+.ka.pg-om-oss .oo-sentence{
+  display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.2em;
+  margin:auto 0;padding:6vh 0;
+  font-size:var(--oo-display);font-weight:600;letter-spacing:-.05em;line-height:.98;color:var(--oo-ink);
+}
+.ka.pg-om-oss .oo-sentence-a,.ka.pg-om-oss .oo-sentence-b{white-space:nowrap}
+.ka.pg-om-oss .oo-sentence-b{flex-basis:100%}
+.ka.pg-om-oss .oo-strip{flex:1 1 2.6em;min-width:2.6em;height:.74em;border-radius:18px;overflow:hidden;background:#34508E;box-shadow:var(--oo-lift)}
+.ka.pg-om-oss .oo-strip picture,.ka.pg-om-oss .oo-strip img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.ka.pg-om-oss .oo-hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.ka.pg-om-oss .oo-hero-foot p{max-width:44ch;margin:0;font-size:20px;line-height:1.5;color:var(--oo-ink)}
+
+/* ---------- the three names ---------- */
+.ka.pg-om-oss .oo-names{padding:clamp(96px,11vw,168px) 0 clamp(80px,9vw,128px)}
+.ka.pg-om-oss .oo-names-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,6vw,104px);row-gap:56px;align-items:start}
+.ka.pg-om-oss .oo-names-grid h2{grid-column:1 / -1;max-width:16ch}
+.ka.pg-om-oss .oo-names-list{margin:0;padding:0;list-style:none;display:grid;gap:clamp(12px,1.6vw,22px)}
+.ka.pg-om-oss .oo-names-list li{display:grid;gap:6px}
+.ka.pg-om-oss .oo-name{font-size:clamp(40px,5.6vw,88px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#8A95A8;text-decoration:line-through;text-decoration-thickness:.07em;text-decoration-color:rgba(19,38,70,.55)}
+.ka.pg-om-oss .oo-names-list li.now .oo-name{color:var(--oo-ink);text-decoration:none}
+.ka.pg-om-oss .oo-name-note{font-size:var(--oo-small);color:var(--oo-soft)}
+.ka.pg-om-oss .oo-names-text{padding-top:10px}
+.ka.pg-om-oss .oo-names-text p{margin:0 0 20px;font-size:20px;color:var(--oo-ink)}
+
+/* ---------- the painting, full width ---------- */
+.ka.pg-om-oss .oo-plate{margin:0}
+.ka.pg-om-oss .oo-plate-img{position:relative;height:min(62.5vw,92svh);overflow:hidden;background:#34508E}
+.ka.pg-om-oss .oo-plate-img picture,.ka.pg-om-oss .oo-plate-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.ka.pg-om-oss .oo-plate figcaption{padding-top:16px;padding-bottom:clamp(96px,11vw,168px);font-size:var(--oo-small);color:var(--oo-soft)}
+
+/* ---------- chapter rows shared by Center Rahma and Ringebu: heading left, text right ---------- */
+.ka.pg-om-oss .oo-ch-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,7vw,120px);align-items:start}
+.ka.pg-om-oss .oo-ch-body p{margin:0;font-size:20px}
+.ka.pg-om-oss .oo-more{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:600;font-size:17px;padding-bottom:2px;box-shadow:inset 0 -2px 0 currentColor}
+@media (hover:hover) and (pointer:fine){.ka.pg-om-oss .oo-more:hover svg{transform:translateX(3px)}}
+.ka.pg-om-oss .oo-more svg{transition:transform 200ms var(--out)}
+
+/* ---------- chapter: Center Rahma, the quote spread edge to edge on their green ---------- */
+.ka.pg-om-oss .oo-band{background:var(--oo-rahma);color:#fff;padding:clamp(96px,10vw,160px) 0 clamp(40px,4vw,56px)}
+.ka.pg-om-oss .oo-spread p{display:flex;flex-direction:column;gap:.16em;margin:0;font-size:clamp(34px,5.6vw,92px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff}
+.ka.pg-om-oss .oo-spread-l{display:flex;justify-content:space-between;gap:.3em}
+.ka.pg-om-oss .oo-band-by{display:flex;justify-content:space-between;margin-top:clamp(72px,8vw,120px);font-size:18px;font-weight:600;color:#fff}
+.ka.pg-om-oss .oo-band-by span:last-child{font-weight:400;opacity:.86}
+.ka.pg-om-oss .oo-rahma .oo-ch-row{padding-top:clamp(72px,8vw,112px);padding-bottom:clamp(120px,13vw,200px)}
+.ka.pg-om-oss .oo-said{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.ka.pg-om-oss .oo-said li{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:#EAF1EA;font-size:19px;font-weight:600;color:var(--oo-ink)}
+.ka.pg-om-oss .oo-said li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--oo-rahma)}
+
+/* ---------- chapter: Iqra, their sentence held on a yellow field while the steps pass ---------- */
+.ka.pg-om-oss .oo-iqra-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ka.pg-om-oss .oo-iqra-q{background:var(--oo-iqra);color:var(--oo-ink);padding:clamp(72px,8vw,120px) clamp(32px,5vw,80px)}
+.ka.pg-om-oss .oo-iqra-q > *{position:sticky;top:120px}
+.ka.pg-om-oss .oo-iqra-q blockquote p{margin:0;font-size:clamp(40px,5.4vw,88px);font-weight:600;letter-spacing:-.045em;line-height:1;text-wrap:balance}
+.ka.pg-om-oss .oo-iqra-q figcaption{position:static;margin-top:32px;font-size:18px;font-weight:600}
+.ka.pg-om-oss .oo-iqra-a{padding:clamp(72px,8vw,120px) clamp(32px,5vw,80px) clamp(96px,10vw,160px)}
+.ka.pg-om-oss .oo-iqra-a p{margin:24px 0 0;max-width:40ch;font-size:20px}
+.ka.pg-om-oss .oo-iqra-steps{margin:56px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:520px}
+.ka.pg-om-oss .oo-iqra-steps li{padding:26px 28px;border-radius:20px;background:var(--oo-surface);font-size:var(--oo-statement);letter-spacing:-.02em;line-height:1.15;color:var(--oo-soft)}
+.ka.pg-om-oss .oo-iqra-steps li:nth-child(2){margin-left:clamp(0px,3vw,48px);background:#FFF1C2}
+.ka.pg-om-oss .oo-iqra-steps li:nth-child(3){margin-left:clamp(0px,6vw,96px);background:var(--oo-iqra)}
+.ka.pg-om-oss .oo-iqra-steps b{font-weight:600;color:var(--oo-ink)}
+
+/* ---------- chapter: Ringebu, their words over the site that shows them ---------- */
+.ka.pg-om-oss .oo-ringebu{background:var(--oo-ringebu);color:#fff;padding:clamp(112px,12vw,184px) 0 clamp(112px,12vw,184px)}
+.ka.pg-om-oss .oo-ringebu-q blockquote p{margin:0;max-width:21em;font-size:clamp(30px,4.4vw,68px);font-weight:600;letter-spacing:-.04em;line-height:1.04;color:#fff;text-wrap:balance}
+.ka.pg-om-oss .oo-ringebu-q figcaption{margin-top:24px;font-size:18px;font-weight:600;color:#C9E0DC}
+.ka.pg-om-oss .oo-ringebu-shot{margin:clamp(56px,6vw,88px) 0 clamp(64px,7vw,104px) clamp(0px,8vw,140px);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25),0 40px 80px -36px rgba(0,0,0,.75)}
+.ka.pg-om-oss .oo-ringebu-bar,.ka.pg-om-oss .oo-st-bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:#EEF1F5}
+.ka.pg-om-oss .oo-ringebu-bar i,.ka.pg-om-oss .oo-st-bar i{width:10px;height:10px;border-radius:50%;background:#C9D0DB}
+.ka.pg-om-oss .oo-ringebu-bar span,.ka.pg-om-oss .oo-st-bar span{margin-left:14px;padding:4px 14px;border-radius:999px;background:#fff;font-size:13px;color:#46536B}
+.ka.pg-om-oss .oo-ringebu-shot img{display:block;width:100%;height:auto}
+.ka.pg-om-oss .oo-on-dark h2,.ka.pg-om-oss .oo-on-dark p,.ka.pg-om-oss .oo-on-dark a{color:#fff}
+
+/* ---------- chapter: Brobekk, their sentence beside the agreement itself ---------- */
+.ka.pg-om-oss .oo-brobekk{padding:clamp(120px,13vw,200px) 0}
+.ka.pg-om-oss .oo-brobekk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,6vw,104px);align-items:stretch}
+.ka.pg-om-oss .oo-brobekk-q{margin-bottom:clamp(56px,6vw,88px)}
+.ka.pg-om-oss .oo-brobekk-q p{margin:0;font-size:clamp(22px,1.9vw,28px);line-height:1.32;letter-spacing:-.015em;color:var(--oo-ink)}
+.ka.pg-om-oss .oo-brobekk-q figcaption{margin-bottom:14px;font-size:var(--oo-small);font-weight:600;color:var(--oo-brobekk)}
+.ka.pg-om-oss .oo-brobekk-a > p{margin:24px 0 0;max-width:42ch;font-size:20px}
+.ka.pg-om-oss .oo-paper-field{display:grid;place-items:center;padding:clamp(48px,6vw,96px) clamp(24px,4vw,72px);border-radius:32px;background:var(--oo-brobekk)}
+.ka.pg-om-oss .oo-paper{width:min(100%,460px);padding:40px 40px 32px;border-radius:6px;background:#fff;color:var(--oo-ink);transform:rotate(-1.6deg);box-shadow:0 2px 4px rgba(0,0,0,.2),0 44px 80px -36px rgba(0,0,0,.7)}
+.ka.pg-om-oss .oo-paper-t{margin:0 0 28px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.ka.pg-om-oss .oo-paper dl{margin:0;display:grid;gap:8px}
+.ka.pg-om-oss .oo-paper dl > div{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:14px 16px;border-radius:10px;background:var(--oo-surface)}
+.ka.pg-om-oss .oo-paper dt{font-size:var(--oo-small);color:var(--oo-soft)}
+.ka.pg-om-oss .oo-paper dd{margin:0;font-size:16px;font-weight:600}
+.ka.pg-om-oss .oo-paper-sign{margin:32px 0 0;font-size:var(--oo-small);color:var(--oo-soft)}
+.ka.pg-om-oss .oo-paper-sign::before{content:"";display:block;width:58%;height:3px;margin-bottom:16px;border-radius:2px;background:var(--oo-ink)}
+
+/* ---------- the live thing: from first message to launched site ---------- */
+.ka.pg-om-oss .oo-who{padding:clamp(120px,13vw,200px) 0 clamp(96px,10vw,152px);background:var(--oo-surface)}
+.ka.pg-om-oss .oo-who-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(40px,6vw,104px);align-items:end;margin-bottom:clamp(48px,5vw,72px)}
+.ka.pg-om-oss .oo-who-head p{margin:0;font-size:20px}
+.ka.pg-om-oss .oo-st{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);row-gap:24px;align-items:start}
+.ka.pg-om-oss .oo-st-steps{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ka.pg-om-oss .oo-st-steps button{display:grid;gap:4px;width:100%;padding:18px 22px;border:0;border-radius:18px;background:transparent;text-align:left;font:inherit;color:var(--oo-soft);cursor:pointer;transition:background-color 220ms var(--out),color 220ms var(--out),transform 160ms var(--out)}
+.ka.pg-om-oss .oo-st-steps b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:inherit}
+.ka.pg-om-oss .oo-st-steps span{font-size:16px;line-height:1.45}
+.ka.pg-om-oss .oo-st-steps button.done{color:var(--oo-ink)}
+.ka.pg-om-oss .oo-st-steps button.on{background:#fff;color:var(--oo-ink);box-shadow:var(--oo-lift)}
+.ka.pg-om-oss .oo-st-steps button:active{transform:scale(.985)}
+.ka.pg-om-oss .oo-st-steps button:focus-visible,.ka.pg-om-oss .oo-st-nav button:focus-visible{outline:2px solid var(--oo-ink);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ka.pg-om-oss .oo-st-steps button:not(.on):hover{background:rgba(255,255,255,.6);color:var(--oo-ink)}}
+.ka.pg-om-oss .oo-st-stage{grid-row:span 2;position:relative;display:grid;gap:14px;align-content:start;padding:clamp(20px,2.6vw,36px);border-radius:28px;background:#DCE6F3;min-height:560px}
+.ka.pg-om-oss .oo-st-msg{max-width:78%;margin:0;padding:14px 18px;border-radius:18px;font-size:16px;line-height:1.45;opacity:.0;transform:translateY(12px);transition:opacity 420ms var(--out),transform 420ms var(--out)}
+.ka.pg-om-oss .oo-st-msg.show{opacity:1;transform:none}
+.ka.pg-om-oss .oo-st-in{background:#fff;color:var(--oo-ink);border-bottom-left-radius:6px;box-shadow:0 10px 24px -16px rgba(19,38,70,.45)}
+.ka.pg-om-oss .oo-st-out{justify-self:end;background:var(--oo-ink);color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 24px -16px rgba(19,38,70,.55)}
+.ka.pg-om-oss .oo-st-who{display:block;margin-bottom:2px;font-size:13px;font-weight:600;opacity:.72}
+.ka.pg-om-oss .oo-st-win{position:relative;margin-top:6px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--oo-lift);opacity:0;transform:translateY(16px);transition:opacity 480ms var(--out),transform 480ms var(--out)}
+.ka.pg-om-oss .oo-st-win.show{opacity:1;transform:none}
+.ka.pg-om-oss .oo-st-page{position:relative;aspect-ratio:16 / 10;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:8% 46% 1fr;gap:10px;padding:14px}
+.ka.pg-om-oss .oo-sk{border-radius:8px;background:#E6EBF2}
+.ka.pg-om-oss .oo-sk-nav{grid-column:1 / -1}
+.ka.pg-om-oss .oo-sk-hero{grid-column:1 / -1;background:#D5DDE9}
+.ka.pg-om-oss .oo-st-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity 700ms var(--out)}
+.ka.pg-om-oss .oo-st-shot.show{opacity:1}
+.ka.pg-om-oss .oo-st-live{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 12px;border-radius:999px;background:#3DBE78;color:var(--oo-ink);font-size:15px;font-weight:600;box-shadow:0 8px 20px -10px rgba(19,38,70,.6);opacity:0;transform:scale(.85);transition:opacity 300ms var(--out),transform 360ms var(--ease-pop)}
+.ka.pg-om-oss .oo-st-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oo-ink)}
+.ka.pg-om-oss .oo-st-live.show{opacity:1;transform:none}
+.ka.pg-om-oss .oo-st-nav{display:flex;gap:10px}
+.ka.pg-om-oss .oo-st-nav button{height:48px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:var(--oo-ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:transform 160ms var(--out),opacity 200ms}
+.ka.pg-om-oss .oo-st-nav button.next{background:var(--oo-ink);color:#fff}
+.ka.pg-om-oss .oo-st-nav button:disabled{opacity:.45;cursor:default}
+.ka.pg-om-oss .oo-st-nav button:active:not(:disabled){transform:scale(.97)}
+.ka.pg-om-oss .oo-legal{margin:56px 0 0;font-size:var(--oo-small);color:var(--oo-soft)}
+
+/* ---------- the sources: every quote in full ---------- */
+.ka.pg-om-oss .oo-sources{padding:clamp(120px,13vw,200px) 0 clamp(96px,10vw,152px)}
+.ka.pg-om-oss .oo-sources-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(40px,6vw,104px);align-items:end;margin-bottom:clamp(48px,5vw,72px)}
+.ka.pg-om-oss .oo-sources-head p{margin:0;font-size:20px}
+.ka.pg-om-oss .oo-sources-list{columns:2;column-gap:clamp(32px,4vw,64px)}
+.ka.pg-om-oss .oo-src{break-inside:avoid;margin:0 0 clamp(32px,4vw,56px);padding:28px 30px;border-radius:24px;background:var(--oo-surface)}
+.ka.pg-om-oss .oo-src figcaption{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:17px;font-weight:600}
+.ka.pg-om-oss .oo-src figcaption::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--dot)}
+.ka.pg-om-oss .oo-src-centerrahma{--dot:var(--oo-rahma)}
+.ka.pg-om-oss .oo-src-iqra{--dot:var(--oo-iqra)}
+.ka.pg-om-oss .oo-src-ringebu{--dot:var(--oo-ringebu)}
+.ka.pg-om-oss .oo-src-brobekk{--dot:var(--oo-brobekk)}
+.ka.pg-om-oss .oo-src p{margin:0 0 12px;font-size:17px;line-height:1.6;color:var(--oo-ink)}
+.ka.pg-om-oss .oo-src p:last-child{margin-bottom:0}
+.ka.pg-om-oss .oo-tiles{margin-top:clamp(40px,5vw,72px)}
+.ka.pg-om-oss .oo-tiles .tk-set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.ka.pg-om-oss .oo-tiles .tk-t{min-width:0;height:112px;padding:0 12px;gap:10px;font-size:15px;box-shadow:0 1px 2px rgba(19,38,70,.08),0 18px 36px -24px rgba(19,38,70,.45)}
+.ka.pg-om-oss .oo-tiles .tk-iqra img{width:100%;max-width:150px;height:auto}
+.ka.pg-om-oss .oo-tiles .tk-brobekk img{height:42px}
+.ka.pg-om-oss .oo-tiles .tk-tooth{width:32px;height:30px}
+.ka.pg-om-oss .oo-tiles .tk-vocura{font-size:22px}
+
+/* ---------- the close: the hero sentence turned into an invitation, on navy ---------- */
+.ka.pg-om-oss .oo-cta .oo-sentence{margin:0;padding:0;color:#fff}
+.ka.pg-om-oss .oo-cta .oo-strip{box-shadow:0 2px 4px rgba(0,0,0,.3),0 30px 60px -30px rgba(0,0,0,.7)}
+.ka.pg-om-oss .oo-cta{min-height:86svh;display:flex;background:var(--oo-ink);color:#fff;padding:clamp(112px,12vw,176px) 0 48px}
+.ka.pg-om-oss .oo-cta > .oo-wrap{display:flex;flex-direction:column;justify-content:space-between;width:100%;gap:80px}
+.ka.pg-om-oss .oo-cta h2{font-size:var(--oo-display);letter-spacing:-.05em;line-height:.96;color:#fff}
+.ka.pg-om-oss .oo-cta-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.ka.pg-om-oss .oo-cta-foot p{margin:0;max-width:40ch;font-size:20px;color:#fff}
+.ka.pg-om-oss .oo-cta-act{display:flex;align-items:center;gap:28px}
+.ka.pg-om-oss .oo-cta-tel{font-size:20px;font-weight:600;color:#fff;padding-bottom:2px;box-shadow:inset 0 -2px 0 rgba(255,255,255,.6)}
+.ka.pg-om-oss .oo-btn-light{background:#fff;color:var(--oo-ink)}
+@media (hover:hover) and (pointer:fine){.ka.pg-om-oss .oo-btn-light:hover{background:#86C8F7}}
+.ka.pg-om-oss .oo-cta-tel:focus-visible,.ka.pg-om-oss .oo-btn-light:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- motion: entrances driven by scroll where the browser can; nothing hides without it ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .ka.pg-om-oss :is(.oo-names h2,.oo-names-list li,.oo-names-text p,.oo-ch-row h2,.oo-ch-body,.oo-iqra-a > *,.oo-ringebu-q,.oo-brobekk-a > *,.oo-who-head > *,.oo-src,.oo-sources-head > *,.oo-cta h2,.oo-said li,.oo-band-by){
+      animation:oo-rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%;
+    }
+    .ka.pg-om-oss .oo-spread-l{animation:oo-spread linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+    .ka.pg-om-oss .oo-plate-img{animation:oo-shutter linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .ka.pg-om-oss .oo-plate-img img{animation:oo-settle linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    .ka.pg-om-oss .oo-ringebu-shot{animation:oo-lift linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .ka.pg-om-oss .oo-paper{animation:oo-paper linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+  }
+  .ka.pg-om-oss .oo-strip img{animation:oo-drift 18s var(--io) infinite alternate}
+}
+@keyframes oo-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes oo-spread{from{opacity:0;letter-spacing:-.09em}to{opacity:1;letter-spacing:-.045em}}
+@keyframes oo-shutter{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes oo-settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes oo-lift{from{opacity:.2;transform:translateY(64px)}to{opacity:1;transform:none}}
+@keyframes oo-paper{from{transform:rotate(3deg) translateY(48px)}to{transform:rotate(-1.6deg)}}
+@keyframes oo-drift{from{transform:scale(1.04) translateX(-1.5%)}to{transform:scale(1.1) translateX(1.5%)}}
+
+/* ---------- tablet ---------- */
+@media (max-width:1000px){
+  .ka.pg-om-oss .oo-names-grid,.ka.pg-om-oss .oo-ch-row,.ka.pg-om-oss .oo-brobekk-grid,.ka.pg-om-oss .oo-who-head,.ka.pg-om-oss .oo-sources-head{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .ka.pg-om-oss .oo-iqra-grid{grid-template-columns:minmax(0,1fr)}
+  .ka.pg-om-oss .oo-iqra-q > *{position:static}
+  .ka.pg-om-oss .oo-st{grid-template-columns:minmax(0,1fr)}
+  .ka.pg-om-oss .oo-st-stage{grid-row:auto;min-height:0}
+  .ka.pg-om-oss .oo-ringebu-shot{margin-left:0}
+  .ka.pg-om-oss .oo-paper-field{margin-top:32px}
+  .ka.pg-om-oss .oo-tiles .tk-set{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ---------- phone: its own composition ---------- */
+@media (max-width:700px){
+  .ka.pg-om-oss{--oo-display:clamp(40px,11.4vw,60px);--oo-h2:clamp(30px,8.4vw,38px);--oo-body:17px}
+  .ka.pg-om-oss .oo-wrap{padding-inline:20px}
+  .ka.pg-om-oss .oo-hero{min-height:calc(100svh - 64px);padding:28px 0 32px}
+  .ka.pg-om-oss .oo-sentence{padding:4vh 0}
+  .ka.pg-om-oss .oo-sentence-a{flex-basis:100%}
+  .ka.pg-om-oss .oo-strip{flex:1 1 100%;height:auto;aspect-ratio:2 / 1;margin:.16em 0 .1em;border-radius:14px}
+  .ka.pg-om-oss .oo-hero-foot{flex-direction:column;align-items:flex-start;gap:24px}
+  .ka.pg-om-oss .oo-hero-foot p{font-size:17px}
+  .ka.pg-om-oss .oo-names-text p,.ka.pg-om-oss .oo-ch-body p,.ka.pg-om-oss .oo-iqra-a p,.ka.pg-om-oss .oo-brobekk-a > p,.ka.pg-om-oss .oo-who-head p,.ka.pg-om-oss .oo-sources-head p,.ka.pg-om-oss .oo-cta-foot p{font-size:17px}
+  .ka.pg-om-oss .oo-plate-img{height:auto;aspect-ratio:4 / 5}
+  .ka.pg-om-oss .oo-plate-img img{object-position:58% 60%}
+  .ka.pg-om-oss .oo-spread p{font-size:clamp(30px,8.6vw,40px)}
+  .ka.pg-om-oss .oo-band-by{flex-direction:column;gap:4px;font-size:16px}
+  .ka.pg-om-oss .oo-iqra-q,.ka.pg-om-oss .oo-iqra-a{padding-inline:20px}
+  .ka.pg-om-oss .oo-iqra-q blockquote p{font-size:clamp(36px,10.4vw,48px)}
+  .ka.pg-om-oss .oo-iqra-steps li{padding:20px 22px;font-size:22px}
+  .ka.pg-om-oss .oo-iqra-steps li:nth-child(n){margin-left:0}
+  .ka.pg-om-oss .oo-ringebu-q blockquote p{font-size:24px;line-height:1.2}
+  .ka.pg-om-oss .oo-brobekk-q p{font-size:20px}
+  .ka.pg-om-oss .oo-paper-field{padding:40px 16px;border-radius:24px}
+  .ka.pg-om-oss .oo-paper{padding:28px 22px 24px}
+  .ka.pg-om-oss .oo-paper dl > div{grid-template-columns:1fr;gap:2px}
+  .ka.pg-om-oss .oo-st-stage{padding:14px;border-radius:22px}
+  .ka.pg-om-oss .oo-st-msg{max-width:90%;font-size:15px}
+  .ka.pg-om-oss .oo-st-steps b{font-size:19px}
+  .ka.pg-om-oss .oo-st-steps button{padding:14px 18px}
+  .ka.pg-om-oss .oo-st-stage{order:-1}
+  .ka.pg-om-oss .oo-st-nav{order:-1}
+  .ka.pg-om-oss .oo-st-steps button:not(.on) span{display:none}
+  .ka.pg-om-oss .oo-spread-l{flex-wrap:wrap}
+  .ka.pg-om-oss .oo-sources-list{columns:1}
+  .ka.pg-om-oss .oo-src{padding:22px}
+  .ka.pg-om-oss .oo-tiles .tk-set{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ka.pg-om-oss .oo-tiles .tk-t{height:84px}
+  .ka.pg-om-oss .oo-cta{min-height:80svh}
+  .ka.pg-om-oss .oo-cta-foot,.ka.pg-om-oss .oo-cta-act{flex-direction:column;align-items:flex-start;gap:24px}
+  .ka.pg-om-oss .oo-cta-act{width:100%}
+  .ka.pg-om-oss .oo-cta-act .oo-btn{width:100%;justify-content:center}
+}

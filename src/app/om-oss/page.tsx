@@ -5,98 +5,79 @@ import { pageMetadata } from "@/lib/metadata";
 import { SEO } from "@/lib/content/seo";
 import { CONTACT_INFO } from "@/lib/constants";
 import { TESTIMONIALS } from "@/lib/home/testimonials";
-import { inter } from "@/lib/home/fonts";
 import {
   ABOUT_HERO,
+  ABOUT_NAMES,
+  ABOUT_STORY,
   ABOUT_CHAPTERS,
+  ABOUT_INITIATIVE,
   ABOUT_START_STEPS,
   ABOUT_TERMS,
   ABOUT_WHO,
+  ABOUT_SOURCES,
   ABOUT_CTA,
 } from "@/lib/content/about";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Arrow } from "@/components/home/arrow";
 import { ClientTiles } from "@/components/home/logo-ticker";
-import { Tick } from "@/components/klar/tick";
-import { QuoteChapter } from "@/components/om-oss/quote-chapter";
-import { BriefToSite } from "@/components/om-oss/brief-to-site";
-import "@/styles/a-klar-om-oss.css";
+import { BriefStepper } from "@/components/sider/om-oss/brief-stepper";
+import "@/styles/sider/om-oss.css";
 
 export const metadata: Metadata = pageMetadata({ title: SEO.about.title, description: SEO.about.description, path: "/om-oss" });
-
-/** Three full quotes, one row. Ringebu's is quoted in its chapter above. */
-const FULL_QUOTES = TESTIMONIALS.filter((t) => t.id !== "ringebu");
 
 const CRUMBS = [
   { name: "Hjem", href: "/" },
   { name: "Om oss", href: "/om-oss" },
 ];
 
-/** What backs up each chapter, keyed by client. */
-function ChapterProof({ client }: { client: string }) {
-  switch (client) {
-    case "centerrahma":
-      return (
-        <ul className="om-ticks">
-          <li>
-            <Tick size={18} /> Du snakker direkte med den som bygger
-          </li>
-          <li>
-            <Tick size={18} /> Forslag til forbedringer underveis
-          </li>
-        </ul>
-      );
-    case "iqra":
-      return (
-        <ol className="om-steps">
-          {ABOUT_START_STEPS.map((s) => (
-            <li key={s.title}>
-              <b>{s.title}</b>
-              {s.text}
-            </li>
+const [RAHMA, IQRA, RINGEBU, BROBEKK] = ABOUT_CHAPTERS;
+
+/** The winter fjord, painted for this page in the hero's brush (scripts/illustrations/fjord, light «vinter»). */
+const WINTER = "/images/sider/om-oss/fjord-vinter";
+const WINTER_ALT = "Malt fjord en desemberettermiddag i blåtimen, med snø i liene, lys i vinduene og en ferje på vannet";
+
+/** A quote spread edge to edge: each line's words pushed apart, first word on the left margin, last on the right. */
+function Spread({ lines }: { lines: string[][] }) {
+  return (
+    <>
+      {lines.map((words, i) => (
+        <span key={i} className="oo-spread-l">
+          {words.map((w, j) => (
+            <span key={j}>{w}</span>
           ))}
-        </ol>
-      );
-    case "ringebu":
-      return (
-        <div className="om-shot">
-          <Image
-            src="/images/kunder/kongsvinger-tannhelse/hero-desktop.webp"
-            alt="Forsiden til Kongsvinger Tannhelse, med byen tegnet slik den ser ut fra festningen"
-            width={2400}
-            height={1500}
-            sizes="(max-width: 900px) 100vw, 560px"
-          />
-        </div>
-      );
-    case "brobekk":
-      return (
-        <dl className="om-terms">
-          {ABOUT_TERMS.map((t) => (
-            <div key={t.label}>
-              <dt>{t.label}</dt>
-              <dd>{t.value}</dd>
-            </div>
-          ))}
-        </dl>
-      );
-    default:
-      return null;
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Split a quote into lines of words, so the guillemets stay attached to the first and last word. */
+function linesOf(quote: string, breaks: number[]): string[][] {
+  const words = `«${quote}»`.split(" ");
+  const out: string[][] = [];
+  let start = 0;
+  for (const end of [...breaks, words.length]) {
+    out.push(words.slice(start, end));
+    start = end;
   }
+  return out;
 }
 
 /**
- * Om oss, «Med kundenes ord»: the page lets the clients describe Ilyas Solutions. A client's sentence is the headline, their
- * logos follow, four of their sentences each open a chapter on what working with us is like, then who «de» are,
- * the full quotes and a peach call to action. Styles live in a-klar-om-oss.css under .ka .om.
+ * Om oss, «Du snakker med den som bygger»: a long read in chapters. The hero sentence holds a strip of the painted winter
+ * fjord where a word would be; the story of the three names follows, the painting opens to full width, then four
+ * chapters each open on one client's own sentence on that client's colour, each in its own composition. The live
+ * thing is the five-step walk from first message to launched site. The full quotes close the page as its sources, and
+ * the call to action turns the hero sentence round. Styles: src/styles/sider/om-oss.css, all under .pg-om-oss.
  */
 export default function OmOssPage() {
   return (
-    <div className={`ka om ${inter.variable}`}>
+    <div className="ka pg-om-oss">
       <BreadcrumbJsonLd items={CRUMBS} />
 
-      <section className="om-hero">
-        <div className="wrap">
+      {/* ---------- the sentence, with the painting where a word would be ---------- */}
+      <section className="oo-hero">
+        <div className="oo-wrap">
           <nav className="crumbs" aria-label="Brødsmuler">
             <ol>
               <li>
@@ -105,76 +86,195 @@ export default function OmOssPage() {
               <li aria-current="page">Om oss</li>
             </ol>
           </nav>
-          <p className="om-kicker">
-            <span aria-hidden="true" className="om-swatch" />
-            {ABOUT_HERO.kicker}
-          </p>
-          <h1>
-            <span aria-hidden="true">«</span>
-            {ABOUT_HERO.headline}
-            <span aria-hidden="true">»</span>
+          <h1 className="oo-sentence">
+            <span className="oo-sr">Om Ilyas Solutions: </span>
+            <span className="oo-sentence-a">{ABOUT_HERO.before}</span>
+            <span className="oo-strip" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcSet={`${WINTER}-1280.avif 1280w, ${WINTER}-1920.avif 1920w`} sizes="(max-width: 700px) 92vw, 46vw" />
+                <img src={`${WINTER}-1280.webp`} srcSet={`${WINTER}-1280.webp 1280w, ${WINTER}-1920.webp 1920w`} sizes="(max-width: 700px) 92vw, 46vw" alt="" width={1280} height={800} fetchPriority="high" />
+              </picture>
+            </span>
+            <span className="oo-sentence-b">{ABOUT_HERO.after}</span>
           </h1>
-          <div className="om-hero-side">
-            <p className="lede">{ABOUT_HERO.lede}</p>
-            <div className="actions">
-              <Link href="/kontakt" className="btn">
-                Ta kontakt <Arrow />
+          <div className="oo-hero-foot">
+            <p>{ABOUT_HERO.lede}</p>
+            <Link href="/kontakt" className="btn oo-btn">
+              Ta kontakt <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- the three names ---------- */}
+      <section className="oo-names" aria-labelledby="oo-names-h">
+        <div className="oo-wrap oo-names-grid">
+          <h2 id="oo-names-h">{ABOUT_STORY.heading}</h2>
+          <ol className="oo-names-list">
+            {ABOUT_NAMES.map((n, i) => (
+              <li key={n.name} className={i === ABOUT_NAMES.length - 1 ? "now" : undefined}>
+                <span className="oo-name">{n.name}</span>
+                <span className="oo-name-note">{n.note}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="oo-names-text">
+            {ABOUT_STORY.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- the painting opens to full width ---------- */}
+      <figure className="oo-plate">
+        <div className="oo-plate-img">
+          <picture>
+            <source type="image/avif" srcSet={`${WINTER}-1280.avif 1280w, ${WINTER}-1920.avif 1920w, ${WINTER}-2560.avif 2560w`} sizes="100vw" />
+            <img src={`${WINTER}-1920.webp`} srcSet={`${WINTER}-1280.webp 1280w, ${WINTER}-1920.webp 1920w, ${WINTER}-2560.webp 2560w`} sizes="100vw" alt={WINTER_ALT} width={1920} height={1200} loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <figcaption className="oo-wrap">Malt for denne siden, med samme pensel som fjorden på forsiden: desember, da navnet ble Ilyas Solutions.</figcaption>
+      </figure>
+
+      {/* ---------- chapter: initiative, Center Rahma's words spread across their green ---------- */}
+      <section className="oo-ch oo-rahma" aria-labelledby="oo-ch-rahma">
+        <figure className="oo-band">
+          <blockquote className="oo-wrap oo-spread">
+            <p>
+              <Spread lines={linesOf(RAHMA.quote, [4, 6])} />
+            </p>
+          </blockquote>
+          <figcaption className="oo-wrap oo-band-by">
+            <span>{RAHMA.name}</span>
+            <span>om {RAHMA.theme.toLowerCase()}</span>
+          </figcaption>
+        </figure>
+        <div className="oo-wrap oo-ch-row">
+          <h2 id="oo-ch-rahma">{RAHMA.title}</h2>
+          <div className="oo-ch-body">
+            <p>{RAHMA.text}</p>
+            <ul className="oo-said">
+              {ABOUT_INITIATIVE.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- chapter: safety, Iqra's sentence held on their green while the steps pass ---------- */}
+      <section className="oo-ch oo-iqra" aria-labelledby="oo-ch-iqra">
+        <div className="oo-iqra-grid">
+          <figure className="oo-iqra-q">
+            <blockquote>
+              <p>«{IQRA.quote}»</p>
+            </blockquote>
+            <figcaption>{IQRA.name}</figcaption>
+          </figure>
+          <div className="oo-iqra-a">
+            <h2 id="oo-ch-iqra">{IQRA.title}</h2>
+            <p>{IQRA.text}</p>
+            <ol className="oo-iqra-steps">
+              {ABOUT_START_STEPS.map((s) => (
+                <li key={s.title}>
+                  <b>{s.title}</b> {s.text}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- chapter: own expression, Ringebu's words over the site that proves them ---------- */}
+      <section className="oo-ch oo-ringebu" aria-labelledby="oo-ch-ringebu">
+        <div className="oo-wrap">
+          <figure className="oo-ringebu-q">
+            <blockquote>
+              <p>«{RINGEBU.quote}»</p>
+            </blockquote>
+            <figcaption>{RINGEBU.name}</figcaption>
+          </figure>
+          <div className="oo-ringebu-shot" data-ui>
+            <div className="oo-ringebu-bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>kongsvingertannhelse.no</span>
+            </div>
+            <Image
+              src="/images/kunder/kongsvinger-tannhelse/hero-desktop.webp"
+              alt="Forsiden til Kongsvinger Tannhelse, med byen tegnet slik den ser ut fra festningen"
+              width={2400}
+              height={1500}
+              sizes="(max-width: 900px) 100vw, 1100px"
+            />
+          </div>
+          <div className="oo-ch-row oo-on-dark">
+            <h2 id="oo-ch-ringebu">{RINGEBU.title}</h2>
+            <div className="oo-ch-body">
+              <p>{RINGEBU.text}</p>
+              <Link href="/referanser" className="oo-more">
+                Se alle kundecasene <Arrow />
               </Link>
-              <a href="#ordene" className="link">
-                Les hva de sier
-              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="om-tiles" aria-label="Kunder vi har laget nettsider for">
-        <div className="wrap">
-          <ClientTiles />
+      {/* ---------- chapter: overview, Brobekk's sentence beside the agreement itself ---------- */}
+      <section className="oo-ch oo-brobekk" aria-labelledby="oo-ch-brobekk">
+        <div className="oo-wrap oo-brobekk-grid">
+          <div className="oo-brobekk-a">
+            <figure className="oo-brobekk-q">
+              <figcaption>{BROBEKK.name}</figcaption>
+              <blockquote>
+                <p>«{BROBEKK.quote}»</p>
+              </blockquote>
+            </figure>
+            <h2 id="oo-ch-brobekk">{BROBEKK.title}</h2>
+            <p>{BROBEKK.text}</p>
+          </div>
+          <div className="oo-paper-field">
+            <div className="oo-paper" data-ui>
+              <p className="oo-paper-t">Avtale om ny nettside</p>
+              <dl>
+                {ABOUT_TERMS.map((t) => (
+                  <div key={t.label}>
+                    <dt>{t.label}</dt>
+                    <dd>{t.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="oo-paper-sign">Godkjent av deg, før vi bygger.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="ordene" className="sec alt" aria-labelledby="ordene-h">
-        <div className="wrap">
-          <div className="sec-h wide">
-            <h2 id="ordene-h">Det de sier, og hva det betyr for deg.</h2>
-            <p>Fire ting kundene våre trekker frem, med setninger hentet fra det de skrev til oss da vi het IDweb.</p>
+      {/* ---------- the live thing: first message to launched site ---------- */}
+      <section className="oo-who" aria-labelledby="oo-who-h">
+        <div className="oo-wrap">
+          <div className="oo-who-head">
+            <h2 id="oo-who-h">{ABOUT_WHO.heading}</h2>
+            <p>{ABOUT_WHO.lede}</p>
           </div>
-          <div className="om-chs">
-            {ABOUT_CHAPTERS.map((c, i) => (
-              <QuoteChapter key={c.client} chapter={c} index={i} flip={i % 2 === 1}>
-                <ChapterProof client={c.client} />
-              </QuoteChapter>
-            ))}
-          </div>
+          <BriefStepper />
+          <p className="oo-legal">{ABOUT_WHO.legal}</p>
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="hvem-h">
-        <div className="wrap om-who">
-          <div className="sec-h">
-            <p className="om-who-k">{ABOUT_WHO.kicker}</p>
-            <h2 id="hvem-h">{ABOUT_WHO.heading}</h2>
-            {ABOUT_WHO.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            <Link href="/referanser" className="more">
-              Se alle kundecasene <Arrow />
-            </Link>
+      {/* ---------- the sources: every quote in full ---------- */}
+      <section className="oo-sources" aria-labelledby="oo-sources-h">
+        <div className="oo-wrap">
+          <div className="oo-sources-head">
+            <h2 id="oo-sources-h">{ABOUT_SOURCES.heading}</h2>
+            <p>{ABOUT_SOURCES.note}</p>
           </div>
-          <BriefToSite />
-        </div>
-      </section>
-
-      <section className="sec alt" aria-labelledby="sitater-h">
-        <div className="wrap">
-          <div className="sec-h wide">
-            <h2 id="sitater-h">Hele sitatene.</h2>
-            <p>Slik kundene skrev dem til oss da vi het IDweb. Det eneste vi har endret, er navnet.</p>
-          </div>
-          <div className="om-full">
-            {FULL_QUOTES.map((t) => (
-              <figure key={t.id} className="om-full-q">
+          <div className="oo-sources-list">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.id} className={`oo-src oo-src-${t.id}`}>
+                <figcaption>{t.client}</figcaption>
                 <blockquote>
                   {t.quote.map((para, j) => (
                     <p key={j}>
@@ -184,27 +284,38 @@ export default function OmOssPage() {
                     </p>
                   ))}
                 </blockquote>
-                <figcaption>
-                  <span aria-hidden="true" className={`om-dot om-q-${t.id}`} />
-                  {t.client}
-                </figcaption>
               </figure>
             ))}
+          </div>
+          <div className="oo-tiles" aria-label="Kunder vi har laget nettsider for">
+            <ClientTiles />
           </div>
         </div>
       </section>
 
-      <section className="om-cta" aria-labelledby="om-cta-h">
-        <div className="wrap">
-          <h2 id="om-cta-h">{ABOUT_CTA.headline}</h2>
-          <p>{ABOUT_CTA.description}</p>
-          <div className="actions">
-            <Link href="/#kontakt" className="btn book">
-              {ABOUT_CTA.buttonText} <Arrow />
-            </Link>
-            <a href={CONTACT_INFO.phoneHref} className="link">
-              {CONTACT_INFO.phone}
-            </a>
+      {/* ---------- the close: the hero sentence turned into an invitation ---------- */}
+      <section className="oo-cta" aria-labelledby="oo-cta-h">
+        <div className="oo-wrap">
+          <h2 id="oo-cta-h" className="oo-sentence">
+            <span className="oo-sentence-a">{ABOUT_CTA.before}</span>
+            <span className="oo-strip" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcSet={`${WINTER}-1280.avif 1280w`} sizes="46vw" />
+                <img src={`${WINTER}-1280.webp`} alt="" width={1280} height={800} loading="lazy" decoding="async" />
+              </picture>
+            </span>
+            <span className="oo-sentence-b">{ABOUT_CTA.after}</span>
+          </h2>
+          <div className="oo-cta-foot">
+            <p>{ABOUT_CTA.description}</p>
+            <div className="oo-cta-act">
+              <a href={CONTACT_INFO.phoneHref} className="oo-cta-tel">
+                {CONTACT_INFO.phone}
+              </a>
+              <Link href="/#kontakt" className="btn oo-btn oo-btn-light">
+                {ABOUT_CTA.buttonText} <Arrow />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

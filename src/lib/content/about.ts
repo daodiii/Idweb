@@ -1,15 +1,33 @@
 import { quoteSentence, type Testimonial } from "@/lib/home/testimonials";
 
 /**
- * Om oss, «Med kundenes ord»: the clients describe Ilyas Solutions, and the page explains what each of their words means
- * for a new customer. Every quoted sentence goes through quoteSentence, so it is always the client's own wording.
+ * Om oss as a long read in chapters: who builds (the hero sentence), the three names the agency has had, then four
+ * chapters that each open on one client's own sentence and say what it means for a new customer. Every quoted sentence
+ * goes through quoteSentence, so it is always the client's own wording. No years, numbers or people beyond what is
+ * written here: the only date the repo holds is the rename in December 2026.
  */
 
 export const ABOUT_HERO = {
-  kicker: "Iqra Senter om å jobbe med oss",
-  headline: quoteSentence("iqra", "Ilyas Solutions tok det derfra."),
+  /** Set around the painted strip: «Du snakker med» [the winter fjord] «den som bygger.» */
+  before: "Du snakker med",
+  after: "den som bygger.",
   lede:
-    "Vi er Ilyas Solutions, et webbyrå i Oslo. Vi kunne skrevet mye om oss selv, men kundene våre vet best hvordan vi er å jobbe med. Så vi lar dem fortelle.",
+    "Ilyas Solutions er et webbyrå i Oslo. Den du snakker med første gang, er den som lager forslaget og bygger nettsiden. Kundene forteller resten.",
+} as const;
+
+/** The agency's names in order. Only the last has a date in the repo. */
+export const ABOUT_NAMES = [
+  { name: "IDweb", note: "Navnet da kundene på denne siden skrev til oss." },
+  { name: "Nidus", note: "Et kort mellomspill." },
+  { name: "Ilyas Solutions", note: "Fra desember 2026." },
+] as const;
+
+export const ABOUT_STORY = {
+  heading: "Tre navn, den samme som bygger.",
+  paragraphs: [
+    "Vi startet Ilyas Solutions, som het IDweb og senere Nidus fram til desember 2026, fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
+    "I dag lager vi nettsider, timebestilling, nettbutikker, kundeportaler og AI-chatboter for norske bedrifter. Navnet er nytt. Måten vi jobber på er den samme: du snakker med den som bygger.",
+  ],
 } as const;
 
 export type AboutChapter = {
@@ -34,7 +52,7 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
     client: "iqra",
     name: "Iqra Senter",
     theme: "Trygghet",
-    quote: quoteSentence("iqra", "Vi visste ikke helt hva vi trengte – bare at nettsiden vår trengte en forbedring."),
+    quote: quoteSentence("iqra", "Ilyas Solutions tok det derfra."),
     title: "Du trenger ikke ha alle svarene.",
     text: "De fleste vet bare at nettsiden ikke fungerer. Det holder. Vi stiller spørsmålene, kommer med ideer og drar prosessen fremover.",
   },
@@ -59,6 +77,9 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
   },
 ];
 
+/** The Center Rahma chapter's proof: what taking the initiative means in practice. */
+export const ABOUT_INITIATIVE = ["Du snakker direkte med den som bygger", "Forslag til forbedringer underveis"] as const;
+
 /** Steps in the Iqra chapter: how a project gets going when the client does not yet know what they need. */
 export const ABOUT_START_STEPS = [
   { title: "Du forteller", text: "om bedriften" },
@@ -74,17 +95,20 @@ export const ABOUT_TERMS = [
 ] as const;
 
 export const ABOUT_WHO = {
-  kicker: "Kundene skriver «de». Her er hvem «de» er.",
-  heading: "Et webbyrå i Oslo, startet for å gjøre det enklere.",
-  paragraphs: [
-    "Vi startet Ilyas Solutions, som het IDweb og senere Nidus fram til desember 2026, fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
-    "I dag lager vi nettsider, timebestilling, nettbutikker, kundeportaler og AI-chatboter for norske bedrifter. Og du snakker med den som bygger.",
-    "Ilyas Solutions er et enkeltpersonforetak drevet av Daod Ilyas, org.nr 837 228 972.",
-  ],
+  heading: "Fra første melding til lansert side.",
+  lede: "Kundene skriver «de». Slik ser det ut i praksis: én melding inn, ett svar tilbake, og en nettside som blir til mens du følger med. Trykk deg gjennom.",
+  legal: "Ilyas Solutions er et enkeltpersonforetak drevet av Daod Ilyas, org.nr 837 228 972.",
+} as const;
+
+export const ABOUT_SOURCES = {
+  heading: "Hele sitatene.",
+  note: "Slik kundene skrev dem til oss da vi het IDweb. Det eneste vi har endret, er navnet.",
 } as const;
 
 export const ABOUT_CTA = {
-  headline: "Bli den neste som anbefaler oss.",
+  /** Set around the same painted strip as the hero: «Snakk med» [the winter fjord] «den som bygger.» */
+  before: "Snakk med",
+  after: "den som bygger.",
   description: "Book en gratis prat. Du trenger ikke vite hva du trenger, det finner vi ut sammen.",
   buttonText: "Book en gratis prat",
 } as const;

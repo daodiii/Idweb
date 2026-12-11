@@ -727,6 +727,30 @@ LIGHTS = {
         ink=["#120F30", "#1C1640", "#5A2E5C", "#C05A4A"], ink_op=.8, stone=["#2A2450", "#8A5A7A"], flowers=30, flower=["#FFB070", "#FF8A8A", "#FFE0A0"],
         lit=dict(far="R", ml="R", mr="L", h1="L", h2="R", h3="L", h4="R", wr="L", wl="R", kl="R", kr="L"),
         key=dict(h1=(.36, .4), h2=(.36, .4), h3=(.32, .38), h4=(.32, .38), wr=(.3, .4), wl=(.3, .4))),
+    # Om oss only (not in the hero's default set): the same fjord on a December afternoon in the blue hour, with snow on
+    # the slopes, the roofs and the spruce tops, the falls frozen pale and the windows already lit. Paint it with
+    # --lights vinter into its own folder (public/images/sider/om-oss), never over the hero's files.
+    "vinter": dict(
+        label="En norsk fjord en desemberettermiddag, i blåtimen",
+        sky=[(0, "#1B2B5E"), (.34, "#34508E"), (.6, "#6F86BC"), (.8, "#B9A6C8"), (.93, "#EDBFAE"), (1, "#F8D6BC")],
+        cloud=dict(light=(.4, -.62, .6), top=.3, rim=.08, cols=["#2E3D72", "#4A5C94", "#7F8FC0", "#C8AEC8", "#F2D0C2"], ths=[.3, .46, .62, .8]),
+        mist=["#8C9CCB", "#B4BCDC", "#E0D4E2"],
+        haze="#A6B2D8", hazeop=.45,
+        rock=["#36427A", "#56659E", "#94A0CC", "#D6DBF0", "#F4F3FA"],
+        snow=["#8A98CC", "#B6C2E6", "#EEF0FA", "#FFFFFF"],
+        forest=["#121E3C", "#1D2B50", "#33456E", "#7383AA", "#C8D2EA"],
+        leaf=["#26314F", "#47557C", "#97A3C6", "#DCE2F2"],
+        cliff=["#283252", "#4C5880", "#97A0C2", "#D8DDEE"],
+        cloudshadow=1,
+        meadow="#C9D1EA", meadow_lit="#F2F2FA",
+        falls=["#9EB0DA", "#D2DCF2", "#F4F6FD"],
+        water=[(0, "#E2C8C4"), (.1, "#8E9CC8"), (.45, "#3A4C80"), (1, "#101B3C")], refl=.78, refl_tint="#E6E2F0",
+        lane="#B4BFE0", lane_op=.42, shine="#F8E2D8", glint_op=.32,
+        houses=["#E8E2EA", "#9E3A3A", "#D69E4C"], hall="#EEEAF2", barn="#9E3A3A", roof="#DDE3F2", roof_lit="#FFFFFF", window="#FFC877", glow=True,
+        built_lit="R", built_shade=.78, ferry="#F2F0F6", ferry_dark="#1E2A4E", lamps=True,
+        ink=["#111A34", "#1B2746", "#55648C", "#C6CFE8"], ink_op=.9, stone=["#283456", "#8A96BA"],
+        lit=dict(far="R", ml="R", mr="R", h1="R", h2="R", h3="R", h4="R", wr="R", wl="R", kl="R", kr="R"),
+        key=dict(h1=(.42, .44), h2=(.36, .34), h3=(.44, .48), h4=(.36, .34), wr=(.44, .5), wl=(.34, .32))),
 }
 if ARGS.phone:  # the two small clouds that would sit behind the phone's headline go; the moon moves above it
     CLOUDS_BACK = [c for c in CLOUDS_BACK if c[4] not in (3, 4)]
