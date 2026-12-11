@@ -181,7 +181,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </ul>
               )}
               {quote && quote.after === i && (
-                // the sentence is already in the text above; the quote repeats it for the eye only
+                // the sentence is from the section before this one; the quote repeats it for the eye only
                 <blockquote className="ar-quote" aria-hidden="true">
                   <p>{quote.text}</p>
                 </blockquote>

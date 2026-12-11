@@ -80,7 +80,7 @@ const LEANS_BACK = /^(\S+\s)?(dem|det|dette|disse|den|de|derfor|men|og|slik|her|
 /**
  * The pull quote: a sentence from the article itself, never written for it. The rule: in the middle third of the
  * sections, the first sentence of 70–150 characters that is not a question and does not lean on the sentence
- * before. Returns the sentence and the index of the section it follows, or null when no sentence qualifies (short posts get none).
+ * before. Returns the sentence and the index of the section it is shown after (one past its own section, so it never sits right under its source), or null when no sentence qualifies (short posts get none).
  */
 export function pullQuote(sections: readonly BlogSection[]): { text: string; after: number } | null {
   if (sections.length < 5) return null;
@@ -91,7 +91,7 @@ export function pullQuote(sections: readonly BlogSection[]): { text: string; aft
       const sentences = p.match(/[^.!?]+[.!]/g) ?? [];
       for (const raw of sentences) {
         const s = raw.trim();
-        if (s.length >= 70 && s.length <= 150 && !/[`[\]:]/.test(s) && /^[A-ZÆØÅ]/.test(s) && !LEANS_BACK.test(s)) return { text: s, after: i };
+        if (s.length >= 70 && s.length <= 150 && !/[`[\]:]/.test(s) && /^[A-ZÆØÅ]/.test(s) && !LEANS_BACK.test(s)) return { text: s, after: Math.min(i + 1, sections.length - 1) };
       }
     }
   }
