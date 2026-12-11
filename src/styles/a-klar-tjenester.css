@@ -1,7 +1,7 @@
 /*
  * The services section (components/home/services-section.tsx, lib/home/services-stage.ts): a bento grid of the eight
- * services, tiles of mixed sizes on light fields of their own (lib/home/services/bento.ts sets each tint). Six tiles carry
- * the service's animated example; the website and the chatbot are set in type, the website as the one dark field.
+ * services, tiles of mixed sizes on fields of their own (lib/home/services/bento.ts sets each tint), each carrying the
+ * service's animated example. «Timebestilling» is the wide yellow tile: its phone beside its name.
  * Tile chrome uses the bt- prefix with no descendant rules on bare tags, so nothing reaches into the examples; the scenes
  * are styled under .cv and .sc-* further down, the live demos under .dx .dmo. Everything is scoped under .ka.
  */
@@ -10,9 +10,12 @@
 .ka .bt-grid{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 /* the tiles float a little off the white page: a tight contact shadow and a soft navy drop, lifting on hover */
 .ka .bt-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:20px;min-width:0;padding:clamp(16px,2vw,28px);border-radius:24px;background-color:var(--bt-tint);color:#132646;box-shadow:0 1px 2px rgba(19,38,70,.10),0 22px 44px -22px rgba(19,38,70,.38);transition:transform .45s var(--out),box-shadow .45s var(--out)}
-/* three rows: wide example, phone, type / type, wide example, phone / two wide examples */
-.ka .bt-portal,.ka .bt-ads,.ka .bt-seo,.ka .bt-ops{grid-column:span 6}
-.ka .bt-booking,.ka .bt-shop,.ka .bt-web,.ka .bt-chat{grid-column:span 3}
+/* three rows: two wide tiles / chat, wide example, phone / two wide examples */
+.ka .bt-portal,.ka .bt-booking,.ka .bt-ads,.ka .bt-seo,.ka .bt-ops{grid-column:span 6}
+.ka .bt-shop,.ka .bt-chat{grid-column:span 3}
+/* «Timebestilling», wide: the phone on the right, the name and line at the foot on the left */
+.ka .bt-booking{flex-direction:row-reverse;align-items:stretch;gap:24px}
+.ka .bt-booking .bt-txt{flex:0 1 42%}
 
 /* the example fills the tile's width and sits in the middle of whatever height the row gives it; not clipped here, so
    the examples' soft shadows fall onto the field and the tile clips at its rounded edge */
@@ -37,8 +40,8 @@
 .ka .bt-tile:has(.bt-a:focus-visible){outline:2px solid var(--cobalt);outline-offset:3px}
 .ka .bt-line{margin:0;max-width:40ch;font-size:16.5px;line-height:1.5;text-wrap:pretty}
 
-/* the two tiles set in type: the name larger, at the foot of the field */
-.ka .bt-web .bt-name,.ka .bt-chat .bt-name{font-size:clamp(26px,2.4vw,34px)}
+/* the chatbot's name a step larger, over its small window */
+.ka .bt-chat .bt-name{font-size:clamp(26px,2.4vw,34px)}
 .ka .bt-tile .bt-name{color:inherit}
 .ka .bt-dark{color:#fff}
 
@@ -84,8 +87,9 @@
   /* two columns: like beside like, so no row is stretched by a tall phone; only at this width the tiles' visual order
      (scenes, phones, type, scenes) differs from the reading order */
   .ka .bt-ads{order:1}
-  .ka .bt-booking,.ka .bt-shop{order:2}
-  .ka .bt-web,.ka .bt-chat{order:3}
+  /* «Timebestilling» takes the whole row, its phone beside its name; the chat and the shop's phone share the next */
+  .ka .bt-booking{order:2;grid-column:1 / -1}
+  .ka .bt-shop,.ka .bt-chat{order:3}
   .ka .bt-seo,.ka .bt-ops{order:4}
   .ka .bt-booking .bt-frame,.ka .bt-shop .bt-frame{max-width:260px}
 }
@@ -93,6 +97,7 @@
   .ka .bt-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}
   .ka .bt-tile{border-radius:16px}
   .ka .bt-tile{order:0}
+  .ka .bt-booking{flex-direction:column;grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){.ka .bt-tile,.ka .bt-end>svg{transition:none}.ka .bt-tile:active{transform:none}}
 
