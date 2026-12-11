@@ -14,7 +14,7 @@ const sett = (lys: string, ext: string) => BREDDER.map((w) => `${BASE}${lys}-${w
 const SIZES = "max(100vw, 128vh)";
 
 /** How long each light stands before the next dissolves in (ms); the dissolve itself is in a-klar-hero-tegnet.css. */
-export const HOLD = 5200;
+export const HOLD = 4000;
 
 /**
  * The hero's picture: the same fjord by day, under the northern lights and at dawn. Every HOLD ms the next light
