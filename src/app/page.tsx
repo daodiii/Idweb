@@ -18,6 +18,7 @@ import "@/styles/a-klar-calm.css";
 import "@/styles/a-klar-hero.css";
 import "@/styles/a-klar-hero-kompakt.css";
 import "@/styles/a-klar-hero-tegnet.css";
+import "@/styles/a-klar-crisp.css";
 
 export const metadata: Metadata = pageMetadata({ title: SEO.home.title, description: SEO.home.description, path: "/" });
 

@@ -45,19 +45,22 @@ export function WorkSection() {
                 <Phone src="/images/arbeid/iqra-mobil-2-v2.webp" alt="Iqra Senter på mobil: «Hvilken dør er din?», med valgene for skoleplass, medlemskap og spørsmål" className="wk-trio-2" />
                 <Phone src="/images/arbeid/iqra-mobil-3-v2.webp" alt="Iqra Senter på mobil: «Vi feirer sammen», med sommerskolen 2026" className="wk-trio-3" />
               </div>
-              <figcaption>Iqra Senter · Lærings- og aktivitetssenter i Oslo</figcaption>
+              <figcaption>
+                <b className="wk-name">Iqra Senter</b> <span className="wk-what">Lærings- og aktivitetssenter i Oslo</span>
+              </figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <div className="wk-card wk-kong">
-                <Image className="wk-bg" loading="eager" fetchPriority="low" src="/images/arbeid/kongsvinger-festning.webp" alt="Kongsvinger festning og byen under, tegnet for nettsiden til Kongsvinger Tannhelse" fill sizes="(max-width: 900px) 92vw, 50vw" />
                 <div className="wk-desk">
-                  <Image src="/images/arbeid/kongsvinger-bok-hd.webp" alt="Behandlingsboken til Kongsvinger Tannhelse på PC, med Tannsjekk åpnet" fill quality={90} loading="eager" fetchPriority="low" sizes="(max-width: 900px) 70vw, 38vw" />
+                  <Image src="/images/arbeid/kongsvinger-hero-hd.webp" alt="Forsiden til Kongsvinger Tannhelse på PC: «Kongsvinger Tannhelse», med behandlingsrommet og det tegnede landskapet langs Glomma" fill quality={90} loading="eager" fetchPriority="low" sizes="(max-width: 900px) 70vw, 38vw" />
                 </div>
-                <Phone src="/images/arbeid/kongsvinger-mobil-v2.webp" alt="Forsiden til Kongsvinger Tannhelse på mobil" className="wk-kong-p" />
+                <Phone src="/images/arbeid/kongsvinger-mobil-tegning.webp" alt="Kongsvinger Tannhelse på mobil: «Alltid pasienten i fokus», over tegningen av Kongsvinger festning og byen" className="wk-kong-p" />
               </div>
-              <figcaption>Kongsvinger Tannhelse · Tannlege i Kongsvinger</figcaption>
+              <figcaption>
+                <b className="wk-name">Kongsvinger Tannhelse</b> <span className="wk-what">Tannlege i Kongsvinger</span>
+              </figcaption>
             </figure>
           </li>
           <li>
@@ -69,7 +72,9 @@ export function WorkSection() {
                 </div>
                 <Phone src="/images/arbeid/mk-auto-mobil-hd-v2.webp" alt="Samme forside på mobil" className="wk-mk-p" />
               </div>
-              <figcaption>MK Auto · Bruktbilforhandler i Oslo</figcaption>
+              <figcaption>
+                <b className="wk-name">MK Auto</b> <span className="wk-what">Bruktbilforhandler i Oslo</span>
+              </figcaption>
             </figure>
           </li>
           <li>
@@ -80,7 +85,9 @@ export function WorkSection() {
                 </div>
                 <Phone src="/images/arbeid/ringebu-mobil-v2.webp" alt="Forsiden til Ringebu Tannlegesenter på mobil: «Har du noen av disse plagene?» med symptomene som mapper" className="wk-ringebu-p" />
               </div>
-              <figcaption>Ringebu Tannlegesenter · Tannlegesenter i Ringebu</figcaption>
+              <figcaption>
+                <b className="wk-name">Ringebu Tannlegesenter</b> <span className="wk-what">Tannlegesenter i Ringebu</span>
+              </figcaption>
             </figure>
           </li>
         </ul>
