@@ -3,10 +3,10 @@
    One axis: .kc-g splits the wrap 4:6, and every heading and text block starts in one of those two columns.
    Five type sizes: display (h1, h2 in the close), heading (h2), lead 20px, body 17px, small 14px. */
 
-.ka.pg-kc{--sticky-h:76px;--d:clamp(46px,6.2vw,92px);--h2:clamp(30px,3.2vw,46px);--lead:20px;--body:17px;--small:14px}
+.ka.pg-kc{--sticky-h:76px;--d:clamp(36px,4.2vw,60px);--h2:clamp(30px,3.2vw,46px);--lead:20px;--body:17px;--small:14px}
 .ka.pg-kc .kc-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);column-gap:clamp(32px,4vw,64px)}
 .ka.pg-kc .kc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ka.pg-kc h2{font:700 var(--h2)/1.04 var(--font);letter-spacing:-.03em;text-wrap:balance}
+.ka.pg-kc h2{font:500 var(--h2)/1.08 var(--font);letter-spacing:-.03em;text-wrap:balance}
 
 /* ── the client's colour: hero and walkthrough ───────────────────────────── */
 .ka.pg-kc .kc-field{background:var(--cc);color:#fff}
@@ -151,7 +151,7 @@
 .ka.pg-kc .kc-next-what{margin-top:-12px;font-size:var(--lead);color:rgba(255,255,255,.8)}
 .ka.pg-kc .kc-next-main{display:flex;flex-direction:column;gap:clamp(28px,3vw,40px)}
 .ka.pg-kc .kc-next-img{margin-top:12px}
-.ka.pg-kc .kc-next-name{display:inline-flex;align-items:center;gap:20px;font:700 var(--d)/.98 var(--font);letter-spacing:-.04em}
+.ka.pg-kc .kc-next-name{display:inline-flex;align-items:center;gap:20px;font:500 var(--d)/1.04 var(--font);letter-spacing:-.03em}
 .ka.pg-kc .kc-next-name svg{flex:none;transition:transform 300ms var(--out)}
 .ka.pg-kc .kc-next-img{display:block;margin-right:min(0px,calc((1200px - 100vw)/2));aspect-ratio:16/8;overflow:hidden;border-radius:14px 0 0 0;transition:transform 500ms var(--out)}
 .ka.pg-kc .kc-next-img img{display:block;width:100%;height:auto}
@@ -162,7 +162,7 @@
 .ka.pg-kc .kc-next:focus-visible{outline:3px solid var(--cobalt);outline-offset:-6px}
 @media (max-width:860px){
   .ka.pg-kc .kc-next .kc-g{row-gap:20px}
-  .ka.pg-kc .kc-next-name{font-size:clamp(40px,11vw,64px)}
+  .ka.pg-kc .kc-next-name{font-size:clamp(34px,9vw,48px)}
   .ka.pg-kc .kc-next-name svg{width:26px;height:26px}
   .ka.pg-kc .kc-next-img{margin-right:-16px;aspect-ratio:16/10}
 }
@@ -170,7 +170,7 @@
 /* ── the close ───────────────────────────────────────────────────────────── */
 .ka.pg-kc .kc-end{padding-block:clamp(112px,11vw,176px)}
 .ka.pg-kc .kc-end-main{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.ka.pg-kc .kc-end-main h2{font-size:var(--d);line-height:.98;letter-spacing:-.04em}
+.ka.pg-kc .kc-end-main h2{font-size:var(--d);line-height:1.04;letter-spacing:-.03em}
 .ka.pg-kc .kc-end-main p{font-size:var(--lead);line-height:1.5;max-width:40ch}
 .ka.pg-kc .kc-end-main .btn{margin-top:12px}
 
