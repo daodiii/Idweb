@@ -5,7 +5,7 @@
 .ka .om-hero{padding-block:48px 72px}
 .ka .om-kicker{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
 .ka .om-swatch{width:30px;height:30px;border-radius:9px;background:#FBF1B4;border:1px solid #E6D98A}
-.ka .om-hero h1{margin-top:20px;max-width:13ch;font-family:var(--font);font-size:clamp(44px,7.2vw,104px);font-weight:700;letter-spacing:-.045em;line-height:.98}
+.ka .om-hero h1{margin-top:20px;max-width:13ch;font-family:var(--font-display);font-size:clamp(44px,7.2vw,104px);font-weight:700;letter-spacing:-.03em;line-height:.98}
 .ka .om-hero h1 span{color:var(--cobalt)}
 .ka .om-hero-side{display:grid;grid-template-columns:minmax(0,54ch) auto;justify-content:space-between;align-items:center;gap:22px 48px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .ka .om-hero .lede{font-size:clamp(17px,1.6vw,18.5px);color:var(--muted);text-wrap:pretty}

@@ -16,7 +16,7 @@
 @media (hover:hover) and (pointer:fine){.ka .crumbs a:hover{color:var(--cobalt)}}
 .ka .crumbs a:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
 .ka .phead-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:end}
-.ka .phead h1{max-width:15ch;font-size:clamp(40px,5.4vw,70px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.ka .phead h1{max-width:15ch;font-size:clamp(40px,5.4vw,70px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
 .ka .phead .lede{max-width:46ch;font-size:clamp(17px,1.5vw,18.5px);color:var(--muted);text-wrap:pretty}
 .ka .phead .actions{justify-content:flex-start;margin-top:28px}
 .ka .phead.solo .phead-g{grid-template-columns:minmax(0,1fr)}
@@ -199,7 +199,7 @@
 .ka .lost{min-height:62vh;display:grid;align-content:center;padding-block:96px}
 .ka .lost > .wrap{width:100%}
 .ka .lost .code{font-size:15px;font-weight:600;color:var(--cobalt)}
-.ka .lost h1{margin-top:18px;max-width:16ch;font-size:clamp(40px,5.4vw,70px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.ka .lost h1{margin-top:18px;max-width:16ch;font-size:clamp(40px,5.4vw,70px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
 .ka .lost p.lede{margin-top:22px;max-width:52ch;font-size:18px;color:var(--muted)}
 .ka .lost .actions{justify-content:flex-start;margin-top:32px}
 .ka button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}

@@ -1,9 +1,16 @@
-import { Bricolage_Grotesque, Figtree, Inter, Schibsted_Grotesk, Young_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, Hanken_Grotesk, Inter, Plus_Jakarta_Sans, Young_Serif } from "next/font/google";
 
-// The site's one face (a-klar.css --font): Schibsted Grotesk, the Nidus brand face (selgenettside/nidus-brand-v2).
+// Body face (a-klar.css --font): Hanken Grotesk, a free stand-in for Graphik.
 // One variable file covers every weight; latin includes æ, ø and å.
-export const brandFont = Schibsted_Grotesk({
+export const brandFont = Hanken_Grotesk({
   variable: "--font-brand",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Heading face (h1-h3 in a-klar.css): Plus Jakarta Sans, a free stand-in for Avantt.
+export const headFont = Plus_Jakarta_Sans({
+  variable: "--font-head",
   subsets: ["latin"],
   display: "swap",
 });

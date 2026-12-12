@@ -3,8 +3,8 @@
    The first photograph settles from a slight zoom once; the words rise in after it. Reduced motion holds both still. */
 .ka.calm .hero.hf{position:relative;padding:0;overflow:clip}
 .ka.calm .hf .hf-head{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;position:relative;z-index:1}
-.ka.calm .hf h1{margin:0;max-width:none;font-family:var(--font);font-weight:500;font-size:clamp(38px,10.4vw,56px);line-height:1.03;
-  letter-spacing:-.035em;text-wrap:balance;color:var(--forest)}
+.ka.calm .hf h1{margin:0;max-width:none;font-family:var(--font-display);font-weight:500;font-size:clamp(38px,10.4vw,56px);line-height:1.03;
+  letter-spacing:-.02em;text-wrap:balance;color:var(--forest)}
 .ka.calm .hf-side{display:grid;gap:24px;align-content:end}
 .ka.calm .hf-lede{margin:0;max-width:44ch;font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:var(--ink);text-wrap:balance}
 .ka.calm .hf :is(h1,.hf-lede,.actions){animation:hf-rise .9s var(--out) both}

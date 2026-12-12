@@ -48,8 +48,9 @@
   --code-fg:#D8DBE2;
   --spark:var(--lime);
   --mark:#B9733C;       /* kobber from the logo: only the hand-drawn stroke under one word per heading */
-  --font:var(--font-brand),"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:var(--font-brand),"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-ui:var(--font);
+  --font-display:var(--font-head),var(--font);
   --font-mono:var(--font-code),"Geist Mono",ui-monospace,"SF Mono",Consolas,monospace;
   --out:cubic-bezier(.23,1,.32,1);
   --io:cubic-bezier(.77,0,.175,1);
@@ -739,3 +740,5 @@
   .ka .dx .tabs-on{transition:none}
   .ka .dx .live i,.ka .dx .shim,.ka .dx .caret{animation:none}
 }
+
+.ka :is(h1,h2,h3){font-family:var(--font-display);word-spacing:.1em}
