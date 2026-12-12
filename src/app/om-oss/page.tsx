@@ -7,7 +7,6 @@ import { CONTACT_INFO } from "@/lib/constants";
 import { TESTIMONIALS } from "@/lib/home/testimonials";
 import {
   ABOUT_HERO,
-  ABOUT_NAMES,
   ABOUT_STORY,
   ABOUT_CHAPTERS,
   ABOUT_INITIATIVE,
@@ -106,18 +105,10 @@ export default function OmOssPage() {
         </div>
       </section>
 
-      {/* ---------- the three names ---------- */}
+      {/* ---------- why we started ---------- */}
       <section className="oo-names" aria-labelledby="oo-names-h">
         <div className="oo-wrap oo-names-grid">
           <h2 id="oo-names-h">{ABOUT_STORY.heading}</h2>
-          <ol className="oo-names-list">
-            {ABOUT_NAMES.map((n, i) => (
-              <li key={n.name} className={i === ABOUT_NAMES.length - 1 ? "now" : undefined}>
-                <span className="oo-name">{n.name}</span>
-                <span className="oo-name-note">{n.note}</span>
-              </li>
-            ))}
-          </ol>
           <div className="oo-names-text">
             {ABOUT_STORY.paragraphs.map((p) => (
               <p key={p}>{p}</p>

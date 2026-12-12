@@ -61,7 +61,7 @@
 .ka.pg-om-oss .oo-name{font-size:clamp(40px,5.6vw,88px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#8A95A8;text-decoration:line-through;text-decoration-thickness:.07em;text-decoration-color:rgba(19,38,70,.55)}
 .ka.pg-om-oss .oo-names-list li.now .oo-name{color:var(--oo-ink);text-decoration:none}
 .ka.pg-om-oss .oo-name-note{font-size:var(--oo-small);color:var(--oo-soft)}
-.ka.pg-om-oss .oo-names-text{padding-top:10px}
+.ka.pg-om-oss .oo-names-text{padding-top:10px;grid-column:1 / -1;max-width:62ch}
 .ka.pg-om-oss .oo-names-text p{margin:0 0 20px;font-size:20px;color:var(--oo-ink)}
 
 /* ---------- the painting, full width ---------- */

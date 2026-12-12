@@ -15,18 +15,11 @@ export const ABOUT_HERO = {
     "Ilyas Solutions er et webbyrå i Oslo. Den du snakker med første gang, er den som lager forslaget og bygger nettsiden. Kundene forteller resten.",
 } as const;
 
-/** The agency's names in order. Only the last has a date in the repo. */
-export const ABOUT_NAMES = [
-  { name: "IDweb", note: "Navnet da kundene på denne siden skrev til oss." },
-  { name: "Nidus", note: "Et kort mellomspill." },
-  { name: "Ilyas Solutions", note: "Fra desember 2026." },
-] as const;
-
 export const ABOUT_STORY = {
-  heading: "Tre navn, den samme som bygger.",
+  heading: "Hvorfor vi startet.",
   paragraphs: [
-    "Vi startet Ilyas Solutions, som het IDweb og senere Nidus fram til desember 2026, fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
-    "I dag lager vi nettsider, timebestilling, nettbutikker, kundeportaler og AI-chatboter for norske bedrifter. Navnet er nytt. Måten vi jobber på er den samme: du snakker med den som bygger.",
+    "Vi startet Ilyas Solutions fordi for mange bedrifter betalte for nettsider som aldri ga noe tilbake: pene sider ingen fant, og dyre løsninger ingen forsto.",
+    "I dag lager vi nettsider, timebestilling, nettbutikker, kundeportaler og AI-chatboter for norske bedrifter. Måten vi jobber på er enkel: du snakker med den som bygger.",
   ],
 } as const;
 
@@ -102,7 +95,7 @@ export const ABOUT_WHO = {
 
 export const ABOUT_SOURCES = {
   heading: "Hele sitatene.",
-  note: "Slik kundene skrev dem til oss da vi het IDweb. Det eneste vi har endret, er navnet.",
+  note: "Slik kundene skrev dem til oss.",
 } as const;
 
 export const ABOUT_CTA = {
