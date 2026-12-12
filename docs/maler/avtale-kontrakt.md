@@ -4,7 +4,7 @@
 IDweb v/ Daod Ilyas
 Org.nr: 837 228 972
 E-post: hei@idweb.no
-Telefon: +47 411 25 456
+Telefon: +47 411 25 458
 (heretter kalt «Leverandøren»)
 
 **og:**

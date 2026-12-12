@@ -137,5 +137,5 @@ Med vennlig hilsen,
 IDweb
 Org.nr: 837 228 972
 E-post: hei@idweb.no
-Telefon: +47 411 25 456
+Telefon: +47 411 25 458
 Nettside: idweb.no
