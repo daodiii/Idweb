@@ -24,7 +24,7 @@ export function CtaCard({ title, text, button = "Book en gratis prat", href = "/
             </Link>
             <div className="reach">
               <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
-              <a href="tel:+4798406164">+47 984 06 164</a>
+              <a href="tel:+4741125456">+47 411 25 456</a>
             </div>
           </div>
         </div>

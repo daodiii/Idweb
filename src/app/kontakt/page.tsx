@@ -16,7 +16,7 @@ const CRUMBS = [
   { name: "Kontakt", href: "/kontakt" },
 ];
 
-const PHONE = { value: "+47 984 06 164", href: "tel:+4798406164" };
+const PHONE = { value: "+47 411 25 456", href: "tel:+4741125456" };
 const EMAIL = { value: "hei@ilyassolutions.no", href: "mailto:hei@ilyassolutions.no" };
 
 const PROCESS_STEPS = [
