@@ -18,7 +18,7 @@ const SECTIONS: { num: string; id?: string; heading: string; body: React.ReactNo
     body: (
       <p>
         Vilkårene gjelder tjenester fra Ilyas Solutions v/ Daod Ilyas, org.nr. 837 228 972. Du når oss på{" "}
-        <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a> og <a href="tel:+4798406164">+47 984 06 164</a>.
+        <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a> og <a href="tel:+4741125458">+47 411 25 458</a>.
         Gjeldende versjon står alltid på denne siden.
       </p>
     ),
