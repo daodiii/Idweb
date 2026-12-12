@@ -84,7 +84,6 @@ const BUSINESS_SCHEMA = {
       name: "Oslo",
     },
   ],
-  priceRange: "$$",
   currenciesAccepted: "NOK",
   paymentAccepted: "Faktura, Bankoverføring",
   openingHoursSpecification: {

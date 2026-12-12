@@ -19,7 +19,7 @@ export function Hero() {
       <div className="hk-dim" aria-hidden="true" />
       <div className="wrap hk-d-in">
         <h1 id="hero-h">
-          Webbyrået som tar bedriften deres inn i en ny <Marker>digital</Marker> tid.
+          Webbyrået som bygger <Marker>skreddersydde</Marker> nettsider for bedriften deres.
         </h1>
         <p className="hf-lede">{LEDE}</p>
         <div className="actions">
