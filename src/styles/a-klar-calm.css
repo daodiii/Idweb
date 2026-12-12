@@ -26,7 +26,7 @@
 
 /* ---------- type: one face, medium-weight headings, airy body ---------- */
 .ka.calm .hero-head,.ka.calm .tm-q blockquote{font-family:var(--font)}
-.ka.calm .hero-head h1{font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.ka.calm .hero-head h1{font-weight:500;letter-spacing:-.02em;line-height:1.1}
 .ka.calm .sec-h h2,.ka.calm .tm-head h2,.ka.calm .qt-side h2,.ka.calm .dx h2{font-weight:500;letter-spacing:-.03em;line-height:1.15}
 .ka.calm .qt-q{font-weight:500;letter-spacing:-.03em}
 .ka.calm .sec-h p,.ka.calm .tm-head p,.ka.calm .qt-lede{font-size:17px;line-height:1.7}
