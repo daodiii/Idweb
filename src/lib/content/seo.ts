@@ -18,7 +18,7 @@ export const SEO = {
       "Nettside, timebestilling, nettbutikk, AI-chatbot, SEO og AI-synlighet, annonsering, drift og kundeportal. Alt bedriften trenger på nett, fra én leverandør.",
   },
   about: {
-    title: "Om oss — kundene forteller",
+    title: "Om Ilyas Solutions: webbyrået i Oslo",
     description:
       "Hvordan er det å jobbe med Ilyas Solutions? Kundene våre forteller med egne ord. Et webbyrå i Oslo for nettsider, timebestilling, nettbutikk og kundeportaler.",
   },
