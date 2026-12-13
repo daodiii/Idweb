@@ -5,7 +5,8 @@ import { RevealOnView } from "@/components/tjenester/reveal-on-view";
 import { StepArt } from "@/components/tjenester/step-art";
 import { STEPS } from "@/components/tjenester/nettside-content";
 
-const PASTELS = ["#F4E1DF", "#DFECE3", "#DCE9F1", "#DCECE9"] as const;
+// one strong field per step, no two neighbours alike
+const PASTELS = ["#FFC933", "#3DBE78", "#86C8F7", "#FFC933"] as const;
 
 const HEAD = (
   <SecHead

@@ -1,0 +1,82 @@
+/*
+ * /webbyra-oslo: polish only. The copy, H1, sections and links stay; this layer, scoped under .pg-oslo, brings the page
+ * into the homepage's family: the painted Oslo (Bjørvika under the northern lights) under the head, headings at weight
+ * 500, filled rows and chips instead of hairlines and outlines, the process on light-blue tiles, no monospace tags.
+ */
+.pg-oslo{--os-lift:0 1px 2px rgba(19,38,70,.10),0 24px 48px -24px rgba(19,38,70,.38)}
+
+/* head: the city's name, large */
+.pg-oslo .phead{border-bottom:0;padding-bottom:clamp(48px,5vw,72px)}
+.pg-oslo .phead h1{max-width:none;font-size:clamp(52px,7.6vw,116px);font-weight:500;letter-spacing:-.05em;line-height:.98}
+.pg-oslo .phead-g{align-items:end}
+.pg-oslo .phead .lede{color:var(--ink)}
+.pg-oslo :is(.sec-h h2,.sec h2){font-weight:500;letter-spacing:-.035em}
+@media (min-width:901px){.pg-oslo .g-2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.pg-oslo .g-2 > .sec-h h2{font-size:clamp(30px,2.8vw,40px);max-width:none}
+
+/* the painting: full width, layers moving with transforms only */
+.pg-oslo .os-art{position:relative;margin:0}
+.pg-oslo .os-layers{position:relative;height:clamp(380px,36vw,600px);overflow:hidden;background:#050A1E}
+.pg-oslo .os-layers > *{position:absolute;inset:0;width:100%;height:100%}
+.pg-oslo .os-layers img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.pg-oslo .os-layers > .os-aurora{left:-3%;width:106%}
+/* the caption sits in the dark water at the foot of the picture, not above the next heading */
+.pg-oslo .os-art figcaption{position:absolute;left:max(24px,calc((100% - 1136px) / 2));bottom:18px;z-index:2;font-size:14px;color:rgba(255,255,255,.84)}
+@keyframes os-drift{0%{transform:translateX(-1.2%) scaleY(.94);opacity:.8}50%{opacity:1}100%{transform:translateX(1.2%) scaleY(1.05);opacity:.9}}
+@keyframes os-ferge{from{transform:translateX(0)}to{transform:translateX(170px)}}
+@media (prefers-reduced-motion:no-preference){
+  .pg-oslo .os-aurora{transform-origin:50% 35%;animation:os-drift 26s ease-in-out infinite alternate}
+  .pg-oslo .os-ferry-g{animation:os-ferge 80s ease-in-out infinite alternate}
+}
+
+/* sections: tone steps instead of rules */
+.pg-oslo .sec + .sec{border-top:0}
+.pg-oslo .os-art + .sec{padding-top:clamp(72px,8vw,112px)}
+
+/* the services as filled rows */
+.pg-oslo .svc-list{display:flex;flex-direction:column;gap:8px;border-top:0}
+.pg-oslo .svc-row{padding:24px 28px;border-bottom:0;border-radius:22px;background:#F2F4F8;transition:background-color 200ms var(--out),transform 200ms var(--out)}
+.pg-oslo .svc-row b{font-size:clamp(21px,1.8vw,25px);font-weight:500}
+.pg-oslo .svc-row small{margin-top:10px;font:500 14px/1.4 var(--font);color:var(--ink)}
+.pg-oslo .svc-row:focus-visible{outline:3px solid var(--ink);border-radius:22px}
+@media (hover:hover) and (pointer:fine){.pg-oslo .svc-row:hover{background:#86C8F7}.pg-oslo .svc-row:hover b{color:var(--ink)}}
+
+/* prices and Oslo facts: white cards that float, rows separated by space */
+.pg-oslo .box{border:0;border-radius:24px;box-shadow:var(--os-lift)}
+.pg-oslo .kv > div{border-bottom:0;padding:12px 0}
+.pg-oslo .kv > div + div{margin-top:2px}
+.pg-oslo .box h3{font-weight:500;font-size:22px;letter-spacing:-.02em}
+.pg-oslo .box .note{font-size:14px}
+
+/* districts as filled chips */
+.pg-oslo .label{font-size:16px}
+.pg-oslo .chiplist li{border:0;padding:9px 15px;font-size:15px;color:var(--ink);background:#F2F4F8}
+
+/* the process: four light-blue tiles in order, the order carried by the list itself */
+.pg-oslo .stepl{gap:12px}
+.pg-oslo .stepl li{padding:28px 26px 30px;border-top:0;border-radius:24px;background:#86C8F7;color:#132646;box-shadow:var(--os-lift)}
+.pg-oslo .stepl .n{display:none}
+.pg-oslo .stepl b{font-size:22px;font-weight:500}
+.pg-oslo .stepl span:not(.n){color:#1E3254;font-size:16px}
+
+/* FAQ rows without rules */
+.pg-oslo .faq{display:flex;flex-direction:column;gap:8px}
+.pg-oslo .faq details{border-bottom:0;border-radius:20px;background:#fff;padding-inline:24px}
+.pg-oslo .faq summary{font-weight:500}
+.pg-oslo .faq .ans{color:var(--ink)}
+
+/* the proof line under the lede */
+.pg-oslo .proof{font-size:15px;color:var(--ink)}
+
+@media (max-width:700px){
+  .pg-oslo .phead h1{font-size:clamp(44px,13vw,60px)}
+  .pg-oslo .os-layers{height:auto;aspect-ratio:1 / 1}
+  .pg-oslo .svc-row{padding:20px}
+  .pg-oslo .faq details{padding-inline:18px}
+  .pg-oslo .g-2 > .sec-h h2{max-width:none}
+}
+
+/* The left heading travels with the long list beside it */
+@media (min-width: 901px) {
+  .pg-oslo .g-2 > .sec-h { position: sticky; top: 112px; align-self: start; }
+}

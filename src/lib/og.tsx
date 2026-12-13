@@ -25,8 +25,8 @@ const fonts = (async () => {
 })();
 
 /**
- * The link preview for every page (1200×630), in the green brand: white card, Forest headline, Pine kicker,
- * a pale green corner and the Pine booking pill. Satori only lays out flex boxes, so every element with more than one
+ * The link preview for every page (1200×630), in the navy brand: white card, navy headline and kicker,
+ * a light-blue corner (the site's strong blue, kept clear of the headline) and the navy booking pill. Satori only lays out flex boxes, so every element with more than one
  * child sets display: flex.
  */
 export async function ogImage({ kicker, title }: OgCard) {
@@ -42,7 +42,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           justifyContent: "space-between",
           padding: "64px 80px",
           background: "#FFFFFF",
-          color: "#033E21",
+          color: "#132646",
           position: "relative",
           fontFamily: "Schibsted Grotesk",
         }}
@@ -50,21 +50,21 @@ export async function ogImage({ kicker, title }: OgCard) {
         <div
           style={{
             position: "absolute",
-            right: -140,
-            bottom: -180,
-            width: 520,
-            height: 520,
+            right: -110,
+            bottom: -130,
+            width: 320,
+            height: 320,
             borderRadius: 9999,
-            background: "#DCE7DE",
+            background: "#86C8F7",
             display: "flex",
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1, color: "#033E21" }}>Ilyas Solutions</span>
-          <span style={{ marginLeft: 14, fontSize: 20, fontWeight: 600, letterSpacing: 2, color: "#56665C" }}>WEBBYRÅ OG SYSTEMUTVIKLER</span>
+          <span style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1, color: "#132646" }}>Ilyas Solutions</span>
+          <span style={{ marginLeft: 14, fontSize: 20, fontWeight: 600, letterSpacing: 2, color: "#46536B" }}>WEBBYRÅ OG SYSTEMUTVIKLER</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
-          <span style={{ fontSize: 28, fontWeight: 600, color: "#0B5232" }}>{kicker}</span>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 900 }}>
+          <span style={{ fontSize: 28, fontWeight: 600, color: "#1D3765" }}>{kicker}</span>
           <span style={{ fontSize: size, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2 }}>{title}</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
@@ -73,7 +73,7 @@ export async function ogImage({ kicker, title }: OgCard) {
               display: "flex",
               padding: "14px 30px",
               borderRadius: 9999,
-              background: "#0B5232",
+              background: "#1D3765",
               color: "#FFFFFF",
               fontSize: 24,
               fontWeight: 800,
@@ -81,7 +81,7 @@ export async function ogImage({ kicker, title }: OgCard) {
           >
             Book en gratis prat
           </span>
-          <span style={{ fontSize: 24, fontWeight: 600, color: "#56665C" }}>ilyassolutions.no · Oslo</span>
+          <span style={{ fontSize: 24, fontWeight: 600, color: "#46536B" }}>ilyassolutions.no · Oslo</span>
         </div>
       </div>
     ),

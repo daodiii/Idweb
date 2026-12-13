@@ -33,9 +33,8 @@ const BUSINESS_SCHEMA = {
   "@type": "ProfessionalService",
   "@id": "https://www.ilyassolutions.no/#business",
   name: "Ilyas Solutions",
-  // The Brønnøysund-registered name of org.nr 837 228 972; the earlier names IDweb and Nidus stay as alternates.
+  // The Brønnøysund-registered name of org.nr 837 228 972.
   legalName: "Ilyas Solutions",
-  alternateName: ["Nidus", "IDweb"],
   founder: {
     "@type": "Person",
     "@id": `${SITE}/#founder`,
@@ -44,9 +43,9 @@ const BUSINESS_SCHEMA = {
   },
   description:
     "Vi lager skreddersydde, mobiloptimaliserte nettsider for norske bedrifter. SEO, design og vedlikehold.",
-  disambiguatingDescription: "Ilyas Solutions er et norsk webbyrå i Oslo, tidligere IDweb og Nidus, som lager nettsider og systemer for bedrifter.",
+  disambiguatingDescription: "Ilyas Solutions er et norsk webbyrå i Oslo som lager nettsider og systemer for bedrifter.",
   url: "https://www.ilyassolutions.no",
-  telephone: "+4798406164",
+  telephone: "+4741125458",
   email: "hei@ilyassolutions.no",
   taxID: "837228972",
   vatID: "NO837228972MVA",
@@ -58,7 +57,7 @@ const BUSINESS_SCHEMA = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
-    telephone: "+4798406164",
+    telephone: "+4741125458",
     email: "hei@ilyassolutions.no",
     areaServed: "NO",
     availableLanguage: ["nb", "en"],
@@ -84,7 +83,6 @@ const BUSINESS_SCHEMA = {
       name: "Oslo",
     },
   ],
-  priceRange: "$$",
   currenciesAccepted: "NOK",
   paymentAccepted: "Faktura, Bankoverføring",
   openingHoursSpecification: {

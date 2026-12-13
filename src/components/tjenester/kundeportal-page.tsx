@@ -7,7 +7,11 @@ import { FaqList } from "@/components/klar/faq-list";
 import { BookButton, Crumbs, SecHead, ServiceShell } from "@/components/tjenester/service-parts";
 import { ModuleChooser } from "@/components/tjenester/module-chooser";
 import { EntryRow, PortalFrame } from "@/components/tjenester/portal-parts";
+import type { CSSProperties } from "react";
 import { ENTRIES, FAQS, PROMISES, TRUST, WE_DO, YOU_DO } from "@/components/tjenester/kundeportal-content";
+
+// on the strong fields the grey text tokens go dark navy, so secondary text keeps 5:1 or more
+const ON_FIELD = { "--muted": "#1E3254", "--soft": "#1E3254", "--faint": "#1E3254" } as CSSProperties;
 
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -73,7 +77,7 @@ export function KundeportalPage() {
         <div className="wrap">
           <SecHead id="kp-oppsett" title={<>Vi setter det opp, dere <Marker>bruker</Marker> det.</>} lede="Dere får en portal som er klar til bruk, uten å måtte sette noe opp selv." />
           <div className="kpp-two">
-            <div style={{ background: "#DFECE3" }}>
+            <div style={{ background: "#3DBE78", ...ON_FIELD }}>
               <h3>Det vi gjør</h3>
               <ul>
                 {WE_DO.map(([a, b]) => (
@@ -87,7 +91,7 @@ export function KundeportalPage() {
                 ))}
               </ul>
             </div>
-            <div style={{ background: "#DCE9F1" }}>
+            <div style={{ background: "#86C8F7", ...ON_FIELD }}>
               <h3>Det dere gjør</h3>
               <ul>
                 {YOU_DO.map(([a, b]) => (
@@ -110,7 +114,7 @@ export function KundeportalPage() {
           <SecHead id="kp-trygt" title={<>Slik <Marker>passer</Marker> vi på kundene deres.</>} />
           <div className="kpp-trust">
             {TRUST.map(([h, p], i) => (
-              <div key={h} style={{ background: ["#F4E1DF", "#DCECE9", "#E9ECF7"][i] }}>
+              <div key={h} style={{ background: ["#FFC933", "#86C8F7", "#3DBE78"][i], ...ON_FIELD }}>
                 <h3>{h}</h3>
                 <p>{p}</p>
               </div>

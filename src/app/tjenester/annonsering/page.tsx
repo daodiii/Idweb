@@ -1,4 +1,4 @@
-import { AnnonseringPage } from "@/components/tjenester/annonsering-page";
+import { AnnonseringPage } from "@/components/sider/annonsering/annonsering-page";
 import { serviceMetadata } from "@/components/tjenester/pages";
 
 export const metadata = serviceMetadata("annonsering");

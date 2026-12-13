@@ -238,9 +238,9 @@ export const SCENES: Record<SceneKey, Scene> = {
         <div class="chh"><i>VB</i>Vang Bakeri<small>Meldinger</small></div>
         <div class="msgs">
           <div class="bl b1 hid">Kan dere legge inn at vi har stengt 17. mai?<span class="rct hid"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.5S1 7.4 1 4.2A2.6 2.6 0 0 1 6 3a2.6 2.6 0 0 1 5 1.2c0 3.2-5 6.3-5 6.3z" fill="#E0464E"/></svg></span></div>
-          <span class="tm t1 hid">08:14</span>
+          <span class="ops-tm t1 hid">08:14</span>
           <div class="slot"><div class="bl br dots hid"><i></i><i></i><i></i></div><div class="bl br b2 hid">Fikset! Det ligger ute nå.</div></div>
-          <span class="tm r t2 hid">08:21 · Sett</span>
+          <span class="ops-tm r t2 hid">08:21 · Sett</span>
         </div>
       </div>
       <div class="bw blk hid" style="left:318px;top:16px;width:306px;height:408px">

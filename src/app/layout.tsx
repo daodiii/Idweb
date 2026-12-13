@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LayoutShell } from "@/components/layout/layout-shell";
 import { JsonLd } from "@/components/seo/json-ld";
-import { brandFont } from "@/lib/home/fonts";
+import { brandFont, headFont } from "@/lib/home/fonts";
 import "./globals.css";
 // A · Klar styles, all scoped under .ka, so loading them site-wide changes nothing outside the redesigned pages.
 import "@/styles/a-klar.css";
@@ -62,10 +62,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-32x32.png?v=ilyas", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png?v=ilyas", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.svg?v=is", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png?v=is", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=is", sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=ilyas", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=is", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
 };
@@ -81,7 +82,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#FFFFFF" />
         <JsonLd />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${brandFont.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${brandFont.variable} ${headFont.variable} antialiased`}>
         <LayoutShell>{children}</LayoutShell>
       </body>
     </html>

@@ -109,7 +109,6 @@ export const PRICE_GUIDE = {
   ],
   footnote:
     "Typiske markedspriser i Norge, eks. mva. Dette er ikke Ilyas Solutions' prisliste. Du får vår faste pris etter en gratis samtale.",
-  guideHref: "/blogg/hva-koster-en-nettside",
 } as const;
 
 /** Everything the agency does, linked into the rest of the site. */

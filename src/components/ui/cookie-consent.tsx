@@ -64,13 +64,13 @@ export function CookieConsent() {
         exiting ? "animate-cookie-exit" : "animate-cookie-enter"
       }`}
     >
-      <div className="rounded-2xl border border-[#DFE7E1] bg-white p-5 text-[#0D1A12] shadow-[0_1px_2px_rgba(13,26,18,0.06),0_24px_48px_-20px_rgba(13,26,18,0.35)]">
+      <div className="rounded-2xl border border-[#E3E7EE] bg-white p-5 text-[#132646] shadow-[0_1px_2px_rgba(19,38,70,0.06),0_24px_48px_-20px_rgba(19,38,70,0.35)]">
         <p className="text-[15px] font-semibold">Informasjonskapsler</p>
-        <p id="cookie-desc" className="mt-1.5 text-sm leading-relaxed text-[#56665C]">
+        <p id="cookie-desc" className="mt-1.5 text-sm leading-relaxed text-[#46536B]">
           Vi bruker informasjonskapsler for å se hvordan siden blir brukt. Du velger selv.{" "}
           <a
             href="/personvern"
-            className="font-medium text-[#0B5232] underline decoration-[#0B5232]/30 underline-offset-2 transition-colors hover:decoration-[#0B5232]"
+            className="font-medium text-[#1D3765] underline decoration-[#1D3765]/30 underline-offset-2 transition-colors hover:decoration-[#1D3765]"
           >
             Les mer
           </a>
@@ -79,7 +79,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => handleChoice("necessary")}
-            className="h-11 rounded-full border border-[#C9D6CC] text-sm font-semibold text-[#0D1A12] transition-[background-color,transform] duration-150 hover:bg-[#E9EEEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5232] active:scale-[0.97]"
+            className="h-11 rounded-full border border-[#CBD3DF] text-sm font-semibold text-[#132646] transition-[background-color,transform] duration-150 hover:bg-[#EEF2F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D3765] active:scale-[0.97]"
             style={{ transitionTimingFunction: ease }}
           >
             Avvis
@@ -87,7 +87,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => handleChoice("all")}
-            className="h-11 rounded-full border border-[#C9D6CC] text-sm font-semibold text-[#0D1A12] transition-[background-color,transform] duration-150 hover:bg-[#E9EEEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5232] active:scale-[0.97]"
+            className="h-11 rounded-full border border-[#CBD3DF] text-sm font-semibold text-[#132646] transition-[background-color,transform] duration-150 hover:bg-[#EEF2F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D3765] active:scale-[0.97]"
             style={{ transitionTimingFunction: ease }}
           >
             Godta

@@ -1,0 +1,170 @@
+/*
+ * /tjenester/kundeportal: one login, and everything is behind it.
+ * Light blue (the homepage portal tile) holds the sentence and the zoom: login → inbox → each module, full-screen. White UI and
+ * navy ink throughout; the trust statements get the one navy band. Scoped under .pg-kp inside the shared .ka.calm.sp shell.
+ */
+.ka.calm.sp .pg-kp{
+  --kp-blue:#86C8F7;
+  --kp-navy:#132646;
+  --kp-grey:#EEF1F6;
+  --kp-lift:0 2px 4px rgba(19,38,70,.1),0 50px 90px -40px rgba(19,38,70,.55);
+  --kp-display:var(--kp-h2);
+  --kp-h2:clamp(28px,2.9vw,44px);
+  --kp-lead:clamp(18px,1.45vw,21px);
+  color:var(--ink);
+}
+.ka.calm.sp .pg-kp h2{font-size:var(--kp-h2);font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.ka.calm.sp .pg-kp p{text-wrap:pretty}
+
+/* ---------- hero on the light-blue field ---------- */
+.ka.calm.sp .pg-kp .kps-hero{background:var(--kp-blue);color:var(--kp-navy);padding:clamp(28px,3vw,44px) 0 clamp(64px,7vw,112px);--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+.ka.calm.sp .pg-kp .kps-hero .crumbs a,.ka.calm.sp .pg-kp .kps-hero .crumbs [aria-current]{color:var(--kp-navy)}
+.ka.calm.sp .pg-kp .kps-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,96px);align-items:start;margin-top:clamp(28px,3.4vw,56px)}
+.ka.calm.sp .pg-kp .kps-hero-grid h1{grid-column:1}
+.ka.calm.sp .pg-kp .kps-hero-login{grid-column:2;grid-row:1 / span 2;align-self:center}
+.ka.calm.sp .pg-kp .kps-hero-login .kps-login{max-width:440px;margin-left:auto}
+.ka.calm.sp .pg-kp .kps-hero h1{margin:0;font-size:var(--kp-display);font-weight:500;letter-spacing:-.045em;line-height:.98}
+.ka.calm.sp .pg-kp .kps-h1-line{display:block;white-space:nowrap}
+/* the scene caption already names the module; drop the repeat inside the frame */
+.ka.calm.sp .pg-kp .kps-scene .pt-module > b,.ka.calm.sp .pg-kp .kps-scene .pt-module > b + p{display:none}
+.ka.calm.sp .pg-kp .kps-hero-side{grid-column:1;display:flex;flex-direction:column;align-items:flex-start}
+.ka.calm.sp .pg-kp .kps-hero-side p{margin:22px 0 0;max-width:56ch;font-size:var(--kp-lead);line-height:1.55}
+.ka.calm.sp .pg-kp .kps-promises{display:grid;gap:6px;margin:24px 0 30px;padding:0;list-style:none}
+.ka.calm.sp .pg-kp .kps-promises li{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.ka.calm.sp .pg-kp .kps-promises li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--kp-navy)}
+
+/* ---------- the zoom ---------- */
+.ka.calm.sp .pg-kp .kps-zoom{position:relative;margin-top:clamp(24px,2.6vw,40px)}
+.ka.calm.sp .pg-kp .kps-track{display:none}
+.ka.calm.sp .pg-kp .kps-scenes{display:grid;gap:clamp(56px,6vw,96px)}
+.ka.calm.sp .pg-kp .kps-scene{margin:0;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ka.calm.sp .pg-kp .kps-scene figcaption b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.ka.calm.sp .pg-kp .kps-scene figcaption span{display:block;margin-top:14px;max-width:36ch;font-size:var(--kp-lead);line-height:1.5}
+.ka.calm.sp .pg-kp .kps-view{display:grid;place-items:center;min-width:0}
+.ka.calm.sp .pg-kp .kps-note{margin:28px 0 0;font-size:15px}
+
+/* live: the stage holds still while the scroll walks through the door */
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-stage{position:sticky;top:76px;height:calc(100svh - 76px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start;padding-top:clamp(16px,2vw,32px)}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-track{display:grid;gap:4px;margin:0;padding:0;list-style:none;align-self:center}
+.ka.calm.sp .pg-kp .kps-track li{padding:10px 16px;border-radius:999px;font-size:17px;font-weight:600;color:rgba(19,38,70,.55);transition:background-color .5s var(--out),color .5s var(--out)}
+.ka.calm.sp .pg-kp .kps-track li.past{color:var(--kp-navy)}
+.ka.calm.sp .pg-kp .kps-track li.on{background:var(--kp-navy);color:#fff}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scenes{position:relative;display:block;height:min(720px,calc(100svh - 140px))}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scene{position:absolute;inset:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:22px;align-items:start;transform-origin:50% 55%;transition:transform .95s var(--out),opacity .55s var(--out),visibility 0s linear .95s}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scene figcaption{display:flex;gap:24px;align-items:baseline}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scene figcaption span{margin:0;max-width:62ch}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scene figcaption b{flex:none}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-view{align-self:stretch;align-content:start}
+.ka.calm.sp .pg-kp .kps-scene.is-next{opacity:0;visibility:hidden;transform:scale(.84);pointer-events:none}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-scene.is-on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.ka.calm.sp .pg-kp .kps-scene.is-past{opacity:0;visibility:hidden;transform:scale(1.22);pointer-events:none}
+.ka.calm.sp .pg-kp .kps-zoom.is-live .kps-note{position:absolute;right:0;bottom:24px;margin:0}
+
+/* the login screen */
+.ka.calm.sp .pg-kp .kps-login{width:min(100%,420px);padding:36px 34px 34px;border-radius:28px;background:#fff;box-shadow:var(--kp-lift);color:var(--kp-navy)}
+.ka.calm.sp .pg-kp .kps-login-brand{display:block;font-size:16px;font-weight:600}
+.ka.calm.sp .pg-kp .kps-login-h{margin:26px 0 20px;font-size:32px;font-weight:600;letter-spacing:-.03em}
+.ka.calm.sp .pg-kp .kps-field{display:block;margin-bottom:12px;padding:12px 16px;border-radius:14px;background:var(--kp-grey);font-size:17px}
+.ka.calm.sp .pg-kp .kps-field small{display:block;font-size:14px;color:var(--soft)}
+.ka.calm.sp .pg-kp .kps-login-btn{display:block;margin-top:22px;padding:15px;border-radius:999px;background:var(--kp-navy);color:#fff;text-align:center;font-size:17px;font-weight:600}
+
+/* the portal, set at full size: the reused parts read like the real screen */
+.ka.calm.sp .pg-kp .pt-frame{max-width:1040px;border-radius:24px;box-shadow:var(--kp-lift)}
+.ka.calm.sp .pg-kp .pt-top{padding:18px 26px;border-bottom:0;background:var(--kp-grey);font-size:18px}
+.ka.calm.sp .pg-kp .pt-top span{font-size:15px}
+.ka.calm.sp .pg-kp .pt-body{grid-template-columns:200px minmax(0,1fr);min-height:420px}
+.ka.calm.sp .pg-kp .pt-menu{gap:6px;padding:20px 14px;border-right:0;background:#F7F8FB}
+.ka.calm.sp .pg-kp .pt-menu span,.ka.calm.sp .pg-kp .pt-menu button{padding:12px 16px;border-radius:12px;font-size:16px}
+.ka.calm.sp .pg-kp .pt-menu .on{background:var(--kp-blue);color:var(--kp-navy)}
+.ka.calm.sp .pg-kp .pt-main{padding:28px 32px}
+.ka.calm.sp .pg-kp .pt-lede{font-size:16px;margin-bottom:16px}
+.ka.calm.sp .pg-kp .pt-inbox{gap:14px}
+.ka.calm.sp .pg-kp .pt-entry{padding:20px 22px;border:0;border-radius:18px;background:var(--kp-grey);font-size:16px}
+.ka.calm.sp .pg-kp .pt-entry-top b{font-size:19px}
+.ka.calm.sp .pg-kp .pt-entry small{font-size:15px}
+.ka.calm.sp .pg-kp .pt-status{font-size:13px;letter-spacing:.02em}
+.ka.calm.sp .pg-kp .pt-btn,.ka.calm.sp .pg-kp .pt-entry-foot button{padding:9px 18px;font-size:14px}
+.ka.calm.sp .pg-kp .pt-done{font-size:14px}
+.ka.calm.sp .pg-kp .pt-module > b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.ka.calm.sp .pg-kp .pt-module > p{font-size:18px;margin:8px 0 22px}
+.ka.calm.sp .pg-kp .pt-stats{gap:14px}
+.ka.calm.sp .pg-kp .pt-stats > div{padding:22px 24px;border-radius:18px;background:var(--kp-grey)}
+.ka.calm.sp .pg-kp .pt-stats b{font-size:clamp(36px,3.6vw,56px)}
+.ka.calm.sp .pg-kp .pt-stats span{font-size:15px}
+.ka.calm.sp .pg-kp .pt-module .pt-note{font-size:16px;line-height:1.55}
+
+/* ---------- build your own: the chooser on white ---------- */
+.ka.calm.sp .pg-kp .kps-build{padding:clamp(110px,11vw,180px) 0 clamp(80px,8vw,120px)}
+.ka.calm.sp .pg-kp .kps-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:end}
+.ka.calm.sp .pg-kp .kps-head p{margin:0;font-size:var(--kp-lead);line-height:1.55}
+.ka.calm.sp .pg-kp .mc2{margin-top:clamp(40px,4vw,64px);background:var(--kp-blue);border-radius:32px;padding:clamp(20px,3vw,48px)}
+.ka.calm.sp .pg-kp .mc2-pick legend{font-size:18px;font-weight:600}
+.ka.calm.sp .pg-kp .mc2-pick p{font-size:15px}
+
+/* ---------- the handover ---------- */
+.ka.calm.sp .pg-kp .kps-hand{padding:clamp(80px,8vw,120px) 0 clamp(110px,11vw,180px)}
+.ka.calm.sp .pg-kp .kps-hand-lede{margin:20px 0 0;max-width:44ch;font-size:var(--kp-lead);line-height:1.55}
+.ka.calm.sp .pg-kp .kps-hand-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;margin-top:clamp(40px,5vw,72px);align-items:start}
+.ka.calm.sp .pg-kp .kps-hand-cols > div{padding:clamp(28px,3vw,48px);border-radius:32px;box-shadow:var(--kp-lift)}
+.ka.calm.sp .pg-kp .kps-we{background:var(--kp-navy);color:#fff}
+.ka.calm.sp .pg-kp .kps-you{background:var(--kp-blue);color:var(--kp-navy);margin-top:clamp(40px,6vw,96px)}
+.ka.calm.sp .pg-kp .kps-hand h3{margin:0 0 28px;font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.03em;color:inherit}
+.ka.calm.sp .pg-kp .kps-hand ul{display:grid;gap:22px;margin:0;padding:0;list-style:none}
+.ka.calm.sp .pg-kp .kps-hand li b{display:block;font-size:clamp(19px,1.5vw,22px);font-weight:600;letter-spacing:-.01em}
+.ka.calm.sp .pg-kp .kps-hand li span{display:block;margin-top:4px;font-size:17px;line-height:1.5}
+
+/* ---------- trust: the navy band ---------- */
+.ka.calm.sp .pg-kp .kps-trust{background:var(--kp-navy);color:#fff;padding:clamp(110px,11vw,180px) 0}
+.ka.calm.sp .pg-kp .kps-trust h2{color:#fff;max-width:14ch}
+.ka.calm.sp .pg-kp .kps-trust ul{margin:clamp(48px,6vw,88px) 0 0;padding:0;list-style:none;display:grid;gap:clamp(36px,4vw,56px)}
+.ka.calm.sp .pg-kp .kps-trust li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:baseline}
+.ka.calm.sp .pg-kp .kps-trust li b{font-size:clamp(26px,2.8vw,42px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--kp-blue)}
+.ka.calm.sp .pg-kp .kps-trust li span{font-size:var(--kp-lead);line-height:1.55}
+
+/* ---------- questions ---------- */
+.ka.calm.sp .pg-kp .kps-faq{padding:clamp(110px,11vw,180px) 0 clamp(40px,4vw,64px)}
+.ka.calm.sp .pg-kp .kps-faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.ka.calm.sp .pg-kp .kps-faq-head{position:sticky;top:110px}
+.ka.calm.sp .pg-kp .kps-faq-head p{margin:20px 0 0;font-size:17px;color:var(--muted)}
+.ka.calm.sp .pg-kp .kps-faq-list details{margin-bottom:10px;padding:0 26px;border-radius:22px;background:var(--kp-grey);transition:background-color .3s var(--out)}
+.ka.calm.sp .pg-kp .kps-faq-list details[open]{background:var(--kp-blue)}
+.ka.calm.sp .pg-kp .kps-faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:22px 0;font-size:clamp(19px,1.5vw,22px);font-weight:500;cursor:pointer;list-style:none}
+.ka.calm.sp .pg-kp .kps-faq-list summary::-webkit-details-marker{display:none}
+.ka.calm.sp .pg-kp .kps-faq-list summary svg{flex:none;transition:transform .3s var(--out)}
+.ka.calm.sp .pg-kp .kps-faq-list details[open] summary svg{transform:rotate(45deg)}
+.ka.calm.sp .pg-kp .kps-faq-list summary:focus-visible{outline:3px solid var(--kp-navy);outline-offset:4px;border-radius:8px}
+.ka.calm.sp .pg-kp .kps-faq-list details p{margin:0;padding:0 0 24px;max-width:52ch;font-size:17px;line-height:1.6}
+
+/* read more */
+.ka.calm.sp .pg-kp .kps-more .sp-sec{padding-block:clamp(72px,7vw,110px) clamp(110px,11vw,160px);border-top:0}
+.ka.calm.sp .pg-kp .kps-more .mk svg{display:none}
+.ka.calm.sp .pg-kp .kps-more .lv-list{border-top:0}
+.ka.calm.sp .pg-kp .kps-more .lv-list li{border-bottom:0}
+.ka.calm.sp .pg-kp .kps-more .lv-list a{padding:10px 0;font-size:clamp(19px,1.5vw,22px);font-weight:500}
+
+@media (max-width:1000px){
+  .ka.calm.sp .pg-kp .kps-hero-grid,.ka.calm.sp .pg-kp .kps-head,.ka.calm.sp .pg-kp .kps-faq-grid{grid-template-columns:minmax(0,1fr)}
+  .ka.calm.sp .pg-kp .kps-hero-grid h1,.ka.calm.sp .pg-kp .kps-hero-side,.ka.calm.sp .pg-kp .kps-hero-login{grid-column:1;grid-row:auto}
+  .ka.calm.sp .pg-kp .kps-hero-login .kps-login{margin:40px 0 0}
+  .ka.calm.sp .pg-kp .kps-scene{grid-template-columns:minmax(0,1fr)}
+  .ka.calm.sp .pg-kp .kps-faq-head{position:static}
+}
+@media (max-width:720px){
+  .ka.calm.sp .pg-kp{--kp-display:clamp(28px,8.4vw,40px);--kp-h2:clamp(30px,8.4vw,42px)}
+  .ka.calm.sp .pg-kp .pt-body{grid-template-columns:minmax(0,1fr);min-height:0}
+  .ka.calm.sp .pg-kp .kps-hero-login .kps-login{margin:36px 0 0;max-width:none}
+  .ka.calm.sp .pg-kp .kps-promises{flex-direction:column;align-items:flex-start;gap:6px}
+  .ka.calm.sp .pg-kp .pt-menu{padding:12px;gap:6px;display:flex;flex-wrap:wrap;overflow:visible;border-bottom:0}
+  .ka.calm.sp .pg-kp .pt-menu span,.ka.calm.sp .pg-kp .pt-menu button{padding:8px 14px;font-size:15px}
+  .ka.calm.sp .pg-kp .pt-main{padding:18px}
+  .ka.calm.sp .pg-kp .pt-stats{grid-template-columns:minmax(0,1fr)}
+  .ka.calm.sp .pg-kp .kps-hand-cols{grid-template-columns:minmax(0,1fr)}
+  .ka.calm.sp .pg-kp .kps-you{margin-top:0}
+  .ka.calm.sp .pg-kp .kps-trust li{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ka.calm.sp .pg-kp .kps-faq-list details{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ka.calm.sp .pg-kp *{animation:none!important;transition:none!important}
+}
+.ka.calm.sp .pg-kp .kps-hero .mk path{stroke-opacity:.9}
+.ka.calm.sp .pg-kp .kps-faq-head a{color:inherit}

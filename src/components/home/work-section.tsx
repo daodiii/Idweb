@@ -1,23 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
+import { CaseFilm } from "@/components/home/case-film";
 import { Marker } from "@/components/home/marker";
-
-// The work section's pictures load eagerly (lazy loading left the last card blank), but with fetchPriority="low":
-// React preloads every non-lazy <img> in <head> unless it is marked low, and those ten preloads competed with the
-// hero picture, the page's LCP element.
-
-/** A phone-shaped frame around a mobile screenshot. */
-function Phone({ src, alt, className }: { src: string; alt: string; className: string }) {
-  return (
-    <div className={`wk-phone ${className}`}>
-      <Image src={src} alt={alt} fill quality={90} loading="eager" fetchPriority="low" sizes="(max-width: 900px) 26vw, 12vw" />
-    </div>
-  );
-}
 
 /**
  * Selected work, right after the client logos, laid out like the reference: a stack of calm grey cards on the left,
- * each staging one client's site with the phone in front, and the text on the right, holding its place while the cards
+ * each playing a short silent film of one client's site (logo, the site on PC and mobile, close-ups, logo again), and the text on the right, holding its place while the cards
  * scroll past. Only Ilyas Solutions's own designs are shown, and no card links to a client domain that still serves an older site.
  */
 export function WorkSection() {
@@ -41,46 +28,41 @@ export function WorkSection() {
           <li>
             <figure>
               <div className="wk-card wk-trio">
-                <Phone src="/images/arbeid/iqra-mobil-1-v2.webp" alt="Iqra Senter på mobil: «Dette tilbyr vi», med helgeskolen åpnet" className="wk-trio-1" />
-                <Phone src="/images/arbeid/iqra-mobil-2-v2.webp" alt="Iqra Senter på mobil: «Hvilken dør er din?», med valgene for skoleplass, medlemskap og spørsmål" className="wk-trio-2" />
-                <Phone src="/images/arbeid/iqra-mobil-3-v2.webp" alt="Iqra Senter på mobil: «Vi feirer sammen», med sommerskolen 2026" className="wk-trio-3" />
+                <CaseFilm src="/videos/caser/iqra.mp4" poster="/videos/caser/iqra-poster.webp" label="Film fra Iqra Senter: siden «Bli medlem» på PC og mobil, med «Hvilken dør er din?», og datoene for sommerskolen" />
               </div>
-              <figcaption>Iqra Senter · Lærings- og aktivitetssenter i Oslo</figcaption>
+              <figcaption>
+                <b className="wk-name">Iqra Senter</b> <span className="wk-what">Lærings- og aktivitetssenter i Oslo</span>
+              </figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <div className="wk-card wk-kong">
-                <Image className="wk-bg" loading="eager" fetchPriority="low" src="/images/arbeid/kongsvinger-festning.webp" alt="Kongsvinger festning og byen under, tegnet for nettsiden til Kongsvinger Tannhelse" fill sizes="(max-width: 900px) 92vw, 50vw" />
-                <div className="wk-desk">
-                  <Image src="/images/arbeid/kongsvinger-bok-hd.webp" alt="Behandlingsboken til Kongsvinger Tannhelse på PC, med Tannsjekk åpnet" fill quality={90} loading="eager" fetchPriority="low" sizes="(max-width: 900px) 70vw, 38vw" />
-                </div>
-                <Phone src="/images/arbeid/kongsvinger-mobil-v2.webp" alt="Forsiden til Kongsvinger Tannhelse på mobil" className="wk-kong-p" />
+                <CaseFilm src="/videos/caser/kongsvinger.mp4" poster="/videos/caser/kongsvinger-poster.webp" label="Film fra Kongsvinger Tannhelse: forsiden på PC, det tegnede landskapet langs Glomma, mobilversjonen, behandlingene og kontaktskjemaet som postkort" />
               </div>
-              <figcaption>Kongsvinger Tannhelse · Tannlege i Kongsvinger</figcaption>
+              <figcaption>
+                <b className="wk-name">Kongsvinger Tannhelse</b> <span className="wk-what">Tannlege i Kongsvinger</span>
+              </figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <div className="wk-card wk-mk">
-                <div className="wk-desk">
-                  {/* cropped close around the headline so the outlined «som prioriterer» stays legible at card size */}
-                  <Image src="/images/arbeid/mk-auto-desktop-hd.webp" alt="MK Auto sin forside på PC: «Bruktbilforhandleren som prioriterer kunden»" fill quality={90} loading="eager" fetchPriority="low" sizes="(max-width: 900px) 70vw, 38vw" />
-                </div>
-                <Phone src="/images/arbeid/mk-auto-mobil-hd-v2.webp" alt="Samme forside på mobil" className="wk-mk-p" />
+                <CaseFilm src="/videos/caser/mk-auto.mp4" poster="/videos/caser/mk-auto-poster.webp" label="Film fra MK Auto: overskriften «som prioriterer» fylles inn, bilene på lager ruller forbi, og bilsøket på mobil" />
               </div>
-              <figcaption>MK Auto · Bruktbilforhandler i Oslo</figcaption>
+              <figcaption>
+                <b className="wk-name">MK Auto</b> <span className="wk-what">Bruktbilforhandler i Oslo</span>
+              </figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <div className="wk-card wk-ringebu">
-                <div className="wk-desk">
-                  <Image src="/images/arbeid/ringebu-desktop-hd.webp" alt="Forsiden til Ringebu Tannlegesenter på PC: «Hos oss er du i trygge hender», med bilder fra klinikken" fill quality={90} loading="eager" fetchPriority="low" sizes="(max-width: 900px) 70vw, 38vw" />
-                </div>
-                <Phone src="/images/arbeid/ringebu-mobil-v2.webp" alt="Forsiden til Ringebu Tannlegesenter på mobil: «Har du noen av disse plagene?» med symptomene som mapper" className="wk-ringebu-p" />
+                <CaseFilm src="/videos/caser/ringebu.mp4" poster="/videos/caser/ringebu-poster.webp" label="Film fra Ringebu Tannlegesenter: behandlingene åpnes kolonne for kolonne, symptomboken blas gjennom, og timebestillingen på mobil" />
               </div>
-              <figcaption>Ringebu Tannlegesenter · Tannlegesenter i Ringebu</figcaption>
+              <figcaption>
+                <b className="wk-name">Ringebu Tannlegesenter</b> <span className="wk-what">Tannlegesenter i Ringebu</span>
+              </figcaption>
             </figure>
           </li>
         </ul>

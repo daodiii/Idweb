@@ -1,4 +1,4 @@
-import { NettsidePage } from "@/components/tjenester/nettside-page";
+import { NettsidePage } from "@/components/sider/nettside/nettside-page";
 import { serviceMetadata } from "@/components/tjenester/pages";
 
 export const metadata = serviceMetadata("nettside");

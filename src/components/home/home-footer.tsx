@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/home/brand-logo";
+import { BLOG_POSTS } from "@/lib/content/blog";
 import { CookieSettingsButton } from "@/components/ui/cookie-settings-button";
 
 export function HomeFooter() {
@@ -30,24 +31,22 @@ export function HomeFooter() {
               <b>Ilyas Solutions</b>
               <Link href="/om-oss">Om oss</Link>
               <Link href="/referanser">Kundecaser</Link>
-              <Link href="/blogg">Artikler</Link>
+              {BLOG_POSTS.length > 0 && <Link href="/blogg">Artikler</Link>}
               <Link href="/faq">Spørsmål og svar</Link>
               <Link href="/kontakt">Kontakt</Link>
             </div>
             <div>
               <b>Kontakt</b>
               <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
-              <a href="tel:+4798406164">+47 984 06 164</a>
+              <a href="tel:+4741125458">+47 411 25 458</a>
               <span>Oslo</span>
             </div>
           </div>
           <div className="legal">
-            <span>© {new Date().getFullYear()} Ilyas Solutions (tidligere IDweb og Nidus) · Org.nr 837 228 972</span>
+            <span>© {new Date().getFullYear()} Ilyas Solutions · Org.nr 837 228 972</span>
             <span>
               <Link href="/personvern">Personvern</Link>
               <Link href="/vilkar">Vilkår</Link>
-              {/* the CC BY photographs on the homepage are credited on /vilkar#bilder */}
-              <Link href="/vilkar#bilder">Bilder</Link>
               <CookieSettingsButton className="cookie-btn" />
             </span>
           </div>

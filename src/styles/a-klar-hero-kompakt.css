@@ -1,8 +1,8 @@
 /* ---------- homepage hero (components/home/hero.tsx), «Skyv» ----------
-   The three photographs (HeroRull) with the words and two buttons centred, about 80 % of a screen tall, and the client
-   logos sliding along the foot of the photographs in white. The hero stands still (sticky) while the rest of the page
+   The painted fjord (HeroTegnet) with the words and two buttons centred, about 80 % of a screen tall, and the client
+   logos sliding along the foot of the picture in white. The hero stands still (sticky) while the rest of the page
    (.hk-over in page.tsx) slides up over it with a rounded edge; as it is covered it zooms in slightly and darkens.
-   Builds on a-klar-hero.css (.hf, .hf-over, .hfr-*). */
+   Builds on a-klar-hero.css (.hf, .hf-over, .hfr-pics, .hfr-scrim). */
 
 /* .hero.hk-d: four classes, to beat .ka.calm .hero.hf{position:relative} in a-klar-hero.css */
 .ka.calm .hero.hk-d{position:sticky;top:0;z-index:0;min-height:calc(clamp(600px,calc(100svh - 72px),940px) * .8);background:#0b120e}
@@ -14,7 +14,7 @@
 .ka.calm .hk-d .hk-d-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:24px;text-align:center;padding-block:48px 150px}
 .ka.calm .hk-d h1{max-width:14em;font-size:clamp(38px,9.6vw,52px)}
 @media (min-width:1080px){.ka.calm .hk-d h1{font-size:clamp(52px,4.7vw,70px)}}
-.ka.calm .hk-d .hf-lede{max-width:46ch;text-align:center}
+.ka.calm .hk-d .hf-lede{max-width:56ch;text-align:center}
 .ka.calm .hk-d .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
 .ka.calm .hk-d .btn.book{--cone-light:#fff;--cone:#fff;--cone-deep:#DCE7DE;--cone-ink:var(--forest)}
 .ka.calm .hk-d .btn.hk-sek{--cone-light:#1F7049;--cone:#0B5232;--cone-deep:#033E21;--cone-ink:#fff;background:var(--forest);color:#fff}

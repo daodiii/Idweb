@@ -55,8 +55,11 @@ export function QuoteSection() {
   return (
     <section className="qt" id="kontakt" aria-labelledby="qt-h">
       <div className="qt-sky" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element -- the moment's vector aurora layer, reused */}
-        <img src="/images/bjorvika/nordlys-lys.svg" alt="" loading="lazy" decoding="async" />
+        {/* the moment's painted aurora layer, reused */}
+        <picture>
+          <source type="image/avif" srcSet="/images/bjorvika/oslo-lys-1280.avif" />
+          <img src="/images/bjorvika/oslo-lys-1280.webp" alt="" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <QuoteWizard key={round} onReset={() => setRound((r) => r + 1)} />
     </section>
@@ -167,7 +170,7 @@ function QuoteWizard({ onReset }: { onReset: () => void }) {
             {QUOTE_TERMS.map((t) => <li key={t}>{t}</li>)}
           </ul>
           <p className="qt-reach">
-            Heller snakke med oss? <a href="tel:+4798406164">+47 984 06 164</a> <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
+            Heller snakke med oss? <a href="tel:+4741125458">+47 411 25 458</a> <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
           </p>
           {/* the request so far, read out to screen readers as it changes; the card itself shows it to everyone else */}
           <div className="qt-sum" aria-live="polite">

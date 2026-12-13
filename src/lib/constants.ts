@@ -21,8 +21,8 @@ export const FOOTER_LINKS = {
 } as const;
 
 export const CONTACT_INFO = {
-  phone: "+47 984 06 164",
-  phoneHref: "tel:+4798406164",
+  phone: "+47 411 25 458",
+  phoneHref: "tel:+4741125458",
   email: "hei@ilyassolutions.no",
   emailHref: "mailto:hei@ilyassolutions.no",
   hours: "Man – fre: 08:00 – 17:00",

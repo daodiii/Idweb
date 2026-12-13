@@ -95,6 +95,23 @@ const nextConfig: NextConfig = {
         destination: "/webbyra-oslo",
         permanent: true,
       },
+      // The first 15 articles (January to March 2026) brought no visits and were removed on 2026-12-11.
+      // Each URL goes to the service page that covers the same search.
+      { source: "/blogg/hva-koster-en-nettside", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/tegn-paa-ny-nettside", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/wordpress-vs-skreddersydd", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/vanlige-feil-med-nettsiden", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/mobiloptimalisering", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/konverteringsoptimalisering", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/webdesigntrender-2026", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/hvordan-velge-domenenavn", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/nettside-som-genererer-leads", destination: "/tjenester/nettside", permanent: true },
+      { source: "/blogg/velge-riktig-webdesignbyra", destination: "/webbyra-oslo", permanent: true },
+      { source: "/blogg/nettbutikk-guide", destination: "/tjenester/nettbutikk", permanent: true },
+      { source: "/blogg/seo-for-nybegynnere", destination: "/tjenester/seo", permanent: true },
+      { source: "/blogg/google-analytics-guide", destination: "/tjenester/seo", permanent: true },
+      { source: "/blogg/google-bedriftsprofil-guide", destination: "/tjenester/seo", permanent: true },
+      { source: "/blogg/sosiale-medier-for-bedrifter", destination: "/tjenester/annonsering", permanent: true },
     ];
   },
   async headers() {

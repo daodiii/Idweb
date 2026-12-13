@@ -2,8 +2,8 @@
  * One small drawing per step, in one line style (ink outline, white and pastel fills, a Pine action, one Lime dot).
  * 0 Samtale, 1 Tilbud, 2 Design, 3 Bygging og lansering. No words in them, so they need no translation and say nothing false.
  */
-const INK = "#0D1A12";
-const GREY = "#C9D6CC";
+const INK = "#132646";
+const GREY = "#CBD3DF";
 const ACTION = "var(--pine)";
 const DOT = "var(--spark)";
 
@@ -52,11 +52,11 @@ export function StepArt({ n }: { n: number }) {
         <rect x="38" y="88" width="82" height="8" rx="4" fill={GREY} stroke="none" />
         <rect x="38" y="102" width="64" height="8" rx="4" fill={GREY} stroke="none" />
         <rect x="38" y="126" width="48" height="18" rx="9" fill={ACTION} stroke="none" />
-        <rect x="152" y="62" width="68" height="92" rx="6" fill="#DCE9F1" />
+        <rect x="152" y="62" width="68" height="92" rx="6" fill="#86C8F7" />
         <rect x="216" y="70" width="72" height="136" rx="14" fill="#fff" />
         <rect x="228" y="92" width="48" height="10" rx="3" fill={INK} stroke="none" />
         <rect x="228" y="110" width="36" height="6" rx="3" fill={GREY} stroke="none" />
-        <rect x="228" y="124" width="48" height="40" rx="5" fill="#DFECE3" />
+        <rect x="228" y="124" width="48" height="40" rx="5" fill="#3DBE78" />
         <circle cx="46" cy="196" r="9" fill={DOT} stroke="none" />
         <circle cx="70" cy="196" r="9" fill={INK} stroke="none" />
         <circle cx="94" cy="196" r="9" fill={ACTION} stroke="none" />
@@ -73,7 +73,7 @@ export function StepArt({ n }: { n: number }) {
       <rect x="58" y="98" width="120" height="8" rx="4" fill={GREY} stroke="none" />
       <rect x="58" y="112" width="92" height="8" rx="4" fill={GREY} stroke="none" />
       <rect x="58" y="136" width="52" height="18" rx="9" fill={ACTION} stroke="none" />
-      <rect x="190" y="74" width="72" height="86" rx="6" fill="#DCECE9" />
+      <rect x="190" y="74" width="72" height="86" rx="6" fill="#86C8F7" />
       <circle cx="262" cy="52" r="26" fill={ACTION} />
       <path d="M250 52l9 9 16-18" stroke="#fff" strokeWidth="4" />
     </svg>

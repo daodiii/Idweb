@@ -2,84 +2,85 @@ import type { FAQ } from "@/types";
 
 export const FAQ_PAGE = {
   headline: "Vanlige spørsmål",
-  subheadline:
-    "Her finner du svar på de vanligste spørsmålene vi får. Finner du ikke det du leter etter? Ta gjerne kontakt — vi svarer alltid innen 24 timer.",
+  subheadline: "Det folk lurer på før de bestiller en nettside. Finner du ikke svaret, skriv eller ring, så svarer vi innen 24 timer.",
 } as const;
 
-export const FAQS: FAQ[] = [
+/** One group of questions, marked on the page with a colour dot like the blog's categories. */
+export type FaqGroup = { id: string; title: string; colour: string; items: FAQ[] };
+
+/**
+ * The questions a buyer asks before signing, grouped by when they ask them. Every fact here matches the service pages and
+ * /vilkar: fixed price before work starts, 50/50 payment, drift from 790 kr/mnd, nightly backups, one month's notice.
+ */
+export const FAQ_GROUPS: FaqGroup[] = [
   {
-    question: "Hva koster en nettside?",
-    answer:
-      "Prisen avhenger av omfanget og kompleksiteten til prosjektet. En enkel bedriftsnettside ligger et helt annet sted enn en løsning med nettbutikk eller spesialfunksjonalitet. Vi gir alltid fastpris før vi starter, slik at du vet nøyaktig hva du betaler for. Ta kontakt for et uforpliktende tilbud tilpasset ditt behov.",
+    id: "pris",
+    title: "Pris og betaling",
+    colour: "#FFC933",
+    items: [
+      {
+        question: "Hva koster en nettside?",
+        answer:
+          "Det avhenger av hvor mange sider du trenger og hvilke funksjoner som skal med, som timebestilling eller nettbutikk. Du får en fast pris etter en gratis samtale, før vi starter, og den endrer seg ikke underveis med mindre du selv ber om mer.",
+      },
+      {
+        question: "Hva er med i prisen?",
+        answer:
+          "Design, utvikling, tilpasning til mobil, grunnleggende SEO og kontaktskjema. Domene og hosting avtaler vi for seg, eller som en del av driftsavtalen. Står noe utenfor, står det i tilbudet.",
+      },
+      {
+        question: "Hvordan betaler jeg?",
+        answer: "50 % ved oppstart og 50 % ved lansering. Driftsavtalen faktureres månedlig.",
+      },
+    ],
   },
   {
-    question: "Hvor lang tid tar det å lage en nettside?",
-    answer:
-      "Leveringstiden avhenger av omfanget. En enkel bedriftsnettside tar som regel rundt 2 uker, mens større sider med flere undersider og funksjoner tar 4–6 uker. Vi setter alltid opp en tydelig tidsplan i starten av prosjektet, slik at du vet nøyaktig når nettsiden din er klar.",
+    id: "prosess",
+    title: "Slik jobber vi",
+    colour: "#86C8F7",
+    items: [
+      {
+        question: "Hvor lang tid tar det?",
+        answer:
+          "En enkel bedriftsnettside tar som regel rundt 2 uker. Større sider med flere undersider og funksjoner tar 4–6 uker. Du får en tidsplan når vi starter.",
+      },
+      {
+        question: "Hva trenger dere fra meg?",
+        answer:
+          "Til tilbudet: litt om bedriften, hva siden skal få til, og gjerne et par nettsider du liker. Når vi starter: logo, bilder og tekster. Mangler noe, hjelper vi deg med det.",
+      },
+      {
+        question: "Jeg har en nettside fra før. Kan dere forbedre den?",
+        answer: "Ja. Vi ser på den du har og sier ærlig om det lønner seg å forbedre den eller bygge ny.",
+      },
+      {
+        question: "Jobber dere med bedrifter utenfor Oslo?",
+        answer: "Ja, i hele Norge. Alt kan gjøres på videomøte, e-post og telefon.",
+      },
+    ],
   },
   {
-    question: "Trenger jeg en driftsavtale etter lansering?",
-    answer:
-      "Det er ikke et krav, men vi anbefaler det sterkt. Nettsider krever regelmessige oppdateringer, sikkerhetskopier og vedlikehold for å fungere optimalt. Uten vedlikehold kan nettsiden bli treg, usikker eller slutte å fungere etter hvert som teknologi endres. Driftsavtalen vår sikrer at nettsiden din alltid er oppdatert, rask og trygg — og inkluderer prioritert support.",
-  },
-  {
-    question: "Kan jeg oppdatere innholdet selv etter lansering?",
-    answer:
-      "Med driftsavtale sender du en melding, så gjør vi endringen. Innholdsendringer er inkludert. Du kan også gjøre endringer selv, men det krever at du kan jobbe i koden, med GitHub. Vi har ikke et enklere redigeringsverktøy i dag.",
-  },
-  {
-    question: "Er nettsidene mobiloptimaliserte?",
-    answer:
-      "Alltid. Alle nettsider vi lager er responsive, som betyr at de tilpasser seg automatisk til skjermstørrelsen — enten besøkeren bruker mobil, nettbrett eller desktop. De fleste besøker nettsider fra mobilen, så mobiloptimalisering er ikke et tilvalg. Vi tester på flere enheter og nettlesere før lansering.",
-  },
-  {
-    question: "Hva er SEO, og trenger jeg det?",
-    answer:
-      "SEO står for søkemotoroptimalisering og handler om å gjøre nettsiden din synlig i Google når folk søker etter det du tilbyr. Kort sagt: uten SEO finner ikke kundene deg. Alle nettsidene vi lager har grunnleggende SEO innebygd (rask lastetid, riktig struktur, metatagger). For de som ønsker å rangere enda høyere, tilbyr vi også løpende SEO-tjenester med søkeordanalyse og innholdsoptimalisering.",
-  },
-  {
-    question: "Hvilken teknologi bruker dere?",
-    answer:
-      "Vi bygger i Next.js. Hver side lages ferdig på serveren, så den er rask og Google kan lese all teksten. Nettbutikker bygger vi på samme måte, med betaling og frakt koblet inn. Vil du redigere alt innhold selv i et tradisjonelt publiseringsverktøy, passer WordPress ofte bedre, og det sier vi fra om i første samtale.",
-  },
-  {
-    question: "Hva inkluderes i prisen?",
-    answer:
-      "Alle våre priser inkluderer design, utvikling, mobiloptimalisering, grunnleggende SEO, kontaktskjema og SSL-sertifikat. Hosting og domenenavn kan inkluderes i driftsavtalen eller håndteres separat. Vi er alltid tydelige på hva som er inkludert og hva som eventuelt kommer i tillegg — ingen overraskelser.",
-  },
-  {
-    question: "Tilbyr dere hosting?",
-    answer:
-      "Ja. Vi tilbyr rask og sikker hosting med daglige sikkerhetskopier. Hosting kan bestilles som en del av driftsavtalen eller som en separat tjeneste. Vi håndterer alt det tekniske slik at du slipper å forholde deg til serveradministrasjon.",
-  },
-  {
-    question: "Er det bindingstid på avtalene?",
-    answer:
-      "Nei, vi har ingen bindingstid på noen av tjenestene våre. Vi tror på å beholde kunder gjennom kvalitet, ikke kontrakter. Du kan når som helst si opp driftsavtalen med én måneds varsel. Nettsiden er din — du eier alt innhold, design og kode.",
-  },
-  {
-    question: "Kan dere hjelpe med innhold og tekst til nettsiden?",
-    answer:
-      "Ja, vi tilbyr innholdsproduksjon som en del av prosjektet eller som en tilleggstjeneste. Vi hjelper med å skrive tekster som er både engasjerende for leserne og optimaliserte for søkemotorer. Godt innhold er avgjørende for at nettsiden skal rangere i Google og overbevise besøkende om å ta kontakt.",
-  },
-  {
-    question: "Hva om jeg allerede har en nettside — kan dere forbedre den?",
-    answer:
-      "Absolutt. Vi tilbyr både redesign av eksisterende nettsider og optimalisering av ytelse, SEO og brukeropplevelse. Noen ganger er det mest effektivt å bygge nytt fra bunnen, mens andre ganger kan vi oppgradere det du allerede har. Vi gir deg en ærlig vurdering av hva som gir best resultat for pengene.",
-  },
-  {
-    question: "Jobber dere med bedrifter i hele Norge?",
-    answer:
-      "Ja, vi jobber med bedrifter over hele landet. Alt samarbeid kan skje digitalt — via videomøter, e-post og telefon. Vi har erfaring med kunder fra Kristiansand til Tromsø, og avstanden har aldri vært et hinder for godt samarbeid.",
-  },
-  {
-    question: "Hva trenger dere fra meg for å komme i gang?",
-    answer:
-      "For å gi deg et godt tilbud trenger vi en kort beskrivelse av bedriften din, hva du ønsker å oppnå med nettsiden, og eventuelt eksempler på nettsider du liker. Når prosjektet starter, trenger vi logo, bilder, tekster og annet innhold — men vi hjelper gjerne med å produsere det som mangler.",
-  },
-  {
-    question: "Hvordan er betalingsmodellen?",
-    answer:
-      "Vi opererer med en todeling: 50 % ved oppstart og 50 % ved lansering. For større prosjekter kan vi tilpasse betalingsplanen. Driftsavtaler faktureres månedlig eller årlig etter ønske. Du får alltid en detaljert faktura med oversikt over hva du betaler for.",
+    id: "etter",
+    title: "Etter lansering",
+    colour: "#3DBE78",
+    items: [
+      {
+        question: "Må jeg ha driftsavtale?",
+        answer:
+          "Nei, men uten en må noen andre holde siden oppdatert. Driftsavtalen koster fra 790 kr i måneden eks. mva. Da oppdaterer vi, tar sikkerhetskopi hver natt, følger med på at siden virker og gjør små endringer når du sender en melding.",
+      },
+      {
+        question: "Kan jeg endre innholdet selv?",
+        answer:
+          "Med driftsavtale sender du en melding, så gjør vi endringen. Du kan også endre selv, men det krever at du jobber i koden, med GitHub. Vi har ikke et enklere redigeringsverktøy i dag.",
+      },
+      {
+        question: "Er det bindingstid?",
+        answer: "Nei. Driftsavtalen kan sies opp med én måneds varsel. Nettsiden er din: du eier innholdet, designet og koden.",
+      },
+    ],
   },
 ];
+
+/** All questions in page order, for the FAQPage JSON-LD. */
+export const FAQS: FAQ[] = FAQ_GROUPS.flatMap((g) => g.items);

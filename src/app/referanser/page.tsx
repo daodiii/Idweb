@@ -1,13 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { CASES } from "@/lib/content/kundecase";
+import { quoteSentence } from "@/lib/home/testimonials";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { PageHead } from "@/components/klar/page-head";
-import { CtaCard } from "@/components/klar/cta-card";
-import { Arrow } from "@/components/home/arrow";
-import "@/styles/kundecase.css";
+import { QuoteSection } from "@/components/home/quote-section";
+import { ServiceShell } from "@/components/tjenester/service-parts";
+import { Desk, Phone, WorkGrid, type WorkTile } from "@/components/sider/referanser/work-grid";
+import "@/styles/sider/referanser.css";
 
 export const metadata: Metadata = pageMetadata({
   title: "Kundecaser: nettsider vi har laget",
@@ -20,45 +19,112 @@ const CRUMBS = [
   { name: "Kundecaser", href: "/referanser" },
 ];
 
-/** The client cases, and nothing else: one card per case, each the way in to its page under /referanser/<slug>. */
+/* The four clients the homepage shows, in their own colours. Only MK Auto and Kongsvinger Tannhelse have a case page;
+   Iqra and Ringebu link nowhere (the homepage links no client domain, and Ringebu's still serves its older site), and
+   carry a sentence from their own testimonial instead. */
+const TILES: WorkTile[] = [
+  {
+    id: "kongsvinger",
+    name: "Kongsvinger Tannhelse",
+    trade: "Tannlege i Kongsvinger",
+    colour: "#1F3D45",
+    href: "/referanser/kongsvinger-tannhelse",
+    ratio: "4 / 5",
+    film: "/videos/caser/kongsvinger.mp4",
+    scene: (
+      <>
+        <Image className="rf-bg" src="/images/arbeid/kongsvinger-festning.webp" alt="" fill priority sizes="(max-width: 860px) 100vw, 600px" />
+        <Phone className="rf-kong-p" src="/images/kunder/kongsvinger-tannhelse/forside-mobil.webp" w={600} h={11900} alt="Forsiden til Kongsvinger Tannhelse på mobil, med tegningen av byen fra festningen" />
+      </>
+    ),
+  },
+  {
+    id: "mk",
+    name: "MK Auto",
+    trade: "Bruktbilforhandler i Oslo",
+    colour: "#151010",
+    href: "/referanser/mk-auto",
+    ratio: "5 / 4",
+    film: "/videos/caser/mk-auto.mp4",
+    scene: (
+      <>
+        <Desk className="rf-mk-d" src="/images/kunder/mk-auto/forside-pc.webp" h={5718} alt="Forsiden til MK Auto på PC: «Bruktbilforhandleren som prioriterer kunden»" />
+        <Phone className="rf-mk-p" src="/images/arbeid/mk-auto-mobil-hd-v2.webp" alt="Samme forside på mobil" />
+      </>
+    ),
+  },
+  {
+    id: "iqra",
+    name: "Iqra Senter",
+    trade: "Lærings- og aktivitetssenter i Oslo",
+    colour: "#174234",
+    quote: quoteSentence("iqra", "Vi er kjempefornøyde med resultatet."),
+    ratio: "6 / 5",
+    film: "/videos/caser/iqra.mp4",
+    scene: (
+      <>
+        <Phone className="rf-iq-1" src="/images/arbeid/iqra-mobil-1-v2.webp" alt="Iqra Senter på mobil: «Dette tilbyr vi», med helgeskolen åpnet" />
+        <Phone className="rf-iq-2" src="/images/arbeid/iqra-mobil-2-v2.webp" alt="Iqra Senter på mobil: «Hvilken dør er din?», med valgene for skoleplass, medlemskap og spørsmål" />
+        <Phone className="rf-iq-3" src="/images/arbeid/iqra-mobil-3-v2.webp" alt="Iqra Senter på mobil: «Vi feirer sammen», med sommerskolen 2026" />
+      </>
+    ),
+  },
+  {
+    id: "ringebu",
+    name: "Ringebu Tannlegesenter",
+    trade: "Tannlegesenter i Ringebu",
+    colour: "#F1E3D5",
+    light: true,
+    quote: quoteSentence("ringebu", "Ilyas Solutions ga oss en side langt over det vi kunne ha forventet."),
+    ratio: "1 / 1",
+    scene: (
+      <>
+        <div className="rf-desk rf-rb-d">
+          <div className="rf-desk-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="rf-desk-view">
+            <Image src="/images/arbeid/ringebu-desktop-hd.webp" alt="Forsiden til Ringebu Tannlegesenter på PC: «Hos oss er du i trygge hender», med bilder fra klinikken" width={2880} height={1800} loading="eager" fetchPriority="low" sizes="(max-width: 860px) 80vw, 480px" />
+          </div>
+        </div>
+        <Phone className="rf-rb-p" src="/images/arbeid/ringebu-mobil-v2.webp" alt="Forsiden til Ringebu Tannlegesenter på mobil: «Har du noen av disse plagene?» med symptomene som mapper" />
+      </>
+    ),
+  },
+];
+
+/** The close: the four client colours side by side, and the last field left for the next client. */
+
+/** The client cases: every client a tile in its own colour, filterable by trade, then a close in the clients' colours. */
 export default function KundecaserPage() {
   return (
-    <div className="ka kc">
+    <ServiceShell className="pg-ref">
       <BreadcrumbJsonLd items={CRUMBS} />
 
-      <PageHead crumbs={CRUMBS} title="Kundecaser" lede="Slik laget vi nettsidene til to av kundene våre." />
-
-      <section className="kc-sec" aria-label="Kundecaser">
+      <section className="sp-hero rf-hero" aria-labelledby="rf-h1">
         <div className="wrap">
-          <ul className="kc-cases">
-            {CASES.map((c, i) => (
-              <li key={c.slug}>
-                <Link href={`/referanser/${c.slug}`} className="kc-case">
-                  <span className="kc-case-img">
-                    <Image
-                      src={`/images/kunder/${c.slug}/hero-desktop.webp`}
-                      alt={`Forsiden til ${c.name}`}
-                      width={2400}
-                      height={1500}
-                      sizes="(max-width: 860px) 100vw, 560px"
-                      priority={i === 0}
-                    />
-                  </span>
-                  <span className="kc-case-t">
-                    <b>{c.name}</b>
-                    <span>{c.headline}</span>
-                    <span className="link">
-                      Se casen <Arrow size={14} />
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="ovp-head">
+            <h1 id="rf-h1">
+              <span className="rf-h1-label">Kundecaser.</span> Fire kunder, fire nettsider i hver sin farge.
+            </h1>
+            <p className="sp-lede">
+              Fire av kundene våre. Les hvordan vi laget sidene til MK Auto og Kongsvinger Tannhelse.
+            </p>
+          </div>
         </div>
       </section>
 
-      <CtaCard title="Skal vi lage deres?" text="Fortell hva bedriften trenger, så viser vi hvordan siden deres kan bli." button="Book en gratis prat" />
-    </div>
+      <section className="rf-work" aria-label="Kunder">
+        <div className="wrap">
+          <WorkGrid
+            tiles={TILES}
+          />
+        </div>
+      </section>
+
+      <QuoteSection />
+    </ServiceShell>
   );
 }

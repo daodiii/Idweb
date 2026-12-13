@@ -1,0 +1,148 @@
+/*
+ * /tjenester/ai-chatbot: the page is a conversation.
+ * Green (the homepage chatbot tile) holds the live chat and the evening demo; the thread runs on white. The visitor's questions are
+ * navy bubbles on the right and are the section headings; the answers are bubbles on the left that type themselves in once.
+ * Scoped under .pg-ch inside the shared .ka.calm.sp shell.
+ */
+.ka.calm.sp .pg-ch{
+  --ch-green:#3DBE78;
+  --ch-night:#132646;
+  --ch-bubble:#EEF1F6;
+  --ch-lift:0 1px 2px rgba(19,38,70,.08),0 30px 60px -34px rgba(19,38,70,.45);
+  --ch-display:var(--ch-ask);
+  --ch-ask:clamp(26px,2.6vw,40px);
+  --ch-lead:clamp(18px,1.45vw,21px);
+  color:var(--ink);
+}
+.ka.calm.sp .pg-ch p{text-wrap:pretty}
+
+/* ---------- hero: green field, a chat you can use ---------- */
+.ka.calm.sp .pg-ch .chs-hero{background:var(--ch-green);color:var(--ch-night);padding:clamp(28px,3vw,44px) 0 clamp(80px,8vw,128px);--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+.ka.calm.sp .pg-ch .chs-hero .crumbs [aria-current],.ka.calm.sp .pg-ch .chs-hero .crumbs a{color:var(--ch-night)}
+.ka.calm.sp .pg-ch .chs-hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,5vw,88px);align-items:center}
+.ka.calm.sp .pg-ch .chs-hero h1{margin:0;font-size:var(--ch-display);font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:nowrap}
+.ka.calm.sp .pg-ch .chs-h1-l{display:block}
+.ka.calm.sp .pg-ch .chs-lede{margin:28px 0 0;max-width:42ch;font-size:var(--ch-lead);line-height:1.55}
+.ka.calm.sp .pg-ch .chs-promises{display:grid;gap:6px;margin:28px 0 36px;padding:0;list-style:none}
+.ka.calm.sp .pg-ch .chs-promises li{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--ch-night)}
+.ka.calm.sp .pg-ch .chs-promises li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--ch-night)}
+
+/* the live chat */
+.ka.calm.sp .pg-ch .chs-live{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:end}
+.ka.calm.sp .pg-ch .chs-win{display:flex;flex-direction:column;height:560px;border-radius:28px;background:#fff;box-shadow:0 2px 4px rgba(19,38,70,.12),0 50px 90px -40px rgba(19,38,70,.6);overflow:hidden}
+.ka.calm.sp .pg-ch .chs-head{display:flex;align-items:center;gap:12px;padding:18px 22px;background:var(--ch-bubble)}
+.ka.calm.sp .pg-ch .chs-head b{display:block;font-size:17px}
+.ka.calm.sp .pg-ch .chs-head small{display:block;font-size:14px;color:var(--soft)}
+.ka.calm.sp .pg-ch .chs-ava{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ch-night);color:#fff;font-size:14px;font-weight:700}
+.ka.calm.sp .pg-ch .chs-msgs{flex:1;display:flex;flex-direction:column;gap:10px;padding:22px;overflow-y:auto;scrollbar-width:thin}
+.ka.calm.sp .pg-ch .chs-msg{margin:0;max-width:84%;padding:12px 16px;border-radius:20px;font-size:16px;line-height:1.5;animation:chs-in .35s var(--out) both}
+.ka.calm.sp .pg-ch .chs-msg.bot{align-self:flex-start;border-bottom-left-radius:6px;background:var(--ch-bubble);color:var(--ink)}
+.ka.calm.sp .pg-ch .chs-msg.me{align-self:flex-end;border-bottom-right-radius:6px;background:var(--ch-night);color:#fff}
+@keyframes chs-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ka.calm.sp .pg-ch .chs-dots{display:flex;gap:5px;padding:16px 18px}
+.ka.calm.sp .pg-ch :is(.chs-dots,.chs-typed-dots) i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45;animation:chs-dot 1s ease-in-out infinite}
+.ka.calm.sp .pg-ch :is(.chs-dots,.chs-typed-dots) i:nth-child(2){animation-delay:.15s}
+.ka.calm.sp .pg-ch :is(.chs-dots,.chs-typed-dots) i:nth-child(3){animation-delay:.3s}
+@keyframes chs-dot{0%,100%{transform:none;opacity:.35}50%{transform:translateY(-4px);opacity:.9}}
+.ka.calm.sp .pg-ch .chs-ask{display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px 20px;background:#fff}
+.ka.calm.sp .pg-ch .chs-ask button{min-height:44px;padding:0 16px;border:2px solid var(--ch-night);border-radius:999px;background:#fff;color:var(--ch-night);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .25s var(--out),color .25s var(--out),transform .16s var(--out)}
+.ka.calm.sp .pg-ch .chs-ask button:disabled{opacity:.45;cursor:default}
+.ka.calm.sp .pg-ch .chs-ask button:active{transform:scale(.96)}
+.ka.calm.sp .pg-ch .chs-ask button:focus-visible{outline:3px solid var(--ch-green);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.ka.calm.sp .pg-ch .chs-ask button:not(:disabled):hover{background:var(--ch-night);color:#fff}}
+.ka.calm.sp .pg-ch .chs-ask-done{font-size:15px;color:var(--soft);padding:10px 0}
+.ka.calm.sp .pg-ch .chs-facts-h{margin:0 0 10px;font-size:15px;font-weight:600}
+.ka.calm.sp .pg-ch .chs-facts ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ka.calm.sp .pg-ch .chs-facts li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.45);transition:background-color .4s var(--out),transform .4s var(--out),box-shadow .4s var(--out)}
+.ka.calm.sp .pg-ch .chs-facts li span{display:block;font-size:14px}
+.ka.calm.sp .pg-ch .chs-facts li b{display:block;font-size:16px;font-weight:600}
+.ka.calm.sp .pg-ch .chs-facts li.on{background:#fff;transform:translateX(-6px);box-shadow:var(--ch-lift)}
+.ka.calm.sp .pg-ch .chs-facts-note{margin:14px 0 0;font-size:14px;line-height:1.45}
+
+/* ---------- the thread ---------- */
+.ka.calm.sp .pg-ch .chs-turn{padding-top:clamp(120px,12vw,200px)}
+.ka.calm.sp .pg-ch .chs-me{display:flex;justify-content:flex-end}
+.ka.calm.sp .pg-ch .chs-me-b{margin:0;max-width:min(17ch,78%);padding:clamp(20px,2vw,30px) clamp(26px,2.6vw,40px);border-radius:40px 40px 10px 40px;background:var(--ch-night);color:#fff;font-size:var(--ch-ask);font-weight:500;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;box-shadow:var(--ch-lift)}
+.ka.calm.sp .pg-ch h3.chs-me-b{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.015em;line-height:1.25;max-width:min(28ch,80%);padding:16px 24px;border-radius:26px 26px 8px 26px;box-shadow:none}
+.ka.calm.sp .pg-ch .chs-bot{position:relative;margin-top:28px;max-width:min(40ch,86%);padding:clamp(20px,2vw,28px) clamp(24px,2.4vw,34px);border-radius:34px 34px 34px 10px;background:var(--ch-bubble);color:var(--ink);font-size:clamp(20px,1.8vw,26px);line-height:1.4;letter-spacing:-.01em}
+.ka.calm.sp .pg-ch .chs-bot p{margin:0}
+.ka.calm.sp .pg-ch .chs-bot-s{margin-top:0;max-width:min(52ch,92%);padding:18px 24px;border-radius:24px 24px 24px 8px;font-size:18px;line-height:1.5;letter-spacing:0}
+.ka.calm.sp .pg-ch .chs-bot-s b{font-weight:600}
+.ka.calm.sp .pg-ch .chs-bot-xl{max-width:min(30ch,92%);background:var(--ch-green);color:var(--ch-night);font-size:clamp(28px,2.9vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.02;border-radius:46px 46px 46px 12px;padding:clamp(28px,3vw,48px) clamp(30px,3.4vw,56px)}
+.ka.calm.sp .pg-ch .chs-bot-xl .chs-sub{margin-top:22px;max-width:44ch;font-size:var(--ch-lead);font-weight:400;letter-spacing:0;line-height:1.5}
+
+/* the typing: text is in the page; only when script holds it back does it wait, dot, then write */
+.ka.calm.sp .pg-ch .chs-typed-dots{display:none;gap:5px;position:absolute;left:clamp(24px,2.4vw,34px);top:50%;translate:0 -50%}
+.ka.calm.sp .pg-ch .chs-typed[data-state="wait"]{opacity:0;transform:translateY(16px)}
+.ka.calm.sp .pg-ch .chs-typed[data-state="dots"],.ka.calm.sp .pg-ch .chs-typed[data-state="write"]{opacity:1;transform:none;transition:opacity .3s var(--out),transform .4s var(--out)}
+.ka.calm.sp .pg-ch .chs-typed:is([data-state="wait"],[data-state="dots"]) .chs-typed-body{clip-path:inset(0 100% 0 0)}
+.ka.calm.sp .pg-ch .chs-typed[data-state="dots"] .chs-typed-dots{display:flex}
+.ka.calm.sp .pg-ch .chs-typed[data-state="write"] .chs-typed-body{animation:chs-write 1.1s steps(28,end) both}
+@keyframes chs-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* the evening demo on the one green band */
+.ka.calm.sp .pg-ch .chs-green{margin-top:clamp(48px,5vw,72px);padding:clamp(56px,6vw,96px) 0;background:var(--ch-green);--muted:#1E3254;--soft:#1E3254;--faint:#1E3254}
+.ka.calm.sp .pg-ch .chs-green .nd{margin-top:0}
+.ka.calm.sp .pg-ch .chs-green .nd-steps button{border:0;background:rgba(255,255,255,.55)}
+.ka.calm.sp .pg-ch .chs-green .nd-steps .past{background:#fff}
+.ka.calm.sp .pg-ch .chs-green .nd-steps .on{background:var(--ch-night)}
+.ka.calm.sp .pg-ch .chs-green .nd-steps small{font-size:13px}
+.ka.calm.sp .pg-ch .chs-green .nd-note{font-size:18px}
+.ka.calm.sp .pg-ch .chs-green .nd-label{font-size:15px;font-weight:600;text-transform:none;letter-spacing:0}
+
+/* the training: three attachments sent in a row */
+.ka.calm.sp .pg-ch .chs-train{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0;padding:0;list-style:none;max-width:1100px}
+.ka.calm.sp .pg-ch .chs-attach{height:100%;padding:16px 16px 24px;border-radius:30px 30px 30px 10px;background:var(--ch-bubble)}
+.ka.calm.sp .pg-ch .chs-attach-pic{display:grid;place-items:center;min-height:280px;margin-bottom:22px;border-radius:20px;background:#fff;overflow:hidden;padding:16px}
+.ka.calm.sp .pg-ch .chs-attach h3{margin:0 8px;font-size:clamp(20px,1.6vw,23px);font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.ka.calm.sp .pg-ch .chs-attach p{margin:8px 8px 0;font-size:17px;line-height:1.5}
+.ka.calm.sp .pg-ch .chs-attach .ch-review,.ka.calm.sp .pg-ch .chs-attach .ch-win{box-shadow:none;border:0}
+
+/* trust: a burst of messages */
+.ka.calm.sp .pg-ch .chs-trust{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+
+/* the check: the answer is the big statement */
+.ka.calm.sp .pg-ch .chs-check .chs-bot-xl{margin-top:32px}
+
+/* questions and answers, as the thread goes on */
+.ka.calm.sp .pg-ch .chs-day{display:table;margin:0 auto 56px;padding:12px 22px;border-radius:999px;background:var(--ch-bubble);font-size:clamp(18px,1.5vw,21px);font-weight:600;letter-spacing:-.01em;text-align:center}
+.ka.calm.sp .pg-ch .chs-pair{margin-top:36px}
+.ka.calm.sp .pg-ch .chs-pair .chs-bot{margin-top:14px;font-size:clamp(18px,1.4vw,20px);line-height:1.5;letter-spacing:0;max-width:min(48ch,86%);border-radius:26px 26px 26px 8px;padding:18px 24px}
+.ka.calm.sp .pg-ch .chs-more-q{margin:56px 0 0;text-align:center;font-size:17px;color:var(--muted)}
+
+/* read more, in the page's type */
+.ka.calm.sp .pg-ch .chs-more .sp-sec{padding-block:clamp(110px,11vw,170px) clamp(110px,11vw,160px);border-top:0}
+.ka.calm.sp .pg-ch .chs-more .mk svg{display:none}
+.ka.calm.sp .pg-ch .chs-more .lv-list{border-top:0}
+.ka.calm.sp .pg-ch .chs-more .lv-list li{border-bottom:0}
+.ka.calm.sp .pg-ch .chs-more .lv-list a{padding:10px 0;font-size:clamp(19px,1.5vw,22px);font-weight:500}
+
+/* the reused parts: no hairlines, no tiny type */
+.ka.calm.sp .pg-ch .ch-review .ch-fact,.ka.calm.sp .pg-ch .ch-inbox .ch-row{border-top:0}
+.ka.calm.sp .pg-ch .ch-msg{font-size:15px}
+
+@media (max-width:1000px){
+  .ka.calm.sp .pg-ch .chs-hero-in{grid-template-columns:minmax(0,1fr)}
+  .ka.calm.sp .pg-ch .chs-train{grid-template-columns:minmax(0,1fr);max-width:560px}
+}
+@media (max-width:720px){
+  .ka.calm.sp .pg-ch{--ch-display:clamp(28px,8vw,34px);--ch-ask:clamp(26px,7.4vw,34px)}
+  .ka.calm.sp .pg-ch .chs-live{grid-template-columns:minmax(0,1fr)}
+  .ka.calm.sp .pg-ch .chs-win{height:520px;border-radius:24px}
+  .ka.calm.sp .pg-ch .chs-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ka.calm.sp .pg-ch .chs-facts li.on{transform:translateY(-3px)}
+  .ka.calm.sp .pg-ch .chs-me-b{max-width:92%;border-radius:30px 30px 8px 30px}
+  .ka.calm.sp .pg-ch .chs-bot{max-width:94%}
+  .ka.calm.sp .pg-ch .chs-bot-xl{max-width:100%}
+  .ka.calm.sp .pg-ch .chs-day{display:block;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ka.calm.sp .pg-ch *{animation:none!important;transition:none!important}
+}
+.ka.calm.sp .pg-ch .ch-fact{border:0;background:var(--ch-bubble)}
+.ka.calm.sp .pg-ch .ch-head{border-bottom:0}
+.ka.calm.sp .pg-ch .ch-pill{font-size:13px}
+.ka.calm.sp .pg-ch .chs-more-q a{color:inherit}
+.ka.calm.sp .pg-ch .chs-hero-text{order:2}
+@media (max-width:1000px){.ka.calm.sp .pg-ch .chs-hero-text{order:0}}
+.ka.calm.sp .pg-ch .chs-hero-in{margin-top:clamp(24px,2.6vw,40px)}

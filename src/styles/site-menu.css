@@ -3,9 +3,9 @@
    easing are taken from how responsivmedia.no does it: 0.8 s along cubic-bezier(.15,.2,.1,1).
    <html> carries the state: menu-lock (page frozen), menu-open (page aside), menu-instant (no transitions). */
 
-/* the menu sits on Forest; its light accent is a pale lime (#DCE7DE, 8:1 on Forest) */
+/* the menu sits on Forest; its light accent is a pale lime (#E8EEF7, 8:1 on Forest) */
 /* keep the width the scrollbar takes, so freezing the page does not make it jump wider */
-html{scrollbar-gutter:stable;--menu-bg:#033E21;--menu-ease:cubic-bezier(.15,.2,.1,1);--menu-seam:64.4%;--menu-green:#033E21;--menu-mint:#DCE7DE}
+html{scrollbar-gutter:stable;--menu-bg:#132646;--menu-ease:cubic-bezier(.15,.2,.1,1);--menu-seam:64.4%;--menu-green:#132646;--menu-mint:#E8EEF7}
 html.menu-lock{background:var(--menu-bg)}
 
 /* the page: frozen where it is, then shrunk and moved aside */

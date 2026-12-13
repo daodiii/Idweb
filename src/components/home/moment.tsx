@@ -1,47 +1,48 @@
 import { Marker } from "@/components/home/marker";
 
+const BASE = "/images/bjorvika/oslo-";
+/** The picture always covers the section, so below about 1680 px it is wider than the screen: 2.86 x the section's height. */
+const SIZES = "(max-width: 1160px) 1257px, (max-width: 1684px) 109vw, max(100vw, 1829px)";
+const sett = (lag: string, ext: string, widths: number[]) => widths.map((w) => `${BASE}${lag}-${w}.${ext} ${w}w`).join(", ");
+
+/** One layer of the painting: AVIF with WebP as the fallback, and an upright crop for phones (the same 700 px as the CSS). */
+function Lag({ lag, widths, className }: { lag: string; widths: number[]; className: string }) {
+  return (
+    <picture className={className}>
+      <source media="(max-width: 700px)" type="image/avif" srcSet={`${BASE}${lag}-mobil.avif`} />
+      <source media="(max-width: 700px)" type="image/webp" srcSet={`${BASE}${lag}-mobil.webp`} />
+      <source type="image/avif" srcSet={sett(lag, "avif", widths)} sizes={SIZES} />
+      {/* a plain img inside picture: layered art with its own AVIF/WebP sizes; next/image would break the stacking */}
+      <img
+        src={`${BASE}${lag}-${widths[0]}.webp`}
+        srcSet={sett(lag, "webp", widths)}
+        sizes={SIZES}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  );
+}
+
 /**
- * The page's one full-width moment. Bjørvika seen from Ekeberg under the northern lights, drawn by
- * us as SVG (scripts/illustrations/bjorvika). Three image layers so only cheap CSS transforms move: the sky, the aurora
- * (drifting slowly), the city with the fjord and its reflections; the ferry is a small inline layer gliding across the
- * water. Styles in a-klar-calm.css. Reduced motion holds it still.
+ * The page's one full-width moment. Bjørvika seen from Ekeberg under the northern lights, painted by us with the same
+ * brush as the fjord in the hero (scripts/illustrations/bjorvika). The painting is cut into layers so only cheap CSS
+ * transforms move: the sky, the aurora (drifting slowly), the city with the fjord and its reflections; the ferry is
+ * a small painted layer gliding across the water. Styles in a-klar-calm.css. Reduced motion holds it still.
  */
 export function Moment() {
   return (
     <section className="moment" aria-labelledby="moment-h">
       <div className="moment-art" aria-hidden="true">
-        {/* eslint-disable @next/next/no-img-element -- layered vector art: next/image adds nothing for SVG and would break the stacking */}
-        <img className="moment-sky" src="/images/bjorvika/nordlys-himmel.svg" alt="" loading="lazy" decoding="async" />
-        <img className="moment-aurora" src="/images/bjorvika/nordlys-lys.svg" alt="" loading="lazy" decoding="async" />
-        <img className="moment-city" src="/images/bjorvika/nordlys-by.svg" alt="" loading="lazy" decoding="async" />
-        {/* eslint-enable @next/next/no-img-element */}
+        <Lag lag="himmel" widths={[1280, 1920, 2560]} className="moment-sky" />
+        <Lag lag="lys" widths={[1280]} className="moment-aurora" />
+        <Lag lag="by" widths={[1280, 1920, 2560]} className="moment-city" />
+        {/* the ferry sits in the painting's own 1600x560 frame, cropped as the pictures are, so it stays on the water at
+            every width; its place and size come from the painter (FERRY and the printed sprite box in build.py) */}
         <svg className="moment-ferry" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <filter id="moment-bloom" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="1.4" result="b" />
-              <feMerge>
-                <feMergeNode in="b" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
           <g className="moment-ferry-g">
-            <path d="M536,440 L700,460 M536,440 L690,428" stroke="#C9D4F4" strokeWidth="1" opacity=".35" />
-            <g transform="translate(470 434) scale(1.3)">
-              <path d="M0,0 L70,0 L64,8 L6,8 Z" fill="#0A1130" />
-              <rect x="10" y="-8" width="46" height="8" fill="#1B2552" />
-              <rect x="18" y="-14" width="28" height="6" fill="#1B2552" />
-              <g filter="url(#moment-bloom)" fill="#FFC983">
-                {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                  <rect key={`a${i}`} x={12 + i * 5} y="-6" width="2.6" height="2.2" />
-                ))}
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <rect key={`b${i}`} x={20 + i * 5} y="-12.5" width="2.4" height="2" />
-                ))}
-                <circle cx="32" cy="-17" r="1.1" fill="#fff" />
-                <circle cx="68" cy="2" r="1" fill="#57E08A" />
-              </g>
-            </g>
+            <image href={`${BASE}ferge.webp`} x="485.5" y="406.5" width="221" height="74.5" />
           </g>
         </svg>
       </div>
