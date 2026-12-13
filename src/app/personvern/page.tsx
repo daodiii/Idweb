@@ -16,7 +16,7 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Ilyas Solutions v/ Daod Ilyas (org.nr. 837 228 972) er ansvarlig for personopplysningene vi får gjennom denne
-        nettsiden. Spørsmål om personvern sender du til <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>.
+        nettsiden. Spørsmål om personvern sender du til <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a>.
       </p>
     ),
   },
@@ -77,7 +77,7 @@ const SECTIONS: { num: string; heading: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Du kan be om innsyn, retting og sletting, protestere mot behandlingen og trekke tilbake et samtykke. Skriv til{" "}
-        <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>, så svarer vi innen 30 dager. Mener du at vi
+        <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a>, så svarer vi innen 30 dager. Mener du at vi
         bryter reglene, kan du klage til{" "}
         <a href="https://www.datatilsynet.no" target="_blank" rel="noopener noreferrer">
           Datatilsynet

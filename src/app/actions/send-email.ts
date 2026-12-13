@@ -1,10 +1,10 @@
 "use server";
 
-import { Resend } from "resend";
 import { ContactFormEmail } from "@/lib/emails/contact-form-email";
 import { NEED_OPTIONS } from "@/lib/home/contact";
 import { QuoteRequestEmail } from "@/lib/emails/quote-request-email";
 import { checkQuote, quoteFromForm, quoteRows, type QuoteErrors } from "@/lib/home/quote";
+import { sendFormMail } from "@/lib/mail";
 import { withinRateLimit } from "@/lib/rate-limit";
 
 export type ContactFormState = {
@@ -15,7 +15,7 @@ export type ContactFormState = {
 const MIN_FILL_TIME_MS = 3000;
 const SUCCESS_MESSAGE = "Takk for meldingen! Vi tar kontakt innen 24 timer.";
 const RATE_LIMITED =
-  "Du har sendt flere meldinger på kort tid. Vent litt og prøv igjen, eller send oss en e-post på hei@ilyassolutions.no.";
+  "Du har sendt flere meldinger på kort tid. Vent litt og prøv igjen, eller send oss en e-post på post@ilyassolutions.no.";
 
 /**
  * Sent faster than a person could fill in the form. A missing timestamp is not proof of a bot: the homepage form
@@ -111,21 +111,18 @@ export async function sendContactEmail(
   const body = needs.length ? `Trenger: ${needs.join(", ")}\n\n${message}` : message;
 
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: "Ilyas Solutions Kontakt <kontakt@kontakt.idweb.no>",
-      to: [process.env.CONTACT_EMAIL || "hei@idweb.no"],
+    const { error } = await sendFormMail({
       replyTo: email,
       subject: `${possibleSpam(company ?? "", name, message) ? "[Mulig spam] " : ""}Ny henvendelse fra ${name}`,
       react: ContactFormEmail({ name, email, phone, company, message: body }),
     });
 
     if (error) {
-      console.error("Resend error:", JSON.stringify(error));
+      console.error("Mail error:", error);
       return {
         success: false,
         message:
-          "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@ilyassolutions.no.",
+          "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på post@ilyassolutions.no.",
       };
     }
 
@@ -135,7 +132,7 @@ export async function sendContactEmail(
     return {
       success: false,
       message:
-        "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@ilyassolutions.no.",
+        "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på post@ilyassolutions.no.",
     };
   }
 }
@@ -176,10 +173,7 @@ export async function sendQuoteRequest(
 
   const rows = quoteRows(quote, { contact: false });
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: "Ilyas Solutions Kontakt <kontakt@kontakt.idweb.no>",
-      to: [process.env.CONTACT_EMAIL || "hei@idweb.no"],
+    const { error } = await sendFormMail({
       replyTo: quote.email,
       subject: `${possibleSpam(quote.company, quote.name, quote.industry, quote.message) ? "[Mulig spam] " : ""}Tilbudsforespørsel fra ${quote.company}`,
       react: QuoteRequestEmail({
@@ -192,10 +186,10 @@ export async function sendQuoteRequest(
     });
 
     if (error) {
-      console.error("Resend error:", JSON.stringify(error));
+      console.error("Mail error:", error);
       return {
         success: false,
-        message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@ilyassolutions.no.",
+        message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på post@ilyassolutions.no.",
       };
     }
     return { success: true, message: QUOTE_SUCCESS };
@@ -203,7 +197,7 @@ export async function sendQuoteRequest(
     console.error("Send quote request failed:", err);
     return {
       success: false,
-      message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på hei@ilyassolutions.no.",
+      message: "Det gikk ikke å sende. Prøv igjen, eller send oss en e-post på post@ilyassolutions.no.",
     };
   }
 }

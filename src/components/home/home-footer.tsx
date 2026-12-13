@@ -37,7 +37,7 @@ export function HomeFooter() {
             </div>
             <div>
               <b>Kontakt</b>
-              <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
+              <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a>
               <a href="tel:+4741125458">+47 411 25 458</a>
               <span>Oslo</span>
             </div>

@@ -18,7 +18,7 @@ const SECTIONS: { num: string; id?: string; heading: string; body: React.ReactNo
     body: (
       <p>
         Vilkårene gjelder tjenester fra Ilyas Solutions v/ Daod Ilyas, org.nr. 837 228 972. Du når oss på{" "}
-        <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a> og <a href="tel:+4741125458">+47 411 25 458</a>.
+        <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a> og <a href="tel:+4741125458">+47 411 25 458</a>.
         Gjeldende versjon står alltid på denne siden.
       </p>
     ),
@@ -60,7 +60,7 @@ const SECTIONS: { num: string; id?: string; heading: string; body: React.ReactNo
           starter ikke arbeidet før angrefristen er ute, med mindre du uttrykkelig ber om det. Går du fra avtalen etter
           at vi har startet på din forespørsel, betaler du for det som er utført frem til du ga beskjed. Er tjenesten
           levert i sin helhet innen fristen, etter at du har bedt om det og bekreftet at angreretten da går tapt, har du
-          ikke lenger angrerett. Gi beskjed på <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>, gjerne
+          ikke lenger angrerett. Gi beskjed på <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a>, gjerne
           med Forbrukertilsynets standard angreskjema.
         </p>
         <p>

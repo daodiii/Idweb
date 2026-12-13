@@ -17,7 +17,7 @@ const CRUMBS = [
 ];
 
 const PHONE = { value: "+47 411 25 458", href: "tel:+4741125458" };
-const EMAIL = { value: "hei@ilyassolutions.no", href: "mailto:hei@ilyassolutions.no" };
+const EMAIL = { value: "post@ilyassolutions.no", href: "mailto:post@ilyassolutions.no" };
 
 const PROCESS_STEPS = [
   "Vi leser meldingen din og forbereder oss.",
