@@ -46,7 +46,7 @@ const BUSINESS_SCHEMA = {
   disambiguatingDescription: "Ilyas Solutions er et norsk webbyrå i Oslo som lager nettsider og systemer for bedrifter.",
   url: "https://www.ilyassolutions.no",
   telephone: "+4741125458",
-  email: "hei@ilyassolutions.no",
+  email: "post@ilyassolutions.no",
   taxID: "837228972",
   vatID: "NO837228972MVA",
   identifier: {
@@ -58,7 +58,7 @@ const BUSINESS_SCHEMA = {
     "@type": "ContactPoint",
     contactType: "customer service",
     telephone: "+4741125458",
-    email: "hei@ilyassolutions.no",
+    email: "post@ilyassolutions.no",
     areaServed: "NO",
     availableLanguage: ["nb", "en"],
   },

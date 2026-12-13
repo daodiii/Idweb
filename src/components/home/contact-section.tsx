@@ -35,7 +35,7 @@ export function ContactSection({
             <h2 id="kontakt-h">{title}</h2>
             <p>{text}</p>
             <div className="reach">
-              <a href="mailto:hei@ilyassolutions.no">hei@ilyassolutions.no</a>
+              <a href="mailto:post@ilyassolutions.no">post@ilyassolutions.no</a>
               <a href="tel:+4741125458">+47 411 25 458</a>
               <span>Oslo · vi møter dere gjerne</span>
             </div>
