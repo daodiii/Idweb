@@ -32,8 +32,10 @@
 .ka.calm .hk-over{position:relative;z-index:1;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--bg)}
 
 @media (max-width:760px){
-  .ka.calm .hk-d .actions{display:grid;width:100%;max-width:420px}
-  .ka.calm .hk-d .btn{width:100%;justify-content:center}
+  /* both buttons share one line; each is as wide as its words need, and they fill the row together */
+  .ka.calm .hk-d .actions{flex-wrap:nowrap;gap:8px;width:100%;max-width:420px}
+  .ka.calm .hk-d .btn{flex:1 1 auto;width:auto;height:54px;padding:0 10px;justify-content:center;font-size:clamp(14.5px,4.1vw,16px);white-space:nowrap}
+  .ka.calm .hk-d .btn.book::after{display:none}
   .ka.calm .hk-over{margin-top:-20px;border-radius:20px 20px 0 0}
 }
 @supports (animation-timeline:scroll()){
